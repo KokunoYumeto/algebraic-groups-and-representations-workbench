@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "arithmetic": "exact F_4 Laurent polynomials; w^2=w+1",
+  "symbolic_identities": 3,
+  "evaluation_cases": {
+    "residue_extension": 2048,
+    "cusp_square": 2048,
+    "cusp_fourth_power": 2048
+  },
+  "noninteger_valued_witnesses": 2,
+  "scope": "Universal identities symbolic; finite evaluations supplement the paper proofs.",
+  "program_sha256": "74ebffb37bd6de4e9a1e4632c4cd7cf4bc4e33f94008b63f8987dcd2d9de9417"
+}

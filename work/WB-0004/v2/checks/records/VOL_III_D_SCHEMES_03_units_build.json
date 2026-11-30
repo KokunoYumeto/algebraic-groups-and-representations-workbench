@@ -1,0 +1,82 @@
+{
+  "paper": "verify_paper03_units.tex",
+  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -g verify_paper03_units.tex",
+  "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "task_local_cache_repair": true,
+  "exit_code": 0,
+  "pdf_exists": true,
+  "overfull_pt": [],
+  "overfull_above_2pt": 0,
+  "unresolved_references_or_citations": false,
+  "paper_source_sha256": "a312c96ae4b9ce6ad8f37a6ddd6a9de6cf91427ba8c5ea8607ccdd06122f8174",
+  "scope": "Syntax, references and typesetting of thirteen separately reviewed units; working harness is not a mathematical certificate.",
+  "reviewer": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed by the runtime; sa23_audit",
+  "date": "2026-11-29",
+  "unit_manifest": [
+    {
+      "path": "checks/stacks_units/algebra/lemma-conductor-ring.tex",
+      "bytes": 2290,
+      "sha256": "af43a18ec057545d7809818b6381cc914994b43e0542a6909666469afe9e3dfc"
+    },
+    {
+      "path": "checks/stacks_units/algebra/lemma-newton-basis.tex",
+      "bytes": 1310,
+      "sha256": "73d61406cec15f491fe7cb6f23d000adf1be63747c692f5e89e1361b9493ba85"
+    },
+    {
+      "path": "checks/stacks_units/algebra/lemma-polynomial-indicators.tex",
+      "bytes": 3294,
+      "sha256": "d75ea0cb63aa4e03428902c67ca9a97590f22c44d45444508dc53f969e13f527"
+    },
+    {
+      "path": "checks/stacks_units/algebra/proposition-residue-indicator-alternative.tex",
+      "bytes": 1491,
+      "sha256": "eafb7baa98bacf69b94d2b5d0e3c6d44515db2001ff6a87f7dd7f9cf95202e72"
+    },
+    {
+      "path": "checks/stacks_units/algebra/lemma-congruence-function-basis.tex",
+      "bytes": 2061,
+      "sha256": "17c0e3a30fc3e55d851b92a1f6532d8534d180b0cd7665e6386a382eac77c7c2"
+    },
+    {
+      "path": "checks/stacks_units/more-algebra/lemma-infinite-free-patching.tex",
+      "bytes": 2046,
+      "sha256": "b360a8b6d1cc711c34cf273748aacf134945e3c3a93487a89d12dfe8e7db003c"
+    },
+    {
+      "path": "checks/stacks_units/algebra/theorem-integer-valued-free.tex",
+      "bytes": 2053,
+      "sha256": "ec929f28b9252e29f03f2147f830860edcfce443036339be1ef96c04123dde91"
+    },
+    {
+      "path": "checks/stacks_units/algebra/proposition-integer-valued-finite-local-normalization.tex",
+      "bytes": 1634,
+      "sha256": "6ebd2a6d165b06dea2a31c1f46076da66f0c118e8240f59c8090d645d4047da9"
+    },
+    {
+      "path": "checks/stacks_units/algebra/example-elliott-residue-extension.tex",
+      "bytes": 1111,
+      "sha256": "0af97e251504604d0243cff6a6db3e28624381240625eed4538b5318c50d923b"
+    },
+    {
+      "path": "checks/stacks_units/algebra/example-elliott-cusp.tex",
+      "bytes": 1222,
+      "sha256": "a85ae6ab6202d5de33b45618f826c4dcebb07f881f5c8fa2e20fd6155f684cd8"
+    },
+    {
+      "path": "checks/stacks_units/algebra/proposition-integer-valued-analytic-freeness.tex",
+      "bytes": 1944,
+      "sha256": "1e33d7c95f552d09f3f254ca48ce2fe602477f9016e70a7b7312248f67542267"
+    },
+    {
+      "path": "checks/stacks_units/algebra/proposition-integer-valued-tensor-biring-plethory.tex",
+      "bytes": 2068,
+      "sha256": "f8cba607203b5d38c3f613b547e6a5fad54bbfaf8c57e499ae67a43c507a4ab2"
+    },
+    {
+      "path": "checks/stacks_units/algebra/proposition-two-branches-free.tex",
+      "bytes": 2488,
+      "sha256": "03f5f6b44ce880ed4fac6fcf64d5b7a2a8b4eed051895aa6de93a0bb087131f0"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Freeness of integer-valued polynomials and Elliott's local non-flatness conjectures
+
+WB-0004, version 2: [hexagon:2611.00937v3](https://hexagonmath.org/2611.00937v3), deposited 30 November 2026. Earlier versions are in [`../v1`](../v1/README.md).
+
+Elliott proposed two singular one-dimensional local domains as candidates for non-flat rings of integer-valued polynomials, and conjectured that such a counterexample could be analytically irreducible. We prove that integer-valued polynomials form a free module over every one-dimensional Noetherian local domain whose normalization is finite and local. In particular, they are free whenever the completion is a domain, so the three conjectures fail. Elliott had already announced freeness for the cusp example in 2013; we make no priority claim for that case. The argument identifies reduction modulo a conductor ideal with functions on finite congruence partitions, patches two free modules, and applies Kaplansky's theorem. Elliott's tensor criterion then gives the compatible biring and plethory. Explicit polynomial identities settle the two proposed witnesses directly.
+
+Version 3 of the Hexagon work corrects one assertion of its versions 1 and 2: that among one-dimensional local domains with finite normalization the number of branches decides flatness of Int(D) and the existence of the biring. Proposition 8.1 is a counterexample. The theorem and its consequences stand. These records are version 2 (the records of version 1 are those of the Hexagon versions 1 and 2).
+
+Files: the paper (`int_free_analytically_irreducible.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); records of the writing run for the paper in `checks/`.

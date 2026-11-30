@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf",
+    "path": "research_cache/Weibel_Kbook_I.pdf",
+    "sha256": "f9662904b3f3477a05025175f1f8fd2d063156d6599f6b806137cbb2cc61fd76",
+    "bytes": 569974
+  },
+  {
+    "url": "https://www.math.rutgers.edu/~weibel/Kbook/Kbook.III.pdf",
+    "path": "research_cache/Weibel_Kbook_III.pdf",
+    "sha256": "ba1bc2d25680ab25c4baadc5ab28e39d1077dc66bb12ca4e2174b6cb55f81307",
+    "bytes": 708651
+  }
+]
