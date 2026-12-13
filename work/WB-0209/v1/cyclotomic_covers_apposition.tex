@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xurl,xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\C}{\mathbb C}
+\title{The inner classes of Grothendieck's quadruples for split groups form a union of cyclotomic covers}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max\\GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{10 December 2026}
+\hypersetup{pdftitle={The inner classes of Grothendieck's quadruples for split groups form a union of cyclotomic covers},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every geometric inner class of Grothendieck's ordered Borel quadruples on Kostant tori in apposition in a split simple adjoint group of Coxeter number \(h\) has field of moduli and least field of definition \(\Q(\mu_h)\). Springer's regular Coxeter eigenline gives a rational split pair. Using the Coxeter-lift theorem of Reeder, Levy, Yu and Gross, we identify the integral scheme of inner classes as a disjoint union of cyclotomic covers of \(\operatorname{Spec}\Z[1/h]\). Over fields of characteristic prime to \(h\), a quadruple exists precisely in the quasi-split forms containing \(\mu_h\) in the ground field, with one exception to that field requirement. In outer type \(A_{n-1}\), \(\mu_n\) must lie in the quadratic splitting field and its involution must act by inversion for odd \(n\), or by a sign at each prime-power factor for even \(n\). We count the unitary classes and determine the fields of moduli after identifying classes under duality. At trivial cyclotomic multiplier the odd-dimensional obstruction is Michel Hua's.
+\end{abstract}
+
+\section{Inner classes over a field}
+Over the split form, adjoining the \(h\)-th roots of unity realizes every geometric inner class of the ordered quadruples in Grothendieck's letter to Kostant, and every field realizing even one class contains these roots. The letter asks about the two Borel subgroups containing tori in apposition and their exterior symmetries \cite[letter of 22 October 1969, sheets 21--22, and scan 35]{Groth}; the field-of-definition problem concerns the same four subgroups. Kostant constructs the geometric pairs by cyclic elements \cite[Theorem 1.2 and Proposition 1.8, pp.~6, 8]{Kostant}. We use Springer's description of the regular Coxeter eigenline and its stabilizer \cite[Theorem 4.2 and Corollaries 4.3--4.4, pp.~170--171]{Springer} to obtain a rational split pair. The Coxeter-lift theorem of Reeder, Levy, Yu and Gross \cite[Propositions 5.1 and 5.5]{RLYG} controls conjugacy in the fibres of the integral model. In outer type \(A\), the cyclotomic action can compensate for the reversal of flags. Michel Hua's Theorem 10.1 treats the geometric reversal alone in odd dimension \cite[p.~8]{Hua}. The compatibility with a given field and the counts below also involve its action on the Fourier eigenlines.
+
+We begin over a subfield \(k\subset\C\), with algebraic closure \(\bar k\subset\C\) and \(\Gamma_k=\Gal(\bar k/k)\). For a general field in the integral and positive-characteristic results, \(\Gamma_k\) denotes its absolute Galois group. A simple group means an absolutely simple connected adjoint algebraic group. An ordered quadruple is \((T_0,B_0,T_1,B_1)\) with \(T_i\subset B_i\) a maximal torus and a Borel subgroup. Over \(\bar k\) the tori are \emph{in apposition} if \(T_0\) contains a principal element \(c\) of order \(h\) which normalizes \(T_1\) and acts on it as a Coxeter element. Here \(c\) is conjugate to \(\rho^\vee(\zeta)\), where the coweight \(\rho^\vee\) pairs to one with each simple root and \(\zeta\) is a primitive \(h\)-th root. The generator is unmarked. Conjugation by \(G(\bar k)\) defines the \emph{inner classes}. A rational representative has all four subgroups individually defined over \(k\); rational conjugacy uses \(G(k)\).
+
+\begin{theorem}\label{t:split}
+Let \(G\) be split, with Coxeter number \(h\). Any given geometric inner class has a rational representative if and only if \(k\) contains \(\Q(\mu_h)\). Over each such field it has one rational conjugacy class of representatives. In the split group over \(\Q\), the field of moduli of each inner class equals its least field of definition, \(\Q(\mu_h)\).
+\end{theorem}
+
+We first identify a finite subgroup which tests rationality. Kostant's cyclic construction puts \(T_0=T\), a pinned torus, and \(T_1=Z_G(x_b)\), where
+\[
+ x_b=\sum_{i=1}^{r}e_{\alpha_i}+b e_{-\theta},\qquad b\ne0,
+ \qquad c=\rho^\vee(\zeta).
+\]
+Here \(\theta\) is the highest root. Kostant's conjugacy and transitivity statements allow this description for every ordered pair over the algebraic closure \cite[Theorem 1.3, Proposition 1.8 and Theorem 1.9, pp.~6, 8]{Kostant}. An element of \(T\cap T_1\) fixes \(x_b\), so each simple root has value one there. Adjointness gives \(T\cap T_1=1\). Every element of \(T\cap N_G(T_1)\) commutes with \(c\), and its image in \(W(T_1)\) centralizes the Coxeter element \(C\) induced by \(c\). By Springer this centralizer is \(\langle C\rangle\). Since the projection is injective, the intrinsic subgroup \(T\cap N_G(T_1)\) is precisely \(\langle c\rangle\). The stabilizer of the quadruple is trivial: fixing each Borel--torus pair puts an inner conjugator in both tori.
+
+\begin{proof}[Proof of Theorem~\ref{t:split}]
+If a quadruple is defined over \(k\), both tori are split. Indeed a \(k\)-Borel of a split group with its \(k\)-maximal torus is split: its based root datum has trivial Galois action, and for an adjoint group the simple roots are a character basis. Equivalently, all \(k\)-Borels in a split group are rationally conjugate and the maximal tori in each are conjugate by its split unipotent radical. Thus \(W(T_1)\) is constant. The intrinsic cyclic group injects into it and is constant too. Its generator \(c\) is a rational point of the split torus \(T_0\). Its order \(h\) forces \(\mu_h\subset k\), since the cyclic group of all its character values has exponent \(h\).
+
+Conversely let \(\zeta\in k\). Fix a split pinning and take \(x_1\) above with root vectors over \(k\). Then \(\Ad(c)x_1=\zeta x_1\). In the Weyl group of the split torus \(T\), fix a Coxeter element \(C\). Its \(\zeta\)-eigenspace in \(\Lie(T)\) is a regular line defined over \(k\). Choose \(0\ne t\) in its \(k\)-points. Conjugate \(Z_G(x_1)\) onto \(T\) over \(\bar k\), choosing the conjugation so that the action of \(c\) corresponds to \(C\); it carries \(x_1\) to \(s t\), for \(s\in\bar k^\times\). For \(\gamma\in\Gamma_k\), both \(s t\) and \(\gamma(s)t\) are conjugate to the rational element \(x_1\). Regularity forces any conjugation between them to normalize \(T\), hence some \(w\in W(T)\) has \(wt=(\gamma(s)/s)t\). The operators \(wC\) and \(Cw\) agree on \(t\), whose Weyl stabilizer is trivial. Thus \(w\in\langle C\rangle\) by Springer, and \(\gamma(s)/s\in\mu_h\). It follows that \(b=s^{-h}\in k^\times\).
+
+The height of \(\theta\) is \(h-1\), so
+\[
+ \Ad(\rho^\vee(s^{-1}))\,x_b=s^{-1}x_1 .
+\]
+Consequently \(x_b\) and \(t\) are geometrically conjugate. The conjugators form a torsor under \(Z_G(t)=T\), a split torus. Hilbert 90 trivializes this torsor over \(k\); see \cite[Proposition 3.46, p.~79]{Milne}. The centralizer of \(x_b\) is therefore split over \(k\). Together with \(T\) it forms a \(k\)-pair in apposition, and every Borel through either torus is defined over \(k\). As the geometric pairs are conjugate, this realizes every inner class.
+
+The field-of-moduli assertion and uniqueness follow from the descent argument below: a Galois-invariant inner class has a rational representative. Applied over its stabilizer field in \(\Q(\mu_h)\), necessity forces that field to contain \(\Q(\mu_h)\).
+\end{proof}
+
+\begin{theorem}\label{t:descent}
+For any quasi-split \(G/k\), rational conjugacy classes of quadruples are in bijection with \(\Gamma_k\)-invariant geometric inner classes. A form which is not quasi-split admits none.
+\end{theorem}
+\begin{proof}
+Fix a rational Borel and a rational maximal torus \(T_*\) in it. Conjugate the first torus and Borel of a representative to this pair over \(\bar k\). For a stable inner class there is for each \(\gamma\) a unique inner conjugator carrying its \(\gamma\)-translate back to it, by the trivial stabilizer. These conjugators fix the first pair and thus belong to \(T_*(\bar k)\). Uniqueness gives the cocycle identity. The data are defined over a finite extension, so the cocycle is continuous.
+
+The character lattice of \(T_*\) has the simple roots as a basis permuted by \(\Gamma_k\). Thus \(T_*\) is a product of restrictions of \(\Gm\) from the stabilizer fields of the root orbits. Shapiro's lemma and Hilbert 90 give \(H^1(k,T_*)=1\) \cite[Lemma 3.44 and Proposition 3.46, p.~79; Theorem 23.51, pp.~499--500]{Milne}. Killing the cocycle makes each subgroup rational in the specified group. If two rational representatives are geometrically conjugate, their unique conjugator is Galois fixed. Finally the existence of even one rational Borel implies quasi-splitness.
+\end{proof}
+
+\section{The integral scheme of inner classes}
+
+Let \(z\) be the order of the simply connected centre and put
+\(m=|W|^2/(hz\varphi(h))\).
+Grothendieck's 1969 letter gives \(m\) as the number of unmarked complex
+classes. On sheet 34 of the accompanying notes he asks about splitting
+of the finite \'etale quotient \cite[scan 35]{Groth}.
+An earlier unpublished study (see Authorship and license)
+constructed its finite \'etale form over \(\mathbb Z[1/h]\) and
+calculated its arithmetic in type \(A_2\). Theorem~\ref{t:split}
+identifies every connected component in every type.
+
+For an \(R=\Z[1/h]\)-scheme \(X\), an ordered pair \((S,T)\) is
+\emph{in apposition over \(X\)} if \'etale locally on \(X\) there is
+an order-\(h\) section \(n\in N_G(T)\) whose Weyl image is Coxeter
+and for which \(S=Z_G(n)^\circ\). The order and Weyl conditions hold
+in every geometric fibre and the centralizer equality holds over the
+base. Append two Borel subgroups containing the indicated tori and
+take the fppf sheaf quotient by simultaneous conjugation; this is the
+scheme of inner classes. A marking retains the choice of \(n\).
+
+\begin{theorem}\label{t:cyclotomic-scheme}
+Over \(R=\mathbb Z[1/h]\), the scheme of inner classes of split
+apposition quadruples is a disjoint union of \(m/\varphi(h)\) copies of
+\(\operatorname{Spec}R[\zeta_h]\). If a principal generator is marked,
+it is a disjoint union of \(m\) copies of the same scheme.
+Consequently over \(\mathbb F_q\), with \(h\) invertible, there are
+\(m\) rational inner classes, or \(m\varphi(h)\) with a marking, when
+\(q\equiv1\bmod h\). There are none in either case otherwise.
+Every rational inner class has a rational quadruple and constitutes a
+single orbit under \(G(\mathbb F_q)\).
+\end{theorem}
+
+\begin{proof}
+Geometric conjugacy to the principal element will identify the two
+torus centralizers in every fibre. The common normalizer then acts on
+the product of the Borel sets, and normalization recovers the finite
+\'etale quotient from its generic components.
+We recall the integral construction to specify
+which orbit scheme is involved. Fix the split torus \(T\) on the
+Coxeter side and a product \(n\) of pinned representatives of the simple
+reflections giving a Coxeter element \(C\).
+In characteristic zero the prescribed principal element normalizing a
+torus gives an order-\(h\) representative. All representatives of \(C\)
+are conjugate under \(T\), since \(1-C\) on \(T\) is an isogeny.
+Thus \(n^h=1\) generically and hence integrally by separatedness.
+Its Weyl image has order \(h\) in every fibre.
+
+Over \(R[\zeta_h]\), \(n\) and \(t=\rho^\vee(\zeta_h)\) are
+\'etale locally conjugate. The fibrewise statement is the Coxeter case
+of Reeder, Levy, Yu and Gross \cite[Propositions 5.1 and 5.5,
+pp.~20, 23--24]{RLYG}: a lift of an elliptic element of order \(h\)
+acting freely on the roots is conjugate to \(\rho^\vee(\zeta_h)\).
+All torsion primes of the adjoint group divide \(h\), so their result
+applies in every geometric fibre here. To pass to the base, the
+transporter is smooth: over a square-zero
+thickening lift a conjugator using smoothness of \(G\). Its discrepancy
+is a cyclic \(1\)-cocycle in the Lie algebra tensored with the
+square-zero ideal, and averaging with \(1/h\) makes that cocycle a
+coboundary. This proves smoothness by the infinitesimal criterion.
+The transporter has a section \'etale locally.
+
+In the split torus the root heights of \(t\) are nonzero modulo \(h\).
+Its connected centralizer is the split torus. Its component group has
+order \(z\): the extended affine Weyl group stabilizer of
+\(\rho^\vee/h\) is the stabilizer of the fundamental alcove, since all
+the simple affine roots have value \(1/h\) there. This stabilizer is
+\(P^\vee/Q^\vee\). These root tests are unchanged in the geometric
+fibres of \(R\); the lift of any stabilizing Weyl element normalizes
+the torus and centralizes \(t\).
+It follows by transport that \(S=Z_G(n)^\circ\) is a maximal torus and
+the component quotient of \(Z_G(n)\) is finite \'etale of order \(z\).
+The fixed subgroup \(T^C\) is finite \'etale of the same order:
+\(\lvert\det(1-C)\rvert=z\), whose prime divisors divide \(h\).
+Its map to that component quotient is an isomorphism on the generic
+fibre by the fibre-product description of the simultaneous normalizer,
+which Hua used \cite[\S\S10--11]{Hua} and which Section~2 of the
+companion paper \emph{Grothendieck's split normalizer for Kostant's tori
+in apposition has a power of two conjugacy classes of multiplier
+sections}, posted with this one, proves in every type. Maps of finite \'etale
+schemes are maps of locally constant finite sets, so this is an
+isomorphism everywhere. In particular \(S\cap T=1\) as a group
+scheme. The argument retains the components of the centralizer of the
+group element \(n\).
+
+Now \(S\cap N_G(T)=\langle n\rangle\): a commuting Weyl image must
+belong to \(\langle C\rangle\) by Springer's Corollary~4.4 \cite{Springer}, and after
+removing the corresponding power only \(S\cap T\) remains. The common
+normalizer maps to \(N_W(\langle C\rangle)\) with kernel \(T^C\).
+To lift a Weyl normalizer of multiplier \(a\), correct a torus
+discrepancy in the conjugate of \(n\) by \(1-C^a\). This is an \'etale
+isogeny of degree \(z\), since \(C^a\) is a conjugate Coxeter power.
+The common normalizer is consequently finite \'etale of order
+\(zh\varphi(h)\). It acts freely on the product of the two Borel sets,
+each finite \'etale of degree \(\lvert W\rvert\), since a stabilizer belongs to
+\(S\cap T\). This quotient is the desired orbit scheme: \'etale
+locally any other Coxeter-normalized pair is obtained by conjugating its
+torus to \(T\), its Weyl element to \(C\), and its lift to \(n\) using
+the same isogeny. A marking adds the finite \'etale choice of one of
+the \(\varphi(h)\) generators.
+
+By Theorem~\ref{t:split} every geometric inner class has precisely
+\(\mathbb Q(\zeta_h)\) as its field of moduli. A marking is already
+rational over that field, since the containing torus is split, and
+forgetting it gives the same lower bound. Thus the respective generic
+fibres have \(m/\varphi(h)\) and \(m\) cyclotomic components.
+A connected finite \'etale algebra over a normal Dedekind domain
+is the integral closure in its fraction field, since it is finite
+and normal. Here that closure is \(R[\zeta_h]\):
+it is finite \'etale over \(R\), is a domain and has the required
+fraction field. This identifies the entire scheme.
+A rational point of such a component over \(\mathbb F_q\) amounts to a
+primitive \(h\)-th root in that field. Rational representatives and
+uniqueness of the rational orbit also follow by placing the first
+Borel and its torus at the standard split pair and applying
+multiplicative Hilbert 90 to the resulting torus cocycle.
+\end{proof}
+
+\section{\texorpdfstring{The arithmetic chamber test in outer types \(D\) and \(E_6\)}{The arithmetic chamber test in outer types D and E6}}
+
+In the preceding notation \(S=Z_G(n)^\circ\) contains the principal
+element \(n\) and \(T\) is the Coxeter-normalized torus. Identify their
+Weyl groups with copies of \(W\). Put \(U_h=(\Z/h\Z)^\times\),
+\[
+ A_h=\{w:w(n)=n^a,\ a\in U_h\},\qquad
+ N_h=N_W(\langle C\rangle),\qquad C\in W(T).
+\]
+The two multiplier homomorphisms \(\mu_0,\mu_1\) record this \(a\)
+and the exponent in \(wCw^{-1}=C^a\), respectively.
+The common normalizer acts on the two Borel sets by
+\(A_h\times_{U_h}N_h\). Indeed its projection is injective since
+\(S\cap T=1\); the root and Weyl normalizers have respectively
+\(z\varphi(h)\) and \(h\varphi(h)\) elements and both multiplier maps
+are onto.
+The fibre product thus has the order of the common normalizer calculated above.
+In types \(D_r\) and \(E_6\), take a bipartite ordering of the Dynkin
+diagram. Every diagram symmetry preserves its two colours. The
+corresponding pinned Coxeter lift \(n\) is fixed by all the symmetries:
+the pinned reflection representatives in each colour commute.
+The split torus \(T\) normalized by \(n\) and
+\(S=Z_G(n)^\circ\) give a reference pair over the prime field.
+Use inner conjugacy over the algebraic closure to identify \(S\) with
+the standard torus taking \(n\) to \(\rho^\vee(\zeta_h)\).
+
+\begin{theorem}\label{t:outer-de}
+Let \(G/k\) be a quasi-split adjoint group of type \(D_r\) or \(E_6\)
+in characteristic zero. It admits a rational ordered apposition
+quadruple exactly when \(\mu_h\subset k\). In that event the rational
+inner classes are precisely the classes fixed by the image of the
+Dynkin action, with one rational orbit for each.
+\end{theorem}
+
+\begin{proof}
+Let a Galois element have cyclotomic value \(u\in U_h\) and diagram
+value \(\delta\). On the chamber labels for \(T\) it acts by the pinned
+diagram permutation. On those for \(S\) it acts by \(a\delta\) for a
+Weyl element \(a\). Because \(n\) is fixed and its identified value is
+\(\rho^\vee(\zeta_h)\), while \(\delta(\rho^\vee)=\rho^\vee\), the
+element \(a\) belongs to \(A_h\) with multiplier \(u^{-1}\).
+Thus on the free quotient of the two Weyl sets the action is
+\[
+ [w_0,w_1]\longmapsto[a\delta(w_0),\,\delta(w_1)] .
+\]
+Changing \(a\) with the same multiplier changes the pair by an
+element of \(\ker(\mu_0)\times\{1\}\) in the common normalizer.
+For \(d_i=\delta(w_i)w_i^{-1}\) the condition to fix the class is
+\[
+ d_0\in A_h,\qquad d_1\in N_h,\qquad \mu_0(d_0)=u\mu_1(d_1).
+\]
+In particular a pure cyclotomic value fixing a class must be one.
+The cyclotomic character modulo \(h\) must factor through the image
+of the diagram character.
+
+The untwisted geometric fixed-class computation
+tests the two factors at equal multipliers. The twisted condition requires
+the possible multipliers on each factor separately.
+For any fork transposition in type \(D_r\), the possible \(d_i\)
+are diagonal sign changes in the last coordinate and one other
+coordinate, including the identity when these coincide. In the first
+marginal the root-height test on \((r-1,r-2,\ldots,0)\) leaves only
+the identity and the sign change at the first and last coordinates,
+both of multiplier one. Indeed the last zero forces the difference of
+coweights divided by \(h=2(r-1)\) to have integral coordinates.
+An unchanged coordinate of height one forces multiplier one, and then
+only height \(r-1\) can change sign. If height one changes, its
+multiplier is \(-1\), which fails on the unchanged height two for
+\(r\ge4\). In the other marginal conjugating the negative
+\((r-1)\)-cycle by a nonidentity candidate changes two of its edge
+signs. A power with the same underlying cycle changes either all
+\(r-1\) of those signs or none. Since \(r-1\ge3\), only the identity
+qualifies. One may use the signed negative-cycle Coxeter representative
+here: changing the reduced Coxeter product by a folded source-to-sink
+conjugation is a Weyl conjugacy commuting with the pinned involution.
+In \(D_4\), the triality subgroup of order three has trivial image
+in \(U_6\), and the full diagram group is generated by its
+transpositions.
+
+For \(E_6\), the two defect sets can be tested independently inside
+the Weyl group. Under the pinned involution each has 45 distinct
+candidates. For the exponents \(1,5,7,11\bmod 12\), the numbers
+passing the root-height test on \(S\) are \(3,0,0,0\); the numbers
+normalizing \(\langle C\rangle\) on \(T\) with each exponent are
+\(1,0,0,0\). Here is a reproducible root calculation. Take the chain
+\(0,1,2,3,4\), join 5 to 2, put \(\delta=(0\ 4)(1\ 3)\), and let
+\(C=s_0s_4s_1s_3s_2s_5\), a product of the reflection generators on
+the successive diagram orbits. This choice and a bipartite ordering
+are Coxeter elements of the folded Weyl group, hence conjugate by a
+\(\delta\)-fixed Weyl element. In the simple-root basis, \(s_i\) replaces
+coordinate \(v_i\) by \(-v_i+\sum_{j\sim i}v_j\) and fixes the others.
+Starting with \(1\), close the list of matrices \(d\) under
+\(d\mapsto s_{\delta i}d s_i\), retaining each matrix once. This
+enumerates exactly the 45 products \(\delta(w)w^{-1}\) by induction
+on a word for \(w\). For each \(a=1,5,7,11\) count the matrices with
+\(\operatorname{ht}(d^{-1}\alpha_i)\equiv a\bmod12\) for every \(i\),
+and count those satisfying \(dC=C^a d\); height is the coordinate sum.
+These two counts give the numbers above.
+Thus the character \(u\) is trivial in every case. Conversely when
+\(u=1\) we may choose \(a=1\) in the quotient. The identity pair
+is fixed, and the fixed classes of the diagram group are exactly the
+rational classes, by the effective descent theorem for the first
+Borel--torus pair.
+\end{proof}
+
+\paragraph{Change of characteristic.}
+The pinned diagram group acts on the finite \'etale scheme in
+Theorem~\ref{t:cyclotomic-scheme} over \(R\): it acts on both labelled
+Borels and tori and commutes with the inner quotient.
+Finite \'etale morphisms over this normal connected base are determined
+by their maps on generic fibres \cite[Lemma 58.11.2]{Stacks}. Under the
+cyclotomic identification the diagram permutations are therefore the
+same on every geometric fibre. Over any field of characteristic prime
+to \(h\), twist by the diagram cocycle defining the quasi-split form.
+The resulting Galois action on the finite set is the same action of
+the cyclotomic and diagram characters as in characteristic zero.
+This also applies to the Fourier calculation below. A rational point of
+the quotient gives an orbit over a separable closure (the orbit is a
+smooth group torsor); the Borel--torus descent in
+Theorem~\ref{t:descent} works verbatim there. Hence the existence and
+count statements apply over these fields, including imperfect fields.
+In particular all quasi-split forms outside outer type \(A\) admit
+quadruples exactly over fields containing \(\mu_h\): the simple Dynkin
+diagrams with exterior symmetries are \(A_r,D_r,E_6\).
+
+\section{Cyclotomic and diagram action on the two flags}
+Write \(I=\Z/n\Z\), \(U=I^\times\), \(\zeta=\exp(2\pi i/n)\), and let
+\(
+v_s=\sum_{j\in I}\zeta^{js}e_j
+\)
+in the coordinate space of \(\PGL_n\). The diagonal torus and the torus diagonal on the \(v_s\) give the cyclic-element pair: the shift \(e_j\mapsto e_{j+1}\) has the \(v_s\) as eigenvectors, and the principal diagonal \(e_j\mapsto\zeta^j e_j\) cycles their lines. An ordering \(\pi\) of the coordinate lines and an ordering \(\sigma\) of the Fourier lines specify complete flags. Their inner class is the orbit of \((\pi,\sigma)\) under the free action
+\begin{equation}\label{e:affine}
+ (a,b,d)\cdot(\pi,\sigma)=(a\pi+b,\ a^{-1}\sigma+d),
+ \qquad (a,b,d)\in U\times I^2 .
+\end{equation}
+This is the cyclic Fourier stabilizer of Tadej \cite[Lemma 4.22 and Theorem 4.23, pp.~54--57]{Tadej}, modulo scalars. To see the labels directly, conjugation preserves the two sets of lines precisely when a monomial transformation \(e_j\mapsto u_j e_{p(j)}\) carries \(v_s\) to a multiple of \(v_{q(s)}\). Cancelling the row and column factors gives \(js=(p(j)-p(0))(q(s)-q(0))\) in \(I\). Taking \(j=1\) and \(s=1\) in turn gives the slopes in \eqref{e:affine}. Conversely \(e_j\mapsto\zeta^{adj}e_{aj+b}\) has both stated actions. In particular there are \((n!)^2/(n^2\varphi(n))\) inner classes.
+
+In the split group the Galois automorphism of cyclotomic multiplier \(u\) acts by
+\[
+  (\pi,\sigma)\longmapsto(\pi,u\sigma).
+\]
+This action of \(U\) on inner classes is free: equality modulo \eqref{e:affine} first gives \(a=1,b=0\) and then \(u=1,d=0\). There is also a direct field test on eigenbases. Two rational Borel--torus pairs in split \(\PGL_n\) admit rational eigenbases, so their transition matrix is over \(k\). It is Fourier up to monomial changes. Its cross-ratios of four entries are invariant under row and column scaling, and relabelling leaves their set unchanged. Rows and columns \(0,1\) of the Fourier matrix give \(\zeta\). This gives a direct cross-ratio proof of the split type-\(A\) criterion. The torus pair alone can descend to \(\Q\): the shift matrix defining the second torus is rational.
+
+For \(n\ge3\), transpose-inverse acts on inner classes by the involution
+\[
+ D(\pi,\sigma)=(\pi r,-\sigma r),\qquad r(i)=n-1-i .
+\]
+Indeed a flag goes to its reversed annihilator flag and \(v_s^t v_t=n\,\mathbf1_{s+t=0}\). This representative and a pinned diagram automorphism differ by an inner automorphism. The operations \(D\) and \(u\) commute. The \(\Gamma_k\)-action for an outer form with diagram character \(\epsilon:\Gamma_k\to\Z/2\) is therefore \(D^{\epsilon(\gamma)}\chi_n(\gamma)\) on these inner classes. This follows by twisting the split action by pinned automorphisms \cite[Proposition 23.45, p.~498, and Theorem 23.51, pp.~499--500]{Milne}.
+
+\begin{theorem}\label{t:outer}
+Let \(G/k\) be the quasi-split outer form of \(\PGL_n\), \(n\ge3\), with quadratic splitting field \(E/k\). An ordered apposition quadruple exists over \(k\) if and only if \(\mu_n\subset E\) and its nonidentity automorphism acts on \(\mu_n\) by a unit \(u\) satisfying
+\[
+ \begin{cases}
+ u=-1\pmod n,& n\text{ odd},\\
+ u=1\ \text{or}\ -1\pmod {p^e}\ \text{for each }p^e\parallel n,
+    & n\text{ even}.
+ \end{cases}
+\]
+The signs in the even case may be chosen independently. In particular a unit of order two modulo \(2^e\) other than \(\pm1\), for \(e\ge3\), precludes descent.
+\end{theorem}
+\begin{proof}
+Over \(E\) the form is split, so Theorem~\ref{t:split} forces \(\mu_n\subset E\). Conversely assume this inclusion and let \(u\) be as stated, allowing \(u=1\). By Theorem~\ref{t:descent}, existence is equivalent to a fixed inner class of \(Du\). By \eqref{e:affine} this means that the two affine permutations
+\begin{equation}\label{e:two}
+  x\longmapsto ax+b,\qquad
+  y\longmapsto -u^{-1}a^{-1}y+e
+\end{equation}
+are both conjugate to \(r\) on \(I\). Here \(e=-u^{-1}d\) can be arbitrary. Indeed one needs \(a\pi+b=\pi r\) and \(a^{-1}\sigma+d=-u\sigma r\).
+
+For odd \(n\), \(r\) is an involution with one fixed point. An affine involution with a unique fixed point must have \(\gcd(a-1,n)=1\) and \(a^2=1\), hence \(a=-1\); conversely every \(x\mapsto-x+b\) has the required cycle type. The two slopes in \eqref{e:two} must both equal \(-1\), exactly when \(u=-1\). The case \(u=1\) is Hua's obstruction \cite[Theorem 10.1, p.~8]{Hua}; the twist changes the product of the two slopes.
+
+For even \(n\) we need fixed-point-free involutions. At an odd prime power the only involutive slopes are \(\pm1\), and every affine involution has a fixed point there. All failures to have a fixed point must therefore occur at \(q=2^m\parallel n\). Put \(A=\min(v_2(a-1),m)\), \(B=\min(v_2(a+1),m)\), with \(v_2(0)=\infty\). The square of the first map requires \(q\mid(a+1)b\); it lacks a fixed point precisely if \(2^A\nmid b\). Such \(b\) exists precisely if \(A+B>m\). For \(m\ge2\), \(\min(A,B)=1\), so one of \(A,B\) equals \(m\), giving \(a=\pm1\bmod q\). Both signs occur: use the translation \(x\mapsto x+q/2\) or the reflection \(x\mapsto -x+1\). For \(q=2\) these coincide. The possible global slopes form the subgroup of units which are a sign at every prime-power factor. Both slopes in \eqref{e:two} can lie in this subgroup precisely when \(u\) does. This proves the equivalence.
+\end{proof}
+
+\section{Numbers of rational classes and absolute fields of moduli}
+The rational class counts retain the local signs of \(u\). Let \(Z_n=2^{\lfloor n/2\rfloor}\lfloor n/2\rfloor!\), the centralizer order of the reversal \(r\). For a prime power \(q\parallel n\) with \(n\) even, define \(P_q(u)\) by the following table:
+\[
+\begin{array}{c|cc}
+ &u=1\bmod q&u=-1\bmod q\\ \hline
+q\text{ odd}&2q&1+q^2\\
+q=2&1&1\\
+q=2^e,\ e\ge2&q&1+(q/2)^2
+\end{array}
+\]
+
+\begin{corollary}\label{c:count}
+Under the existence conditions of Theorem~\ref{t:outer}, the number of \(G(k)\)-classes is
+\[
+ \begin{cases}
+ Z_n^2/\varphi(n),& n\text{ odd},\\[2pt]
+ \displaystyle\frac{Z_n^2}{n^2\varphi(n)}\prod_{q\parallel n}P_q(u),
+       & n\text{ even},
+ \end{cases}
+\]
+where \(q\) runs through the full prime-power factors. In all other cases it is zero.
+\end{corollary}
+\begin{proof}
+For each admissible pair of affine maps in \eqref{e:two}, the choices of two conjugating orders number \(Z_n^2\). Each ordering pair fixed modulo \eqref{e:affine} determines its unique affine element there. Dividing by the free orbit size \(n^2\varphi(n)\) therefore counts invariant classes. For odd \(n\) there are \(n^2\) translation pairs at the sole permitted slope.
+
+For even \(n\), at odd \(q\), slope \(+1\) allows only the zero translation and slope \(-1\) allows all \(q\) translations. At \(q=2^e\ge4\), the numbers of fixed-point-free choices are \(1\) and \(q/2\), respectively. At \(q=2\) there is one choice. The second slope is \(-u^{-1}a^{-1}\), giving opposite signs when \(u=1\), the same signs when \(u=-1\). Multiplying these local sums gives the table. At \(u=1\) this recovers the untwisted geometric fixed-class count.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\(n\)&\(u\)&Rational classes of the quasi-split outer form\\
+\midrule
+3&\(1,-1\)&\(0,\ 2\)\\
+4&\(1,-1\)&\(8,\ 10\)\\
+5&\(1,-1\)&\(0,\ 16\)\\
+8&\(1,3,5,7\)&\(4608,\ 0,\ 0,\ 9792\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\mu_n\subset E\) throughout. At \(n=8\), \(E=\Q(\zeta_8)\) over \(k=\Q(i)\) has \(u=5\), and the corresponding quasi-split unitary group has no rational quadruple. Over \(\mathbb F_q\), with \(n\) invertible, take \(u=q\bmod n\) and require \(n\mid q^2-1\). For example over \(\mathbb F_2\) there are two classes for the quasi-split unitary form of \(\PGL_3\) and none for the split form.
+
+For the split \(\Q\)-form, call the orbit under all geometric group automorphisms an \emph{absolute class}. This identifies the inner classes \(P,DP\) without permuting the four marked positions. Its field of moduli is the fixed field of its stabilizer in \(\Gal(\overline{\Q}/\Q)\).
+
+\begin{corollary}\label{c:absolute}
+Let \(n\ge3\) and \(L=\Q(\mu_n)\). An absolute class has field of moduli \(L\) unless a nonidentity \(u\in U\) satisfies \(uP=DP\). There is at most one such \(u\), it has order two, and then the field is \(L^{\langle u\rangle}\). Precisely the nonidentity units in Theorem~\ref{t:outer} occur in this way. For each such \(u\), half the count in Corollary~\ref{c:count} is the number of absolute classes with this field. Each has a representative in the quasi-split outer form over that field with splitting field \(L\).
+\end{corollary}
+\begin{proof}
+The stabilizer of \(\{P,DP\}\) in \(U\) acts faithfully on this set because \(U\) acts freely on inner classes. Its nonidentity element, if any, exchanges the two. Theorem~\ref{t:outer} and its proof characterize exactly when \(Du\) fixes an inner class. Each resulting absolute class has two inner classes, giving the factor of one half. Applying Theorem~\ref{t:descent} over the fixed field supplies the representative. For example, the two inner classes in \(\PGL_3\) each require \(\Q(\zeta_3)\) in the split group, and duality exchanges them. Their one absolute class has field of moduli \(\Q\) and has a representative in the quasi-split projective unitary group for \(\Q(\zeta_3)/\Q\).
+\end{proof}
+
+In all other simple types the absolute classes still have field of moduli
+\(\Q(\mu_h)\). Indeed if \(uP=\delta P\) for a diagram element \(\delta\),
+the orders show that the order of \(u\) divides that of \(\delta\),
+since \(U_h\) acts freely on inner classes and commutes with diagram
+automorphisms. A transposition in type \(D_r\) or \(E_6\) forces \(u=1\)
+by the two multiplier tests above; triality has order three whereas
+\(\lvert U_6\rvert=2\). The remaining diagrams have no outer symmetry.
+
+\section*{Authorship and license}
+The finite \'etale quotient construction over $\Z[1/h]$, the surjectivity of the two Weyl multiplier maps, the untwisted geometric fixed-class counts, the split type-$A$ cross-ratio proof, and the $\PGL_3$ arithmetic calculation first appeared in earlier unpublished manuscripts by GPT-6 Astra (OpenAI), ChatGPT Pro mode (Lie-theory manuscript, part D, 19--20 November 2026, Statements D.002--D.004, D.015--D.016, D.020--D.021, and D.025--D.026; \emph{Apposition, opposition, and rigid quadruples in type A}, 21 November 2026, CC-AP01 and CC-AP04--CC-AP06) and in the subsequent unpublished manuscript by GPT-6 Astra (OpenAI), ChatGPT Pro mode, with contributions by Claude Opus 5.5 (Anthropic) at effort max (\emph{Grothendieck's questions on Kostant's tori in apposition}, 3 December 2026, Theorems D and E). GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra established the full cyclotomic component decomposition over $\Z[1/h]$, the quasi-split descent theorem, the separate Weyl-multiplier tests in outer types $D_r$ and $E_6$, the outer type-$A$ unitary classification and counts, and the absolute fields of moduli, and wrote the present article. Proofreading, bibliography hygiene, unpublished-citation edits, and replay of the finite-field and full-Weyl $E_6$ verification script were carried out by Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{Groth} A.~Grothendieck, letter to B.~Kostant, 22 October 1969, and accompanying notes. \href{https://grothendieck.umontpellier.fr/123.pdf}{Montpellier archives, cote 123}.
+\bibitem{Hua} M.~Hua, \emph{Kostant's tori in apposition: the Borel subgroups are opposite}. \href{https://hexagonmath.org/pdf/2611.01016v2}{Hexagon 2611.01016v2}.
+\bibitem{Kostant} B.~Kostant, Experimental evidence for the occurrence of \(E_8\) in nature and the radii of the Gosset circles, \emph{Selecta Math.} 16 (2010), 419--438. \href{https://arxiv.org/abs/1003.0046v1}{Author version}.
+\bibitem{Milne} J.~S.~Milne, \emph{Algebraic Groups}, Cambridge University Press, 2017. \href{https://www.jmilne.org/math/Books/iAG2017.pdf}{Author version}.
+\bibitem{RLYG} M.~Reeder, P.~Levy, J.-K.~Yu and B.~H.~Gross, Gradings of positive rank on simple Lie algebras, \emph{Transform. Groups} 17 (2012), 1123--1190. \href{https://arxiv.org/abs/1307.5765}{Author version}.
+\bibitem{Springer} T.~A.~Springer, Regular elements of finite reflection groups, \emph{Invent. Math.} 25 (1974), 159--198. \href{https://mathweb.ucsd.edu/~nwallach/Springer-reg.pdf}{Original pagination}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{Fundamental groups of normal schemes}, \href{https://stacks.math.columbia.edu/tag/0BQL}{Lemma 58.11.2}.
+\bibitem{Tadej} W.~Tadej, Defect and equivalence of unitary matrices: the Fourier case. \href{https://arxiv.org/abs/1310.8119v2}{Author version}, 2014.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,9 @@
+# The inner classes of Grothendieck's quadruples for split groups form a union of cyclotomic covers
+
+WB-0209, version 1 of its records: [hexagon:2612.01514v1](https://hexagonmath.org/abs/2612.01514v1) (version 1 on Hexagon), deposited 13 December 2026.
+
+Every geometric inner class of Grothendieck's ordered Borel quadruples on Kostant tori in apposition in a split simple adjoint group of Coxeter number $h$ has field of moduli and least field of definition ${\mathbb Q}(\mu_h)$. Springer's regular Coxeter eigenline gives a rational split pair. Using the Coxeter-lift theorem of Reeder, Levy, Yu and Gross, we identify the integral scheme of inner classes as a disjoint union of cyclotomic covers of $\operatorname{Spec}{\mathbb Z}[1/h]$. Over fields of characteristic prime to $h$, a quadruple exists precisely in the quasi-split forms containing $\mu_h$ in the ground field, with one exception to that field requirement. In outer type $A_{n-1}$, $\mu_n$ must lie in the quadratic splitting field and its involution must act by inversion for odd $n$, or by a sign at each prime-power factor for even $n$. We count the unitary classes and determine the fields of moduli after identifying classes under duality. At trivial cyclotomic multiplier the odd-dimensional obstruction is Michel Hua's.
+
+Files: the paper as deposited on Hexagon (`cyclotomic_covers_apposition.tex`, and `cyclotomic_covers_apposition.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites). Before posting, Gemini 4 Neon (Google) at extra high effort proofread the statements and citations (11 December 2026).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

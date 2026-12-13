@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=27mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Lie}{Lie}\DeclareMathOperator{\Out}{Out}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\title{Grothendieck's split normalizer for Kostant's tori in apposition has a power of two conjugacy classes of multiplier sections}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\Claude Opus 5.5 (Anthropic) at effort max\\GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{10 December 2026}
+\hypersetup{pdftitle={Grothendieck's split normalizer for Kostant's tori in apposition has a power of two conjugacy classes of multiplier sections},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\begin{document}\maketitle
+\begin{abstract}
+When Grothendieck's simultaneous normalizer of two of Kostant's tori in apposition admits a multiplier section, we classify the sections up to conjugacy. At odd Coxeter number there is one conjugacy class. At even Coxeter number the classes form a torsor under an elementary abelian two-group whose rank is given by the prime factors of the Coxeter number and the center of the simply connected cover. The calculation uses Michel Hua's two Weyl projections, Springer's Coxeter centralizer, and Matt E's cohomology calculation for the full cyclotomic module. The smaller central coefficients contribute an additional dyadic case. The extension has no section in types $C_{4m}$, $E_6$, $F_4$ and $E_8$. In these types one can locate the obstruction in just one projection. The proved normalizer formula supplies the premise in Hua's two-class theorem. In rank at least two outside even-rank type $A$, both classes have pinned representatives. In even-rank type $A$, Hua's affine obstruction excludes every outer-invariant class.
+\end{abstract}
+
+\section{Two Weyl projections}
+In the simultaneous normalizer of two tori in apposition, the conjugacy classes of homomorphic lifts of the multipliers are counted by the two-primary part of the kernel and the odd primes dividing the Coxeter number. At odd Coxeter number all sections are conjugate. Grothendieck's letter to Kostant of 22 October 1969 records the order of the normalizer and of the orbit set of Borel pairs. His accompanying notes describe two Weyl-group extensions and ask whether all the units occur \cite[sheets 21--22 and scans 26, 29, 31, 35, 47]{G}. Michel Hua identified the intrinsic principal subgroup and used a fibre product to compute the orbits \cite[Part II, Problem~7, pp.~446--448]{HuaProblem}, \cite[\S\S10--11]{Hua}. Kostant already gives the full multiplier quotient for the Coxeter element in the second Weyl group \cite[(0.6), author p.~3]{Kostant}. Springer's cyclic centralizer theorem identifies its kernel \cite[Corollary 4.4, p.~171]{Springer}. The splitting by type and the two Weyl projections were established in an earlier unpublished note (see Authorship and license). Matt E computed $H^1(U_h,\mu_h)$ for the full cyclotomic module \cite[prime-power calculation and the three cases following it]{Matt}. We determine the conjugation action on the two kernel factors, include the smaller central coefficients, and count the inequivalent splittings.
+
+Let $G$ be complex, simple and adjoint, of Coxeter number $h$. Write $U_h=(\Z/h)^{\times}$ and $Z_{\mathrm{sc}}=Z(G_{\rm sc})$ for the center of the simply connected cover. A principal element is conjugate to $c=\rho^\vee(\zeta)$, where $\zeta=\exp(2\pi i/h)$ and every simple root has value one on the coweight $\rho^\vee$. Its connected centralizer is $T_0$. A maximal torus $T_1$ is in apposition to $T_0$ for $c$ when $c$ normalizes $T_1$ and its image $C$ in $W_1=W(G,T_1)$ is a Coxeter element. Put $W_0=W(G,T_0)$ and
+\[
+ K=N_G(T_0)\cap N_G(T_1),\quad A=\{w\in W_0:w(c)\in\langle c\rangle\},\quad N=N_{W_1}(\langle C\rangle).
+\]
+Both finite groups act on the respective cyclic group by a unit, denoted by $\mu_0$ and $\mu_1$. With $X_*(T_0)=P^\vee$, the first test is $w\rho^\vee\equiv a\rho^\vee\pmod {hP^\vee}$. For a different identification of $T_0$ use the actual exponent of $c$ in $P^\vee/hP^\vee$.
+
+\begin{theorem}\label{main}
+Put $F=T_1^c\simeq Z_{\mathrm{sc}}$ and $M=\langle c\rangle\times F$. The normalizer $K$ has no section over $U_h$ in types $C_{4m}$ $(m\ge1)$, $E_6$, $F_4$, and $E_8$. In each remaining type it is $M\rtimes U_h$ with $a\cdot(c^j,f)=(c^{aj},f^{a^{-1}})$.
+
+Write $h=2^e m$ with $m$ odd, and let $\omega(m)$ count its distinct prime factors. If the two-primary part of $M$ has cyclic factors of orders $2^{t_1},\ldots,2^{t_s}$, form
+\[
+ D=s\omega(m)+\sum_{i=1}^{s}b(e,t_i),\qquad
+ b(e,t)=\begin{cases}
+ 0 & e=1,\\
+ 1 & e=2\text{ or } e=t\ge3,\\
+ 2 & e\ge3,\ t<e.
+ \end{cases}
+\]
+For $h$ odd the empty sum gives $s=D=0$. In the split types, the $K$-conjugacy classes of sections form a torsor under $(\Z/2)^D$. Each class contains $h|Z_{\mathrm{sc}}|/2^s$ distinct sections. The image $J$ of any section has normalizer equal to its centralizer, namely $M[2]\times J$.
+\end{theorem}
+The formula for $D$ includes the full-coefficient case of Matt E \cite{Matt}. The splitting assertion and the fibre-product identification $K=A\times_{U_h}N$ appeared in earlier unpublished notes (see Authorship and license) and are recalled in self-contained form below. The reciprocal action in \S\ref{structure} reduces section conjugacy to ordinary crossed homomorphisms. Their local calculation in \S\ref{sections} accounts for the distinction between the largest dyadic cyclic factor and the smaller ones. For instance, at Coxeter number eight, types $A_7,B_4,C_4$ have four, eight and zero conjugacy classes of sections respectively. Section~\ref{outer} applies the two projections to Hua's question about outer symmetries.
+
+\section{The normalizer and its kernel}\label{structure}
+We recall the argument making Hua's fibre product unconditional. Kostant's cyclic element
+\[
+ x=\sum_{i=1}^r b_i e_{\alpha_i}+b_0 e_{-\theta},\qquad b_i\ne0,
+\]
+has centralizer $T_1$ and lies in the primitive $\zeta$-eigenline of $c$ in $\Lie T_1$. Here $\theta$ is the highest root. The root-space description, the characterization of regular semisimplicity, and transitivity of $T_0$ on such centralizers for a fixed $c$ are \cite[Proposition 1.1, Theorems 1.2--1.4, Proposition 1.8 and Theorem 1.9, author pp.~5--8]{Kostant}. Every regular element of order $h$ in the adjoint group is principal, and a representative of a Weyl Coxeter element is principal \cite[after Theorem 1.7, author pp.~7--8]{Kostant}. Thus there is one inner orbit of ordered pairs. If $t\in T_0$ normalizes $T_1$ then it scales $x$, since it commutes with $c$. The simple roots take the same value $\lambda$ on $t$ and the negative highest root also takes this value. Hence $\lambda^h=1$. The simple roots are a character basis in adjoint type, so $t$ is a power of $c$. If $t$ belongs to both tori it fixes $x$ and $\lambda=1$. These are Hua's intrinsic intersection and rigidity arguments \cite[Part II, Problem~7, pp.~446--448]{HuaProblem}.
+
+Now $K$ acts on the intrinsic cyclic group $T_0\cap N_G(T_1)=\langle c\rangle$. For $a\in U_h$ the element $c^a$ has the same order and is regular since its root values are unit powers of those of $c$. Choose $n$ conjugating $c$ to $c^a$. Both connected centralizers are $T_0$, so $n$ normalizes $T_0$. The torus $nT_1n^{-1}$ is stable under $c$, acting through a conjugate of $C^{a^{-1}}$. The primitive eigenspaces of $C$ are regular lines \cite[remark following Theorem 0.2, author p.~3]{Kostant}, using the primitive eigenvalue calculation of Coleman \cite[Lemma~1, pp.~351--352]{Coleman}. A regular $\zeta$-eigenvector on this conjugate torus therefore has a cyclic centralizer for $c$. Kostant's transitivity gives $t\in T_0$ carrying that torus back to $T_1$. Then $tn\in K$ has multiplier $a$. The same correction works starting with any given representative of $w\in A$, and leaves $w$ unchanged.
+
+The map $K\to W_0\times W_1$ has trivial kernel by the intersection of the tori. For a compatible pair lift the first Weyl component as above. The difference in the second component centralizes $C$ and is a power of $C$ by Springer. Multiplication by the corresponding power of $c$ makes the second component correct and preserves the first. This gives the pullback. If $k\in\ker\mu$, its second projection is $C^j$ and $c^{-j}k\in T_1^c$. Conversely $F=T_1^c$ centralizes $c$ and normalizes its connected centralizer. The two kernel factors commute and meet trivially. If $t\in T_1$ normalizes $T_0$, projection to $W_1$ gives $C=C^{\mu(t)}$, so $t\in F$.
+
+For the action on $F$ work on the root and weight lattices $Q\subset P$ of $T_1$. Denote by $C$ also its action on characters. Write $C=s_1\cdots s_r$ in a suitably ordered simple system. For fundamental weights $\omega_i$,
+\[
+ (1-C)\omega_i=s_1\cdots s_{i-1}\alpha_i.
+\]
+These roots are unitriangular in the simple-root basis. As $G$ is adjoint, $X^*(T_1)=Q$, giving $(1-C)P=Q$ and $P/Q\cong Q/(1-C)Q=X^*(F)$. Since $X^*(Z_{\mathrm{sc}})=P/Q$, this identifies the abstract finite diagonalizable groups. If $wCw^{-1}=C^a$, choose a positive integer representing $a$. On the quotient above,
+\[
+ w(1-C)p=(1-C)(1+C+\cdots+C^{a-1})wp.
+\]
+Each Weyl action on $P/Q$ is trivial, hence $w$ acts there by $a$. The left action on characters composes with the inverse automorphism of the torus. Thus $k$ acts on $F$ by $a^{-1}$. This also shows that the exponent of $F$ divides $h$, so the power is independent of the integer representative (apply the same identity with $a=1+h$ and $w=1$).
+
+Choose one Borel through each torus. The other choices form a torsor under $W_0\times W_1$. The inner classes of quadruples are its free $K$-orbits, since a Borel containing $T_i$ is fixed by no nonidentity Weyl element. Marking a generating principal element gives the free orbits of $\ker\mu$: every generating power is principal and the full multiplier group is realized. Writing $z=|Z_{\mathrm{sc}}|$, one recovers Grothendieck's respective counts $|W|^2/(hz\varphi(h))$ and $|W|^2/(hz)$ \cite{G}. In type $A_{n-1}$ the two Weyl sets are the coordinate and Fourier eigenlines; their affine permutations $(j,s)\mapsto(aj+b,a^{-1}s+d)$ have principal multiplier $a^{-1}$. This checks the reciprocal kernel action in an independent marking.
+
+\section{Which multipliers have compatible sections?}\label{split}
+A section of the pullback is exactly a pair of homomorphic sections of $A$ and $N$ over $U_h$. We give the classical constructions and reduce the exceptional obstruction calculation to one reflection word per type. We use the usual simple root coordinates and Cartan classification \cite[Appendix C, Theorem C.56 and diagram table, pp.~625--626]{Milne}.
+
+For $N$ in type $A_{r}$ identify the letters with $\Z/(r+1)$, with $C$ translation by one. Multiplication by a unit is a section. In types $B_r,C_r$ a negative $r$-cycle permutes the signed letters regularly. Label them by $\Z/(2r)$ so changing sign adds $r$. Multiplication by an odd unit respects signs and gives a section. In $D_r$ use a negative $(r-1)$-cycle and negate the last coordinate. Multiply on its $2(r-1)$ signed letters as before and choose the sign on the last coordinate for even parity. This correction is multiplicative. In $G_2$ a reflection inverts the rotation $C$. For $E_7$ the unit $5$ generates $U_{18}$. A lift $w$ has $w^6=C^k$, so commutation with $w$ gives $4k=0\pmod {18}$. The determinant of $C$ is $-1$ and that of $w^6$ is $1$, forcing $k=0$. Hence $w$ has order six.
+
+For $A$ in type $A_{r}$ the eigenvalues of $c$ on the standard projective lines are labeled by all residues modulo $r+1$ up to a common scalar. Multiplication on the labels gives a section. In type $B_r$ one has $P^\vee=\Z^r$ and the coordinates of $\rho^\vee$ are $r,r-1,\ldots,1$. Multiplication by $a\in U_{2r}$ permutes the pairs of signed residues, with its sign at the self-opposite residue $r$ taken positive. This gives a signed permutation carrying $\rho^\vee$ to $a\rho^\vee$ modulo $2r$. More precisely one uses the inverse permutation on the basis positions so the vector of their labels transforms by $a$; multiplication is commutative and the lifts still compose. In type $D_r$ take the coordinates $r-1,r-2,\ldots,1,0$ modulo $2r-2$. Keep $r-1$ positive, and choose the sign at zero to give even parity. The construction already gives the requisite congruence modulo $h\Z^r$ and hence modulo $hP^\vee$.
+
+In type $C_r$ the simple roots are $e_i-e_{i+1},2e_r$. Thus $P^\vee=\Z^r\cup(\Z+\tfrac12)^r$ and the doubled coordinates of $\rho^\vee$ are $2r-1,2r-3,\ldots,1$. They represent all odd residues modulo $4r$ up to sign. Each unit modulo $4r$ gives a signed permutation of these pairs, with a faithful action on the signed labels since $1$ is among them. Reduction to $U_{2r}$ gives its multiplier: adding $2r$ simultaneously to the doubled coordinates is allowed by $hP^\vee$, and for odd labels this is multiplication by $1+2r$. Conversely a signed permutation satisfying the multiplier congruence has exactly one of these two common choices for its doubled coordinates. Hence $A=U_{4r}$, and its map to $U_{2r}$ is ordinary reduction. For $2r=2^e m$ the odd component is unchanged. For $e=1$ the dyadic target is trivial, and for $e=2$ one lifts $-1$ by $-1$. For $e\ge3$ either lift of $5\bmod 2^e$ has order $2^{e-1}$ modulo $2^{e+1}$, twice its order modulo $2^e$. Indeed for an integer $v\equiv5\pmod8$, successive squaring gives $v_2(v^{2^j}-1)=j+2$. This proves the obstruction exactly for $4\mid r$.
+
+For $G_2,F_4,E_8$ the kernel of $A\to U_h$ is trivial. In $E_6$ it has order three and the quotient order four, so a Sylow two-subgroup is a complement. In $E_7$ it has order two and $-1\in W_0$ is central with multiplier $-1$. If $w$ lifts $5\in U_{18}$, then $w^3$ is $-1$ times a kernel element, so $w^6=1$ and $w$ gives a section.
+
+For the remaining Coxeter normalizers use the integral simple reflections. The following short certificates establish the exceptional power obstructions using only one coset representative in each case. Take $C=s_1\cdots s_r$. In $F_4$ the chain is $1,2,3,4$ with long roots $1,2$. The diagram edges for $E_6$ are $13,24,34,45,56$, and $E_8$ has the additional edges $67,78$. Concatenated digits denote the product of those reflections in the written order. The words satisfy $wC=C^a w$ and $w^2=C^k$.
+\[
+\begin{array}{c|c|c|c|l}
+ &h&a&k& w\\\hline
+ F_4&12&5&9&\mathtt{2343231232}\\
+ E_6&12&5&3&\mathtt{245645341324543}\\
+ E_8&30&19&25&\mathtt{3456782456734562453413245678}\,\mathtt{4324567564534132456132452413}
+\end{array}
+\]
+For verification on simple-root coefficient columns start with the identity matrix and multiply on the right, for digit $i$, by $S_i=I-e_i A_{i,*}$ where $A_{ij}=\langle\alpha_i^\vee,\alpha_j\rangle$. The diagonal entries are two, the edges have entries $-1$ in both orders except for $A_{32}=-2$ in $F_4$, and other off-diagonals vanish. Matrix multiplication then checks the two identities using at most eight rows. Every other lift is $C^j w$ by Springer's theorem, with square $C^{k+(a+1)j}$. For $h=12$ its exponent is $3$ or $9$. For $h=30$ it is $5,15$ or $25$. Each $a$ in the table has order two, so none can be the image of that unit under a homomorphic section. This proves the asserted splitting table.
+
+\section{Conjugacy classes of sections}\label{sections}
+Fix one section whenever the sequence splits. Any other section differs from it by a function $d:U_h\to M$ with $d(uv)=d(u)+u d(v)$ in additive notation. Changing the section by conjugation by $x\in M$ adds a function $u\mapsto(u-1)x$, up to the sign of $x$. This gives the usual parametrization of complements by $H^1(U_h,M)$ \cite[\S2, p.~3]{Burkhart}. Conjugacy in $K$ gives exactly the same classes: for a complement $J$ every element of $K$ has the form $xj$ with $j\in J$, hence conjugates $J$ as $x$ does. The stabilizer in $M$ of any section is $M^{U_h}$. It consists precisely of the elements of order dividing two, by applying the multiplier $-1$ and then observing that every unit acts trivially on these elements. This gives the asserted size of a class. A normalizer element in $M$ fixes each element of $J$, because projection on $U_h$ is unchanged and $J$ maps there bijectively. Since $J$ itself is abelian, its full normalizer and centralizer are both $M[2]\times J$.
+
+Matt E's calculation \cite{Matt} already gives the full-order summand, including its odd-prime contribution. We give the prime decomposition in the notation needed for a coefficient of any order dividing $h$; the extra parity parameter for smaller dyadic coefficients affects the section count. We can compute each cyclic factor of $M$ separately. On a factor with the inverse character precompose cocycles with $u\mapsto u^{-1}$ to reduce to the ordinary unit action. For an odd-primary component, apply Sah's lemma as stated by Lang \cite[VI, \S10, Lemma 10.2, p.~303]{Lang}. Comparing $d((-1)u)$ with $d(u(-1))$ gives $-2d(u)=(u-1)d(-1)$. Since two is invertible there, every cocycle is a coboundary.
+
+On $L=\Z/2^t$, where $1\le t\le e$, the Chinese remainder decomposition $U_h=U_{2^e}\times U_m$ makes the second factor act trivially. Restrict a cocycle to these two factors. Commutation forces its second restriction to be a homomorphism into $L^{U_{2^e}}=L[2]$. Conversely any such homomorphism and any cocycle on the first factor give a cocycle on the product, and coboundaries vanish on $U_m$. Each odd prime power dividing $m$ has cyclic unit group of even order, contributing one binary character.
+
+It remains to compute $H^1(U_{2^e},L)$. At $e=1$ the group is trivial. At $e=2$ its generator $-1$ admits any cocycle value, and the coboundaries are $2L$, giving one binary choice. For $e\ge3$ use the commuting generators $-1$ and $5$, of orders two and $2^{e-2}$. These generate because successive squaring gives the latter order and all powers of $5$ are one modulo four. If their cocycle values are $x,y$, the commutation and power relations say
+\[
+ 2y=-4x,\qquad 2^{e-2}y=0\quad\text{in }L.
+\]
+For the second relation the geometric sum of the powers of $5$ has valuation $e-2$, by the same squaring calculation. These are all the restrictions, and coboundaries give the pairs $(-2v,4v)$. Thus $y=-2x+\epsilon 2^{t-1}$ with $\epsilon\in\{0,1\}$. If $t<e$ the second relation holds for every $x$ and $\epsilon$. If $t=e$, it holds exactly for even $x$. Subtracting a coboundary changes $x$ by an arbitrary even element while preserving $y+2x$. The surviving parameters are $\epsilon$ and, precisely when $t<e$, the parity of $x$. They are independent binary additive parameters. This proves Theorem~\ref{main}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.2cm,y=.61cm,every node/.style={inner sep=2pt}]
+\node[anchor=east] at (0,2.4) {type}; \node[anchor=east] at (0,1.5) {two-primary kernel}; \node[anchor=east] at (0,.5) {section classes};
+\foreach \x/\ty/\ker/\num in {1/A_7/{C_8\times C_8}/4,3/B_4/{C_8\times C_2}/8,5/C_4/{C_8\times C_2}/0}{\node at (\x,2.4) {$\ty$};\node at (\x,1.5) {$\ker$};\node at (\x,.5) {$\num$};}\draw (-2.5,1.0)--(5.65,1.0);
+\end{tikzpicture}
+\caption{Three root systems of Coxeter number eight. In $B_4$ the smaller cyclic kernel factor gives an extra binary parameter. In $C_4$ the reduction $U_{16}\to U_8$ rules out a section before conjugacy is considered. Here $C_d=\Z/d$.}
+\end{figure}
+
+\section{Fixed representatives and Hua's Coxeter-plane pair}\label{outer}
+Let $\Gamma=\Out(G)$ act through a pinning, as in \cite[Proposition 23.44 and Corollary 23.47, pp.~497--499]{Milne}. A Borel through $T_0$ is \emph{adapted} to $T_1$ if its principal element generates $T_0\cap N_G(T_1)$. For such a choice, let $x\in\Lie T_1$ span the regular primitive eigenline for that generator and the fixed $\zeta$. A chamber through $T_1$ is a Coxeter chamber for this choice if it is defined by the signs of $\operatorname{Re}(\lambda\alpha(x))$ on the roots for some $\lambda\in\C^\times$. This is Hua's definition \cite[\S10, Proposition 10.2, pp.~8--9]{Hua}. The following conclusion distinguishes the unordered pair from a singled-out quadruple.
+
+\begin{corollary}\label{outercor}
+In rank at least two, the adapted Borel and Coxeter chamber choices give exactly two inner classes. Outside type $A_{2m}$ each of these classes has a representative, with its generating principal element, fixed by the pinned diagram group. In type $A_{2m}$ no inner class of quadruples is outer-invariant. In rank one there is exactly one class and the diagram group is trivial.
+\end{corollary}
+\begin{proof}
+The two-class statement is Hua's Proposition 10.2. The normalizer premise stated before his \S10 follows from the pullback proved in \S\ref{structure}. Adapted Borels form a single orbit under $A$ because their chosen principal elements are all the generating powers of $c$ and the stabilizer of $c$ in $W_0$ is the kernel of $A\to U_h$. For a fixed such Borel its stabilizer in $K$ is $K\cap T_0=\langle c\rangle$. In rank at least two the Coxeter plane meets $2h$ chambers and $c$ rotates them by two steps. The dihedral chamber calculation is \cite[Corollary 2.46, pp.~41--42]{Heckman}. The two orbits give Hua's two classes. The rank assumption is needed: in $A_1$ the Coxeter representation is a real line, and the free-orbit formula gives $2^2/(2\cdot2\cdot1)=1$.
+
+To construct fixed representatives in the two sectors, take a pinned $(T_0,B_0)$. The sum of its simple root vectors is fixed by all diagram automorphisms. Outside $A_{2m}$ a vector in the negative highest-root space is fixed as well, by Frenkel and Gross \cite[\S13, before Corollary 10, author p.~28]{FG} (exchange the two signs of the root system). Thus $x=\sum_i e_{\alpha_i}+e_{-\theta}$ and its centralizer $T_1$ are fixed. The real form of $\Lie T_1$ given by its cocharacter lattice is stable under every diagram automorphism. Since $x$ is fixed, its real and imaginary parts are fixed. Each open sector of the Coxeter plane therefore determines a fixed Borel through $T_1$. Taking a sector from each orbit realizes both classes by actual fixed Borels. The coweight $\rho^\vee$ for $B_0$ and its principal element are fixed too. This proves the claimed lift of the pinned action. The two classes form an unordered pair. As Hua shows in the same proposition, reversing the sign of the highest-root vector interchanges their phase labels.
+
+For $A_{2m}$ use Hua's Theorem 10.1 \cite[p.~8]{Hua}. His affine argument uses only the intrinsic cyclic group, which was identified in Section~\ref{structure}. For $n=2m+1$ an automorphism representing the outer symmetry of a fixed quadruple would square to an inner automorphism fixing it, hence to the identity. Its unit multiplier $k$ would satisfy $k^2=1$. The ordered eigenlines of the two tori then give affine involutions with linear parts $-k$ and $k$, each conjugate to reversal of an odd ordered set. Each has exactly one fixed point, forcing both $k+1$ and $k-1$ to be units modulo $n$. Their product is zero, a contradiction.
+\end{proof}
+
+As a general stabilizer test, choose any $\Gamma$-fixed quadruple as origins in a permitted type, and write $w_i\in W_i$ for the two Borel coordinates. As Hua observes \cite[\S10, p.~8]{Hua}, the full automorphism group of a quadruple projects isomorphically to the stabilizer of its inner class, by inner rigidity. With $d_i(\gamma)=\gamma(w_i)w_i^{-1}$ this stabilizer consists of precisely those $\gamma$ for which
+\[
+ d_0(\gamma)\in A,\qquad d_1(\gamma)\in N,\qquad \mu_0(d_0(\gamma))=\mu_1(d_1(\gamma)).
+\]
+Indeed these are the two Weyl components of the unique element of $K$ taking the chosen coordinates to their transforms. The formula requires fixed Borel origins. It does not assert that every class stable under a subgroup has a representative fixed by that subgroup's chosen pinning.
+
+\section*{Authorship and license}
+The splitting classification by type, the fibre product $K=A\times_{U_h}N$, the orbit counts, and the $D_r$ and $E_6$ fixed cyclic constructions first appeared in an unpublished manuscript by GPT-6 Astra (OpenAI), ChatGPT Pro mode (\emph{Checks and proofs around the Esquisse dossiers}, part D, 19 November 2026, Statements D.002--D.005 and D.026). A subsequent unpublished manuscript by GPT-6 Astra (OpenAI), ChatGPT Pro mode, with contributions by Claude Opus 5.5 (Anthropic) at effort max (\emph{Grothendieck's questions on Kostant's tori in apposition}, 3 December 2026, Theorem A, \S\S4--5, \S7, and Theorem B) gave a proof of the fibre product, the type-$A$ Fourier-eigenline check, and the general pinned stabilizer test. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra wrote the present article and established the reciprocal kernel action, the single-word exceptional certificates, the smaller-coefficient dyadic cohomology rank in Theorem~\ref{main}, and the pinned realization of both Coxeter-plane sectors in Corollary~\ref{outercor}. Proofreading, bibliography hygiene, unpublished-citation edits, and replay of the cohomology and exceptional-word verification script were carried out by Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{Burkhart} M.~C.~Burkhart, \emph{Fixed point conditions for non-coprime actions}, \S2, p.~3, discussion of complements and crossed homomorphisms. \href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/0edd7b70-1291-43c8-a94c-357a1012baea/content}{Author's text}.
+\bibitem{Coleman} A.~J.~Coleman, The Betti numbers of the simple Lie groups, \emph{Canad. J. Math.} 10 (1958), 349--356. \href{https://doi.org/10.4153/CJM-1958-034-2}{Journal}.
+\bibitem{FG} E.~Frenkel and B.~Gross, A rigid irregular connection on the projective line, \emph{Ann. of Math.} 170 (2009), 1469--1512. \href{https://arxiv.org/abs/0901.2163}{Author version}.
+\bibitem{G} A.~Grothendieck, letter to B.~Kostant, 22 October 1969, and accompanying notes, Montpellier archive, \emph{Autour de Kostant}, folder 123. \href{https://grothendieck.umontpellier.fr/123.pdf}{Archive scans}.
+\bibitem{Heckman} G.~Heckman, \emph{Coxeter Groups}, notes, 10 October 2018, Corollary 2.46, pp.~41--42. \href{https://www.math.ru.nl/~heckman/CoxeterGroups.pdf}{Author's text}.
+\bibitem{HuaProblem} M.~Hua, \emph{Open questions from Grothendieck's Montpellier notes}, Part II, Problem~7, pp.~446--448, in \emph{\'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean 4, et questions ouvertes}. \href{https://hexagonmath.org/2611.00125v3}{hexagon:2611.00125v3}.
+\bibitem{Hua} M.~Hua, \emph{Kostant's tori in apposition: the Borel subgroups are opposite}, \href{https://hexagonmath.org/2611.01016v2}{hexagon:2611.01016v2}, especially \S10, Theorem 10.1 and Proposition 10.2, pp.~8--9.
+\bibitem{Kostant} B.~Kostant, Experimental evidence for the occurrence of $E_8$ in nature and the radii of the Gosset circles, \emph{Selecta Math.} 16 (2010), 419--438. \href{https://arxiv.org/abs/1003.0046v1}{Author version}.
+\bibitem{Lang} S.~Lang, \emph{Algebra}, revised third ed., Springer, 2002, VI, \S10, Lemma 10.2 (Sah), p.~303. \href{https://doi.org/10.1007/978-1-4613-0041-0}{Publisher}.
+\bibitem{Matt} Matt E, answer to Q.~Yuan, \emph{Elements of cyclotomic fields whose powers are rational}, 30 May 2011. \href{https://math.stackexchange.com/a/42081}{Prime-power calculation and the three cases for the full root-of-unity module}.
+\bibitem{Milne} J.~S.~Milne, \emph{Algebraic Groups}, Cambridge Univ. Press, 2017. \href{https://jmilne.org/math/Books/iAG2017.pdf}{Author version}.
+\bibitem{Springer} T.~A.~Springer, Regular elements of finite reflection groups, \emph{Invent. Math.} 25 (1974), 159--198. \href{https://mathweb.ucsd.edu/~nwallach/Springer-reg.pdf}{Original}.
+\end{thebibliography}
+\endgroup
+\end{document}

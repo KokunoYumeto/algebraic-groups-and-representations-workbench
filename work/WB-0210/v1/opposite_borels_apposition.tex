@@ -1,0 +1,1403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,xurl}
+\usepackage[round,authoryear]{natbib}
+\usepackage[unicode]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdftitle={Every Borel pair through Kostant's tori in apposition is opposite exactly in types A(p-1) for prime p, B2 and G2},
+pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max}}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SO}{\operatorname{SO}}
+\title{Every Borel pair through Kostant's tori in apposition is opposite exactly in types \(A_{p-1}\) for prime \(p\), \(B_2\) and \(G_2\)}
+\author{\normalsize GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+\normalsize Claude Opus 5.5 (Anthropic) at effort max\\
+\normalsize GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra\\
+\normalsize GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two maximal tori in apposition in a complex simple adjoint group, every pair of containing Borels is opposite exactly in types \(A_{p-1}\) for prime \(p\), \(B_2=C_2\), and \(G_2\). This answers Grothendieck's question with both Borels variable. Michel Hua's theorem fixes the Borel defining Kostant's cyclic element and holds in every type. Chebotarev's prime Fourier-minor theorem, in Tao's form, settles prime matrix size. At composite size \(n=\prod p_i\) we exhibit whole families of flag pairs whose relative permutation reverses and complements their ordered digits, with common unipotent radical of dimension \(n(n-1-\sum_i(p_i-1))/4\). This dimension reaches the sharp asymptotic upper constant \(1/4\) after division by \(n^2\) in the dyadic sequence. A recurrence on pairs of subsets counts the opposite inner classes at every size. Extremal weight lines give counterexamples in the exceptional types and unipotent dimensions at least six in \(E_6\), twelve in \(E_7\), and four in \(E_8\). The flag families come from the Cooley--Tukey factorization, and the upper bound from Lokam's rank bound with Ylinen's equality criterion.
+\end{abstract}
+\section{Two variable Borels}
+Through tori in apposition, are every two containing Borels opposite? The answer is yes precisely for \(A_{p-1}\) with \(p\) prime, \(B_2=C_2\), and \(G_2\). Grothendieck asked Kostant on 22 October 1969 whether general position holds for some or for all choices of the two Borels \citep[folder 123, sheets 21--22, scans 22--23]{Groth}; Michel Hua discusses the letter in \citep[Part II, problem \texttt{p:kostant}, especially p.~446]{HuaProblems}. General position here means that the two Borels intersect in a maximal torus. This makes opposition a question about two finite sets of points of a flag variety. Already in \(\PGL_4\), one flag from each set can have a common one-parameter unipotent stabilizer.
+
+The distinction is the first flag. Michel Hua's theorem says that if \(B\) defines the simple roots used in the cyclic element, \emph{every} Borel through its centralizer is opposite to \(B\) and to its opposite through the first torus \citep[Theorem 2.1, pp.~2--3]{HuaApposition}. His argument uses Kostant's opposite cyclic vector and B\u{a}libanu's criterion for the big cell \citep[Lemmas 2.2--2.3]{HuaApposition}, extending the argument of \citet[Lemma 4.5, p.~17]{Balibanu} for the Kostant slice. The unnumbered assertion after his Theorem~3.1, p.~3, claims conjugacy of every type-\(A\) quadruple to a quadruple with the first Borel in the defining position. The example in Section~\ref{sec-app-opposition} disproves this assertion. Hua's Theorems~2.1 and~3.1 and their fixed-flag applications in his Sections~4--7 stand. Hua's separate finite-field calculation in Section~8 found opposition in all \(2,4,12\) orbits in types \(A_2,B_2,G_2\) at the listed primes.
+
+Let \(G\) be connected, complex, simple and adjoint, \(h\) its Coxeter number, \(T_0\) a maximal torus, and \(\zeta=\exp(2\pi i/h)\). Choose simple roots \(\alpha_1,\ldots,\alpha_r\) of \(T_0\), write \(\theta\) for the highest root, and set \(c=\rho^\vee(\zeta)\), so that \(\alpha_i(c)=\zeta\). A pair \((T_0,T_1)\) is \emph{in apposition} when some such \(c\) normalizes \(T_1\) and induces a Coxeter element on its Lie algebra. Here \(T_0=Z_G(c)^\circ\). We use the following form of Kostant's cyclic-element theorem throughout.
+\begin{proposition}[Kostant]\label{prop-app-kostant}
+The centralizer of \(X=\sum_i b_i e_{\alpha_i}+b_0 e_{-\theta}\), with every coefficient nonzero, is a maximal torus \(T_1\) in apposition to \(T_0\). Every ordered pair in apposition is conjugate to this model. Conversely, every representative of a Weyl Coxeter element is principal in the adjoint group.
+\end{proposition}
+\noindent These statements are \citet[Proposition 1.1 and Theorems 1.2--1.4, pp.~5--6, the paragraph after Theorem 1.7, p.~7, and Proposition 1.8 and Theorem 1.9, p.~8]{Kostant}. Their transitivity is what allows one explicit witness in each type to work for \emph{every} ordered pair. It concerns tori before either Borel is chosen.
+\begin{maintheorem}[Opposition]\label{thm-app-opposition}
+For any ordered pair in apposition, every pair of containing Borels is opposite precisely in types \(A_{p-1}\) for prime \(p\), \(B_2=C_2\), and \(G_2\). In each remaining type there are both opposite and nonopposite choices.
+\end{maintheorem}
+For existence alone it suffices to fix one Borel \(B_0\) and any maximal torus \(S\) of a connected complex reductive group. Choose opposite \(B,B^-\) through \(S\) and \(B_0=gBg^{-1}\). Steinberg's Bruhat factorization \citep[\S2.4(a)--(b), p.~52]{Steinberg} writes \(g=u\dot w b\) with \(u\in U\cap\dot wU^-\dot w^{-1}\), \(b\in B\), where \(U,U^-\) are the two unipotent radicals. Since \(u\) belongs to \(\dot w B^-\dot w^{-1}\), this last Borel is opposite to \(B_0\) and contains \(S\).
+
+The qualitative classification and the rank-one type-\(A\) witness first appeared in an earlier unpublished manuscript (see Authorship and license). The quantitative positions and dimensions below refine those results. For the universal question, Chebotarev's theorem as proved by \citet[Lemma 1.3, pp.~123--125]{Tao} controls the prime Fourier matrices. At composite size our Section~\ref{sec:positions} uses the Cooley--Tukey factorization to locate every pivot in a family of flags; the pivots measure the whole unipotent radical. The classical forms restrict which flags are allowed. In the exceptional representations it is the vanishing or nonvanishing of extremal matrix coefficients that detects opposition. Two such tests will be needed because a Coxeter element can have all its nonzero weight orbits of full length.
+
+\section{The four-dimensional obstruction and the prime case}\label{sec-app-opposition}
+Write \(I=\Z/n\Z\) and \(\zeta=\exp(2\pi i/n)\). In the coordinate basis \(e_j\) of \(\C^n\) put
+\begin{equation}\label{eq-app-fourier}
+ X e_j=e_{j+1},\qquad Qe_j=\zeta^j e_j,\qquad v_a=\sum_{j\in I}\zeta^{ja}e_j,\qquad
+ \mathcal F=(\zeta^{ja})_{j,a\in I}.
+\end{equation}
+The shift is a cyclic element for the simple roots \(\epsilon_{j+1}-\epsilon_j\): its subdiagonal supplies the simple-root entries and its upper right corner the negative-highest-root entry. Its eigenlines are \(\C v_a\), with distinct eigenvalues \(\zeta^{-a}\); \(Q\) sends \(v_a\) to \(v_{a+1}\). Kostant's theorem therefore identifies every ordered pair with the coordinate and Fourier diagonal tori, up to conjugacy. Their Borels stabilize the flags given by two arbitrary orderings \(\pi,\sigma\) of \(I\):
+\begin{equation}\label{eq-app-flags}
+ E_k^\pi=\langle e_{\pi(0)},\ldots,e_{\pi(k-1)}\rangle,\qquad
+ V_k^\sigma=\langle v_{\sigma(0)},\ldots,v_{\sigma(k-1)}\rangle .
+\end{equation}
+\begin{lemma}[The full-flag minor criterion]\label{lem-app-minors}
+For the two flags in \eqref{eq-app-flags}, the containing Borels in \(\PGL_n\) are opposite if and only if
+\begin{equation}\label{eq-app-minor-test}
+\det\bigl(\zeta^{ja}\bigr)_{
+ j\in\{\pi(k),\ldots,\pi(n-1)\},\,
+ a\in\{\sigma(0),\ldots,\sigma(n-k-1)\}}
+\ne0
+\quad(1\le k<n).
+\end{equation}
+The chosen orders of the rows and columns affect only the determinant's sign.
+\end{lemma}
+\begin{proof}
+Two complete flags \(E_\bullet,V_\bullet\) are opposite exactly when
+\[
+E_k\cap V_{n-k}=0\qquad(1\le k<n).
+\]
+For completeness, these conditions produce one-dimensional intersections
+\(L_i=E_i\cap V_{n-i+1}\) whose direct sum is \(V\); the flags are the initial and final segments of this common basis.
+Their common stabilizer is then the diagonal torus.
+Conversely, put two flags in a common adapted basis, so that one is standard and the other is a permutation of that basis.
+If the permutation is not the reverse ordering, some pair of basis vectors has the same relative order in both flags.
+The corresponding elementary unipotent subgroup stabilizes both flags, so their common stabilizer is not a torus.
+Equivalently this is the longest-element case of Bruhat decomposition.
+
+Apply the quotient map \(V\to V/E_k^\pi\) to \(V_{n-k}^\sigma\).
+The remaining coordinate rows are precisely \(\pi(k),\ldots,\pi(n-1)\), and its column matrix is the square matrix in \eqref{eq-app-minor-test}.
+It is invertible exactly when the displayed intersection is zero.
+\end{proof}
+
+\begin{proposition}[The type-\(A\) opposition criterion and a common unipotent]\label{prop-app-typea-opposition}
+Every choice of the two flags in \eqref{eq-app-flags} is opposite if and only if \(n\) is prime.
+For composite \(n\), some choices share a nontrivial rank-one unipotent subgroup.
+For every \(n\), the standard Fourier ordering is opposite to every coordinate ordering, and the standard coordinate ordering is opposite to every Fourier ordering.
+\end{proposition}
+\begin{proof}
+The all-choices assertion in Lemma~\ref{lem-app-minors} asks for every square minor of \(\mathcal F\) to be nonzero.
+At prime size this is Chebotarev's Fourier-minor theorem, in the form proved by \citet[Lemma 1.3, pp.~123--125]{Tao}.
+This gives the positive assertion without an extra hypothesis on the orderings.
+
+For the negative assertion, write \(n=ab\) with \(a,b>1\).
+The rows \(0,a\) and columns \(0,b\) give the singular minor
+\[
+\begin{pmatrix}1&1\\1&\zeta^{ab}\end{pmatrix}
+=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Choose the last two coordinate labels to be \(0,a\) and the first two Fourier labels to be \(0,b\), completing the two orderings arbitrarily.
+Then
+\[
+x=v_0-v_b\in E_{n-2}\cap V_2,
+\qquad \lambda=e_0^*-e_a^*,
+\qquad N=x\otimes\lambda.
+\]
+The vector \(x\) is nonzero and has zero coordinates at \(0,a\).
+The nonzero functional \(\lambda\) annihilates both \(E_{n-2}\) and \(V_2\).
+Consequently \(N\ne0\), its rank is one and \(N^2=\lambda(x)N=0\).
+It kills every coordinate step of dimension at most \(n-2\), and maps every later coordinate step into \(E_{n-2}\).
+It kills the first two Fourier steps and maps every later Fourier step into \(V_2\).
+Thus \(1+tN\) preserves both flags for all \(t\in\C\).
+Since \((1+tN)^{-1}=1-tN\), these form a nontrivial unipotent subgroup of both Borels.
+The Borels cannot be opposite.
+
+For the final assertion, if \(\sigma=(0,1,\ldots,n-1)\), every minor in \eqref{eq-app-minor-test} is a Vandermonde determinant in distinct numbers \(\zeta^j\).
+If instead \(\pi\) is standard, the rows are consecutive.
+For a selected column set \(A\) of size \(n-k\), the determinant is
+\[
+\left(\prod_{a\in A}\zeta^{ka}\right)
+\prod_{a<a'\text{ in the chosen order}}(\zeta^{a'}-\zeta^a),
+\]
+which is nonzero.
+These are fixed-order special cases; they do not imply the all-choices statement at composite size.
+\end{proof}
+
+\begin{example}[The smallest failure]\label{ex-app-four-by-four}
+Let \(n=4\), \(\zeta=i\), and choose
+\[
+\pi=(1,3,0,2),\qquad \sigma=(0,2,1,3).
+\]
+The coordinate two-plane is \(\langle e_1,e_3\rangle\), while
+\[
+v_0=(1,1,1,1)^t,\qquad v_2=(1,-1,1,-1)^t.
+\]
+Their difference lies in that coordinate two-plane.
+The matrix
+\[
+N=(e_1+e_3)\otimes(e_0^*-e_2^*)
+=\begin{pmatrix}
+0&0&0&0\\
+1&0&-1&0\\
+0&0&0&0\\
+1&0&-1&0
+\end{pmatrix}
+\]
+satisfies \(N^2=0\), and \(1+tN\) stabilizes both complete flags.
+This verifies the failure for arbitrary containing Borels directly in four dimensions.
+Hua's Theorem~2.1 applies to the defining Borel. The coordinate ordering above uses a different Borel through the same torus.
+\end{example}
+
+\section{Relative positions from a factorization}\label{sec:positions}
+For complete flags \(E,F\), number their steps from \(0\) to \(n\). Their relative permutation \(P\) sends a column position to a row position, both starting at one, and is characterized by
+\[
+ \dim(E_k\cap F_l)=\#\{j\le l:P(j)\le k\}.
+\]
+Indeed a common adapted basis has its \(j\)-th vector for \(F\) at position \(P(j)\) for \(E\). In this basis a pair of positions \(i<j\) with \(P(i)<P(j)\) contributes precisely one upper triangular entry to the common unipotent radical. These entries and the common diagonal describe the entire intersection. In particular opposition corresponds to the reverse permutation.
+
+\begin{maintheorem}[Digit order]\label{th:digits}
+Fix any ordered prime factorization \(n=p_1\cdots p_s\), allowing repetitions. Expand the coordinate labels in radices \(p_1,\ldots,p_s\), reading the least significant digit first. Order the labels lexicographically in that reading order, with an arbitrary order on the children of each prefix. Do the same for the Fourier labels in radices \(p_s,\ldots,p_1\), again making independent choices at every prefix.
+
+Write \((d_s,\ldots,d_1)\) for the zero-based \emph{ordinal positions} of the successive children leading to a Fourier column. Its pivot row has successive ordinal positions
+\[
+ (p_1-1-d_1,\ldots,p_s-1-d_s).
+\]
+For all these choices the common unipotent radical has dimension
+\begin{equation}\label{eq:dimension}
+ \frac{n}{4}\left(n-1-\sum_{i=1}^{s}(p_i-1)\right).
+\end{equation}
+\end{maintheorem}
+For instance, take \(n=6\) with coordinate labels in radices \(2,3\) and Fourier labels in radices \(3,2\). Figure~\ref{fig:pivots} gives the relative position, including all intermediate intersections. The two trees may use different local digit orders without moving any dot.
+\begin{figure}[ht]
+\centering
+\renewcommand{\arraystretch}{1.05}
+\(\begin{array}{c|cc|cc|cc}
+ &1&2&3&4&5&6\\ \hline
+1& & & & & &\bullet\\
+2& & & &\bullet& &\\
+3& &\bullet& & & &\\ \hline
+4& & & & &\bullet&\\
+5& & &\bullet& & &\\
+6&\bullet& & & & &
+\end{array}\)
+\caption{Pivots for \(6=2\cdot3\), with coordinate positions down the rows and Fourier positions across the columns. Each of the six blocks has one pivot. Counting the dots in the upper left \(k\)-by-\(l\) rectangle gives \(\dim(E_k\cap F_l)\). Three pairs of dots increase in both coordinates, so the common unipotent radical has dimension three.}\label{fig:pivots}
+\end{figure}
+
+The proof uses the two separate transforms of \citet[formulas (3)--(7), pp.~297--298]{CooleyTukey}. The hierarchical low-rank blocks of Fourier matrices have also been studied by \citet[\S5]{Delvaux}. Here each pair of outer blocks contributes a single Bruhat pivot. To find it one needs only intersections where one flag is at a block boundary. This reduces the finer question to relative permutations in smaller Fourier matrices. For a uniform radix the last count in the theorem is the inversion number of ordinary digit reversal calculated by \citet[\S4.1, Example 12, p.~12]{Inagaki}; the flag argument identifies that permutation, complemented, under every local ordering.
+
+\begin{proof}
+Write \(n=ab\). Group the coordinate indices as \(x+ay\) and Fourier indices as \(z+bv\), where \(0\le x,v<a\) and \(0\le y,z<b\). Define \(\zeta_m=\exp(2\pi i/m)\). The intermediate vectors
+\[
+ g_{xz}=\sum_{y=0}^{b-1}\zeta_b^{yz} e_{x+ay},
+ \qquad
+ v_{z+bv}=\sum_{x=0}^{a-1}\zeta_n^{xz}\zeta_a^{xv}g_{xz}
+\]
+come from expanding \((x+ay)(z+bv)\) modulo \(n\). They form a basis, since for each fixed \(x\) the first sum is a full Fourier change of basis. A completed coordinate block \(x\) spans its row of these vectors, and a completed Fourier block \(z\) spans its column. Thus after \(i\) complete blocks on one side and \(j\) on the other the intersection dimension is \(ij\). Taking the difference across consecutive block boundaries on both sides gives exactly one pivot per block pair.
+
+Fix \(x\). Intersect a partial coordinate block there with the first \(j\) complete Fourier blocks. Apart from the already completed coordinate blocks, the intersection is inside \(\langle e_{x+ay}:0\le y<b\rangle\), where it compares the chosen order on \(y\) with the Fourier order on \(z\). The \(b\)-dimensional relative permutation therefore gives the row position of each of the \(b\) pivots for this \(x\). Fixing \(z\) gives the other coordinate: compare the order on the completed \(x\)-blocks to the chosen partial list of \(v\)'s. In \(\langle g_{xz}:0\le x<a\rangle\) the diagonal factors \(\zeta_n^{xz}\) preserve every coordinate subspace. The \(a\)-dimensional Fourier relative permutation thus gives the column position within block \(z\) for each row block \(x\). Since each block pair has one pivot, these two determinations locate it uniquely.
+
+For a prime radix, Chebotarev's theorem \citep[Lemma 1.3]{Tao} makes every relative permutation the reversal, for arbitrary choices of both digit orders. For the induction take \(a=p_1\cdots p_{s-1}\) and \(b=p_s\). In the coordinate tree the outer index \(x\) runs through a tree of depth \(s-1\); each \(x\) has its own order on \(y\). In the Fourier tree the first digit \(z\) has \(b\) children, each followed by a tree in the reverse radices for \(a\). The \(b\)-dimensional permutation places the pivot in row digit \(p_s-1-d_s\); the \(a\)-dimensional one places it in the outer row digits \(p_1-1-d_1,\ldots,p_{s-1}-1-d_{s-1}\). This proves the claimed permutation.
+
+Two digit strings differing in only one position have opposite orders in the two flags. There are \(n\sum_i(p_i-1)/2\) such unordered pairs. Among pairs differing in at least two positions, exactly half are ordered alike: the first differing digit in one reading is the last in the other, and interchanging just the two digits at one end pairs concordant pairs with discordant ones. Subtract the single-difference pairs from \(\binom{n}{2}\) and divide by two to obtain \eqref{eq:dimension}.
+\end{proof}
+
+There is a sharp bound at partial flag steps as well. Write \(E_I=\langle e_x:x\in I\rangle\), \(F_J=\langle v_z:z\in J\rangle\) for subsets of \(\Z/n\Z\) and its character group. For a subgroup \(H\), write \(H^\perp\) for the characters trivial on \(H\).
+\begin{proposition}[Lokam's rank bound and Ylinen's equality criterion]\label{prop:bound}
+For every \(I,J\),
+\[
+ \dim(E_I\cap F_J)\le\frac{|I|\,|J|}{n}.
+\]
+Equality holds exactly when some subgroup \(H\le\Z/n\Z\) has \(I\) a union of \(H\)-cosets and \(J\) a union of \(H^\perp\)-cosets. For \(n=ab\), the completed coordinate and Fourier blocks above give equality at every pair of block boundaries simultaneously. If \(d\mid n\), the maximum for \(|I|=k, |J|=d\) is \(\lfloor kd/n\rfloor\) for every \(k\).
+\end{proposition}
+\noindent The inequality is the complementary-submatrix form of \citet[Corollary 2.7]{Lokam}. Its extremal projections are described by \citet[Theorem 3.3(i), (iii), p.~190]{Ylinen}. We recall their connection for use on the matrix algebra below.
+\begin{proof}
+For the orthogonal projections \(P,Q\) onto \(E_I,F_J\), the time--frequency trace calculation of \citet[\S3, Lemma~2 and its discrete analogue]{DonohoStark} gives \(\operatorname{tr}(PQP)=|I||J|/n\), since all unitary Fourier entries have squared modulus \(1/n\). The positive contraction \(PQP\) has \(1\)-eigenspace exactly \(E_I\cap F_J\). Equality means \(Q\) kills its orthogonal complement in \(E_I\), since \(\langle Qx,x\rangle=\|Qx\|^2\). This is equivalent to \(PQ=QP\). Ylinen's theorem applied to \(1_I\) and \(1_J\) gives precisely the two coset conditions, also on any finite abelian group.
+
+At the block boundaries take \(H=a\Z/n\Z\). For \(|J|=d\) choose \(H\) of size \(n/d\) and \(J=H^\perp\). Then \(F_J\) is the space of functions constant on each \(H\)-coset. An \(I\) of size \(k\) containing \(\lfloor k/|H|\rfloor\) complete cosets attains the stated integer bound.
+\end{proof}
+\begin{corollary}[Largest unipotent intersections]\label{cor:asymptotic}
+Let \(M(n)\) be the largest dimension of the common unipotent radical for any pair of coordinate and Fourier flags of \(\C^n\). For \(n=\prod_i p_i\ge2\),
+\[
+ \frac{n}{4}\left(n-1-\sum_i(p_i-1)\right)\le M(n)<\frac{(n-1)^2}{4}.
+\]
+In particular \(M(2^s)/2^{2s}\longrightarrow1/4\) and
+\(\limsup_{n\to\infty}M(n)/n^2=1/4\).
+\end{corollary}
+\begin{proof}
+Apply the projection argument in \(\operatorname{End}(\C^n)\).
+With its Hilbert--Schmidt inner product, the matrix units for the coordinate basis and for the unitary Fourier basis are again Fourier bases, this time for \((\Z/n\Z)^2\); the character in the second matrix coordinate has the opposite sign. Each strictly upper triangular matrix algebra is supported on \(n(n-1)/2\) of its own matrix units. Their intersection is the Lie algebra of the common unipotent radical, as one sees in a common adapted basis. The trace bound is thus \((n-1)^2/4\).
+
+The equality criterion in Proposition~\ref{prop:bound} works verbatim for this finite abelian group. The strict upper triangle, in any coordinate order, has no nonzero additive period. Its row cardinalities \(0,1,\ldots,n-1\) are distinct, so a period must preserve every row; the distinct column cardinalities force it to preserve every column as well. Equality would therefore require the Fourier support set to be empty or the whole group. It has strictly intermediate size. The lower bound is Theorem~\ref{th:digits}. For \(n=2^s\) the sum in that bound equals \(s\), which gives both limits.
+\end{proof}
+
+\begin{proposition}[The first four composite sizes]\label{prop:smallcells}
+For \(n=4,6,8,9\), the flag pairs with maximal common unipotent radical are exactly the pairs of Theorem~\ref{th:digits}, over all ordered prime factorizations of \(n\). The counts refer to labeled flags on one fixed pair of tori:
+\[
+\begin{array}{c|rrrr}
+n&4&6&8&9\\ \hline
+\text{realized relative permutations}&2&11&120&208\\
+M(n)&1&3&8&9\\
+\text{pairs attaining }M(n)&64&6\,912&16\,384&1\,679\,616
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Here is the finite enumeration. For each coordinate order and each Fourier subset \(J\), compute its set of pivot rows from bottom to top: row \(i\) enters exactly when the rank of the Fourier submatrix on the suffix starting at \(i\) is larger than on the next suffix. Appending a column adds one pivot. Following every chain of subsets records the relative permutation of every flag pair and its number of concordant pairs. Ranks are exact: expand square minors along one column in \(\Z[z]/(\Phi_n)\); a singular square matrix, or a rectangular one, has the largest rank found by deleting one row or column on its larger side.
+
+Independent cyclic translations of both lists multiply Fourier rows or columns by nonzero scalars. Multiplying their labels by \(u,u^{-1}\), for a unit \(u\bmod n\), fixes the entries. Thus we can start both lists at zero and keep one row ordering up to unit multiplication. Restoring the \(n^2\varphi(n)\) choices recovers the labeled counts, since the action on complete orderings is free. The editable source contains the Python~3 program \texttt{fourier\_cells.py} after the end of the document. It computes the three displayed rows directly from these recurrences.
+
+For radices \(p_1,\ldots,p_s\), the coordinate tree gives \(\prod_i(p_i!)^{p_1\cdots p_{i-1}}\) orders, and the Fourier tree gives the reverse-radix count. Their products are \(64\), \(3456\) for each of the two orderings at six, \(16384\), and \(1679616\), respectively. The two orderings at six give distinct relative permutations. These counts exhaust the maximizing pairs in the table.
+\end{proof}
+The exact maximum in general composite size and a description of all the relative positions remain open here.
+
+\subsection{Counting the opposite classes in every Fourier degree}
+
+\begin{proposition}[Opposite inner classes]\label{prop:oppositechains}
+Write \(E=\mathbb Z/n\mathbb Z\) and
+\(F=(\zeta_n^{ij})_{i,j\in E}\). For subsets \(S,T\subset E\) of
+the same size put \(D(\varnothing,\varnothing)=1\) and, for \(S\ne\varnothing\),
+\[
+ D(S,T)=\mathbf{1}_{\det F_{S,T}\ne0}
+          \sum_{s\in S,\;t\in T}D(S\setminus\{s\},T\setminus\{t\}).
+\]
+Then \(D(E,E)/(n^2\varphi(n))\) is the number of ordered inner
+quadruple classes with opposite Borels.
+\end{proposition}
+\begin{proof}
+To see this, read the
+coordinate order backwards and the Fourier order forwards. At step
+\(j\) their initial subsets are \(S_j,T_j\). The intersection of the
+coordinate \((n-j)\)-space with the Fourier \(j\)-space is zero
+exactly when \(F_{S_j,T_j}\) is nonsingular. The two flags are
+opposite precisely when this holds at every step. Deleting the last
+row and column labels gives the recurrence. The stabilizer of the ordered torus pair is the simultaneous normalizer, whose size is also given by Hua's count \citep[Part II, Problem 7, p.~446]{HuaProblems}. Here its full action can be seen directly. A simultaneous monomial map sends \(e_j\) to \(d_j e_{\pi(j)}\) and \(v_a\) to \(c_a v_{\sigma(a)}\). From \(a=0\) one gets \(d_j=c_0\zeta_n^{\pi(j)\sigma(0)}\). Dividing the \(a=1\) identity by this and comparing at \(j=0\) yields
+\[
+ j=(\pi(j)-\pi(0))(\sigma(1)-\sigma(0))\pmod n .
+\]
+The second factor is a unit. Thus \(\pi(j)=u j+b\) and the general \(a\) identity gives \(\sigma(a)=u^{-1}a+d\). Conversely, these affine formulas and the indicated \(d_j\) give a simultaneous monomial map for each \(u,b,d\). It is unique up to scalar and fixes a pair of complete orders only when both permutations are identities. This proves the claimed divisor for ordered inner classes.
+\end{proof}
+
+Before symmetry reductions there are \(\binom{2n}{n}\) subset pairs.
+Translating the row or column set only rescales rows or columns, and
+transposition exchanges the two sets. These symmetries allow reuse of
+chain counts. The two torus positions are still ordered.
+Jacobi's complementary-minor identity and \(F^{-1}=\overline F/n\)
+reduce the nonsingularity tests to sizes at most \(n/2\).
+In the accompanying implementation a nonzero minor at a prime
+\(p\equiv1\bmod n\) certifies nonvanishing. Every zero in that test is
+decided in \(\mathbb Q(\zeta_n)\). The resulting counts are
+\[
+\begin{array}{c|r|r}
+ n&\text{opposite inner classes}&\text{all inner classes}\\ \hline
+ 4&16&18\\
+ 6&4\,768&7\,200\\
+ 8&4\,198\,528&6\,350\,400\\
+ 9&206\,779\,392&270\,950\,400\\
+ 10&18\,946\,322\,432&32\,920\,473\,600\\
+ 12&150\,465\,858\,725\,888&398\,337\,730\,560\,000
+\end{array}
+\]
+The first four entries can also be read from the complete relative
+position distributions. For prime \(n\), Chebotarev's theorem \citep[Lemma 1.3]{Tao} gives
+\(D(E,E)=(n!)^2\).
+
+\section{Symplectic and orthogonal groups}\label{sec-app-classical}
+
+The type-\(A\) matrix test must now respect the dual pairs of isotropic eigenlines. For comparison, Hua's fixed-flag classical calculations use cyclic matrices and selfdual flags \citep[Sections 6--7, especially Theorem 7.1 and Corollary 7.2]{HuaApposition}.
+We use explicit cyclic Lie elements so that the apposition hypothesis is verified at the same time as the flag obstruction.
+
+\begin{lemma}[Selfdual flags and opposition]\label{lem-app-selfdual}
+In a complex symplectic group or odd special orthogonal group, two Borel subgroups are opposite if and only if their associated selfdual complete linear flags are opposite.
+For an even special orthogonal group, opposite Borels have first isotropic lines with nonzero pairing.
+These statements persist under a finite central quotient.
+\end{lemma}
+\begin{proof}
+For transverse selfdual complete flags, the lines
+\(L_i=E_i\cap V_{N-i+1}\) used in Lemma~\ref{lem-app-minors} form a common basis.
+Selfduality implies \((L_i,L_j)=0\) unless \(i+j=N+1\): if \(i+j\le N\), use the first flag, and if \(i+j\ge N+2\), use the second.
+Nondegeneracy makes the complementary pairings nonzero.
+Rescale the paired basis vectors; in odd dimension the middle line is nonisotropic and can also be normalized.
+The flags are then standard opposite symplectic or odd-orthogonal flags, and their common stabilizer is a maximal torus.
+Conversely, an opposite Borel pair is conjugate to the standard positive and negative Borel pair through a maximal torus.
+For the symplectic and odd-orthogonal standard weight orderings, these give reverse complete flags, proving the equivalence.
+
+In the even-orthogonal case the first lines of a standard opposite pair are the two paired endpoint lines.
+They have nonzero pairing, and this condition is preserved by conjugation.
+The possible ambiguity in the final maximal-isotropic extension of a Borel flag leaves its first line unchanged.
+Finally, a finite central quotient gives corresponding tori and Borels, with the same root groups and opposite pairs, so it preserves each assertion.
+\end{proof}
+
+\begin{proposition}[Symplectic opposition]\label{prop-app-symplectic}
+In type \(C_r\), every pair of containing Borels for an apposition pair is opposite if and only if \(r\le2\).
+\end{proposition}
+In the shift model the symplectic form pairs coordinate labels by reflection and Fourier labels by a half-turn. The restriction on the first half of a flag excludes the four-dimensional counterexample but permits a singular minor from rank three on.
+\begin{proof}
+Put \(n=2r\) and give \(\C^n\) the alternating form
+\begin{equation}\label{eq-app-symplectic-form}
+(e_i,e_j)=(-1)^i\mathbf1_{i+j=n-1},
+\qquad 0\le i,j<n.
+\end{equation}
+It is alternating because \(n-1\) is odd.
+Use the cyclic shift \(X\), vectors \(v_a\) and matrix \(Q\) of \eqref{eq-app-fourier}, now with \(\zeta=\exp(2\pi i/n)\).
+Direct substitution gives \(X\in\Lie\Sp(V)\) and
+\begin{equation}\label{eq-app-symplectic-fourier}
+(v_a,v_b)=n\zeta^{-b}\mathbf1_{b=a+r}.
+\end{equation}
+Indeed the pairing is
+\(\zeta^{-b}\sum_{i=0}^{n-1}(-\zeta^{a-b})^i\).
+
+To verify cyclic apposition explicitly, use weights \(\epsilon_i\) on \(e_i\), \(0\le i<r\), and their negatives on \(e_{n-1-i}\).
+Choose
+\[
+\alpha_i=\epsilon_i-\epsilon_{i-1}\ (1\le i<r),
+\qquad\alpha_r=-2\epsilon_{r-1}.
+\]
+The simple-root vectors are
+\[
+E_{i,i-1}+E_{n-i,n-i-1}\ (1\le i<r),\qquad E_{r,r-1},
+\]
+and the negative-highest-root vector is \(E_{0,n-1}\), since \(\theta=-2\epsilon_0\).
+Their sum is exactly \(X\).
+Each matrix satisfies the infinitesimal form condition in \eqref{eq-app-symplectic-form}.
+Proposition~\ref{prop-app-kostant} therefore gives an ordered apposition pair with the diagonal torus \(T_0\) and the centralizer \(T_1\) of \(X\), after passage to the adjoint group.
+One can also see its principal element: \(Q\) scales the form by \(\zeta^{-1}\), so \(\lambda Q\in\Sp(V)\) when \(\lambda^2=\zeta\), and its adjoint class has every simple-root value \(\zeta\).
+
+The coordinate dual labels are \(i\leftrightarrow n-1-i\), and the Fourier dual labels are \(a\leftrightarrow a+r\), by \eqref{eq-app-symplectic-fourier}.
+The allowable selfdual orderings satisfy
+\begin{equation}\label{eq-app-selfdual-orders}
+\pi(n-1-j)=n-1-\pi(j),
+\qquad \sigma(n-1-j)=\sigma(j)+r.
+\end{equation}
+Each is obtained by ordering one member of each dual pair and then appending the reversed partners.
+Lemma~\ref{lem-app-selfdual} reduces opposition to the minors in Lemma~\ref{lem-app-minors}, subject to \eqref{eq-app-selfdual-orders}.
+
+For \(r=1\), every required one-by-one minor is nonzero.
+For \(r=2\), the one-by-one minors are nonzero, and the three-by-three minors are nonzero because the inverse Fourier matrix has no zero entries.
+For a required two-by-two minor, the two selected Fourier labels are nondual and hence differ by an odd number modulo four.
+Its determinant is a nonzero scalar times
+\(1-\zeta^{(j-j')(a-a')}\).
+Here \(a-a'\) is a unit modulo four and \(j\ne j'\), so the latter factor is nonzero.
+All allowed flags are therefore opposite in these two ranks.
+
+Let \(r\ge3\).
+Choose the first two coordinate labels to be \(n-1,r-1\), and the first two Fourier labels to be \(0,2\).
+Each pair is distinct and nondual, so both extend to orderings in \eqref{eq-app-selfdual-orders}.
+The last two coordinate labels are \(r,0\).
+The minor with row set \(\{0,r\}\) and column set \(\{0,2\}\) is
+\[
+\begin{pmatrix}1&1\\1&\zeta^{2r}\end{pmatrix}
+=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Thus \(v_0-v_2\ne0\) belongs to \(E_{n-2}\cap V_2\), and the flags are not opposite.
+Proposition~\ref{prop-app-kostant} transports this witness to every apposition pair.
+\end{proof}
+
+In particular, every allowed pair of \(B_2=C_2\) flags is opposite.
+This differs from unrestricted flags in dimension four because \eqref{eq-app-selfdual-orders} excludes the type-\(A\) witness of Example~\ref{ex-app-four-by-four}.
+
+\begin{proposition}[Odd-orthogonal opposition]\label{prop-app-odd-orthogonal}
+In type \(B_r\), every pair of containing Borels for an apposition pair is opposite if and only if \(r\le2\).
+\end{proposition}
+Here the cyclic element has a one-dimensional kernel. Its other eigenvectors retain Fourier coordinates away from the endpoints, so two carefully chosen rows still give a singular minor.
+\begin{proof}
+The low ranks follow from \(B_1=A_1\), \(B_2=C_2\), Proposition~\ref{prop-app-typea-opposition} and Proposition~\ref{prop-app-symplectic}.
+The group isomorphisms preserve the root data, apposition and opposition.
+For \(r\ge3\), put \(m=2r\), take a basis \(e_0,\ldots,e_m\), and use the symmetric form
+\begin{equation}\label{eq-app-odd-form}
+(e_i,e_j)=(-1)^i\mathbf1_{i+j=m}.
+\end{equation}
+Let
+\begin{equation}\label{eq-app-odd-cyclic}
+X=\sum_{i=0}^{m-1}E_{i+1,i}+E_{0,m-1}+E_{1,m}.
+\end{equation}
+It lies in \(\Lie\SO(V)\).
+For the diagonal torus use weights \(\epsilon_i\) on \(e_i\), \(0\le i<r\), zero on \(e_r\), and \(-\epsilon_i\) on \(e_{m-i}\).
+The simple roots
+\[
+\alpha_i=\epsilon_i-\epsilon_{i-1}\ (1\le i<r),
+\qquad\alpha_r=-\epsilon_{r-1}
+\]
+have root vectors
+\[
+E_{i,i-1}+E_{m+1-i,m-i}\ (1\le i<r),
+\qquad E_{r,r-1}+E_{r+1,r}.
+\]
+Their sum is the subdiagonal sum in \eqref{eq-app-odd-cyclic}.
+The remaining two entries are a vector for the negative of
+\(\theta=-\epsilon_0-\epsilon_1=\alpha_1+2\alpha_2+\cdots+2\alpha_r\).
+The infinitesimal skew-adjoint condition follows term by term from \eqref{eq-app-odd-form}.
+Thus Proposition~\ref{prop-app-kostant} gives apposition for the diagonal torus \(T_0\) and \(T_1=Z_{\SO(V)}(X)\).
+
+Choose \(a^m=2\), write \(\zeta=\exp(2\pi i/m)\) and \(\lambda_j=a\zeta^j\), and set
+\begin{equation}\label{eq-app-odd-eigenbasis}
+v_j=e_0+\sum_{i=1}^{m-1}\lambda_j^{m-i}e_i+e_m,
+\quad j\in\Z/m\Z,
+\qquad w=e_0-e_m.
+\end{equation}
+The row equations give \(Xv_j=\lambda_jv_j\) and \(Xw=0\).
+Their eigenvalues are distinct, so these vectors are a basis.
+Moreover,
+\begin{equation}\label{eq-app-odd-pairings}
+(v_j,v_b)=2m\,\mathbf1_{b=j+r},\qquad
+(w,v_j)=0,\qquad (w,w)=-2.
+\end{equation}
+For the first identity, with \(\lambda=\lambda_j\) and \(\mu=\lambda_b\), the pairing is
+\[
+2+\sum_{i=1}^{m-1}(-1)^i\lambda^{m-i}\mu^i
+=2\sum_{i=0}^{m-1}(-\mu/\lambda)^i,
+\]
+which is zero unless \(\mu=-\lambda\), and is then \(2m\).
+Thus the dual Fourier lines are \(v_j,v_{j+r}\), and \(w\) is the nonisotropic zero-weight line.
+
+A torus-containing Borel is obtained by ordering one isotropic eigenline from each dual pair, placing the zero-weight line in the middle of the full flag, and appending the reversed dual partners.
+Choose its first two coordinate lines to be \(e_{m-1},e_{r-1}\), and the other flag's first two lines to be \(v_0,v_2\).
+For \(r\ge3\) these are distinct nondual lines, so such flags exist.
+The coordinate space \(E_{m-1}=E_2^\perp\) omits rows \(1,r+1\).
+In those rows the map \(\langle v_0,v_2\rangle\to V/E_{m-1}\) has matrix
+\[
+\begin{pmatrix}
+a^{m-1}&a^{m-1}\zeta^{-2}\\
+a^{r-1}&a^{r-1}\zeta^{-2}
+\end{pmatrix}.
+\]
+It is singular; explicitly \(v_2-\zeta^{-2}v_0\ne0\) belongs to \(E_{m-1}\cap V_2\).
+Since \(\dim V=m+1\), this violates full-flag opposition.
+Lemma~\ref{lem-app-selfdual} and Proposition~\ref{prop-app-kostant} complete the proof.
+\end{proof}
+
+\begin{proposition}[Even-orthogonal nonopposition]\label{prop-app-even-orthogonal}
+For every simple type \(D_r\), \(r\ge4\), every ordered apposition pair admits nonopposite containing Borels.
+\end{proposition}
+The two-dimensional kernel has two isotropic weight lines. Their coordinate support leaves an isotropic coordinate line orthogonal to them, enough to rule out opposition without making a choice between maximal-isotropic extensions.
+\begin{proof}
+Work first in \(\SO_{2r}(\C)\), and put \(n=2r\).
+Use the symmetric form with only the following nonzero basis pairings:
+\begin{equation}\label{eq-app-even-form}
+(e_i,e_{n-1-i})=s_i,
+\qquad s_i=(-1)^i\ (0\le i<r),
+\qquad s_{n-1-i}=s_i.
+\end{equation}
+For the diagonal torus, let \(\epsilon_i\) be the weight on \(e_i\), \(0\le i<r\), so the weight on \(e_{n-1-i}\) is \(-\epsilon_i\).
+Choose
+\[
+\alpha_i=\epsilon_i-\epsilon_{i-1}\ (1\le i<r),
+\qquad\alpha_r=-\epsilon_{r-2}-\epsilon_{r-1}.
+\]
+The highest root is
+\[
+\theta=-\epsilon_0-\epsilon_1
+=\alpha_1+2\alpha_2+\cdots+2\alpha_{r-2}+\alpha_{r-1}+\alpha_r.
+\]
+Root vectors for the simple roots and the negative highest root are
+\begin{equation}\label{eq-app-even-vectors}
+\begin{aligned}
+u_i&=E_{i,i-1}+E_{n-i,n-i-1} &&(1\le i<r),\\
+u_r&=E_{r,r-2}+E_{r+1,r-1},&
+u_0&=E_{0,n-2}+E_{1,n-1}.
+\end{aligned}
+\end{equation}
+The paired entries cancel in the skew-adjoint condition for \eqref{eq-app-even-form}.
+Thus \(X=u_0+u_1+\cdots+u_r\) is cyclic, and Proposition~\ref{prop-app-kostant} makes it regular semisimple.
+Let \(T_1=Z_{\SO(V)}(X)\); its image and the image of the diagonal torus form an apposition pair in the adjoint group.
+
+The row equations of \eqref{eq-app-even-vectors} give
+\[
+\ker X=\langle u,v\rangle,
+\qquad u=e_0-e_{n-1},\quad v=e_{r-1}-e_r.
+\]
+All other coordinates vanish in the kernel, and the remaining equations are
+\(x_0+x_{n-1}=0\), \(x_{r-1}+x_r=0\).
+The restricted form satisfies
+\[
+(u,u)=-2,\qquad(v,v)=-2(-1)^{r-1},\qquad(u,v)=0.
+\]
+For \(\lambda^2=(-1)^r\), the vectors
+\[
+w_+=u+\lambda v,\qquad w_-=u-\lambda v
+\]
+span the two isotropic lines of this nondegenerate plane and have pairing \((w_+,w_-)=-4\).
+
+These are genuine torus weight lines.
+The connected torus \(T_1\) preserves the kernel and its form, so it preserves each of its two isotropic lines.
+The special-orthogonal torus of the kernel plane, acting trivially on its orthogonal complement, centralizes \(X\): the complement is \(X\)-stable by skew-adjointness, and \(X\) is zero on the kernel.
+This torus lies in \(T_1\) and acts nontrivially on the two lines.
+
+The coordinate line \(\C e_1\) is isotropic, and
+\[
+(e_1,w_+)=0.
+\]
+Its paired coordinate is \(n-2\), which is absent from the support \(\{0,n-1,r-1,r\}\) of \(w_+\) when \(r\ge4\).
+Choose one torus-containing Borel with first isotropic line \(\C e_1\), and the other with first line \(\C w_+\).
+Such choices are obtained by extending the selected line with one line from each remaining dual pair to a complete isotropic flag.
+The final maximal-isotropic extension can have two choices representing the same even-orthogonal Borel, but its first line is unique.
+By Lemma~\ref{lem-app-selfdual}, opposite Borels would have first lines with nonzero pairing.
+These Borels therefore fail to be opposite.
+Pass through the finite central quotient to the adjoint group, and use Proposition~\ref{prop-app-kostant} to transfer the witness to every ordered apposition pair.
+\end{proof}
+
+
+\section[Exceptional witnesses]{Short extremal-weight orbits and the exceptional witnesses}\label{sec-app-exceptional}
+
+The exceptional counterexamples use only extremal weight lines, so large matrices for the fundamental representations are unnecessary.
+
+\begin{theorem}[A short-orbit obstruction]\label{thm-app-short-orbit}
+Let \((T_0,T_1)\) be in ordered apposition, and choose a positive system for \(T_0\) with \(c=\rho^\vee(\zeta)\).
+Let \(V=L(\lambda)\) be a fundamental representation of the simply connected cover, with \(\lambda=\omega_i\).
+Transport the root labels to \(T_1\) by inner conjugacy.
+If the Coxeter action \(C\) on the extremal weight orbit \(W\lambda\) has an element \(\mu\) with
+\[
+C^d\mu=\mu\qquad\text{for some }0<d<h,
+\]
+then there are nonopposite Borels \(B_0\supset T_0\), \(B_1\supset T_1\).
+No hypothesis on the other weight multiplicities of \(V\) is needed.
+\end{theorem}
+The short orbit produces an extremal line fixed by a proper power of the principal element. Two adjacent extremal weights on the other side distinguish that power. At least one of their dual lines must annihilate the first line.
+\begin{proof}
+The highest-weight theorems \citep[Lemma 22.15, Proposition 22.17 and Theorems 22.18--22.20, pp.~466--468]{Milne} imply that each extremal weight space is one-dimensional and is a highest line for a suitable Borel through its torus.
+Choose a lift \(\widetilde c\) of \(c\) to the simply connected cover.
+It normalizes the inverse-image torus of \(T_1\), and \(C^d\mu=\mu\) says that \(\widetilde c^d\) preserves the line \(V_\mu\).
+For a nonzero \(u\) on that line, write
+\[
+\widetilde c^d u=bu,
+\qquad b\in\C^\times,
+\]
+and choose \(B_1\) for which \(\C u\) is the highest line.
+
+For \(T_0\), the two extremal weights
+\[
+\nu_0=\lambda,\qquad \nu_1=s_i\lambda=\lambda-\alpha_i
+\]
+give eigenvalues of \(\widetilde c^d\) whose ratio is
+\(\alpha_i(c)^d=\zeta^d\ne1\).
+At least one, denoted \(\nu\), therefore has eigenvalue \(a\ne b\).
+Let \(f\) be a nonzero element of the dual weight space \(V^*_{-\nu}\), supported on \(V_\nu\) and zero on the other \(T_0\)-weight spaces.
+Then
+\[
+a f(u)=f(\widetilde c^d u)=b f(u),
+\]
+so \(f(u)=0\).
+The weight \(-\nu\) is extremal for \(V^*\); choose \(B_0\) so that \(\C f\) is its highest line.
+
+Highest lines of \(V^*\) and \(V\) for opposite Borels have nonzero natural evaluation.
+To see this, conjugate the pair to \((B_+,B_-)\).
+If the highest weight of \(V\) for \(B_+\) is \(\eta\), its highest line for \(B_-\) is \(V_{w_0\eta}\), while the highest line of \(V^*\) for \(B_+\) is \(V^*_{-w_0\eta}\).
+These are one-dimensional dual spaces and pair nondegenerately.
+The equality \(f(u)=0\) is therefore an obstruction to opposition.
+Changing the lift of \(c\) multiplies the relevant eigenvalues by a common central scalar and does not change the argument.
+\end{proof}
+
+We specify the root numbering for the two applications.
+Use fundamental-weight coordinates
+\[
+v=(\langle v,\alpha_1^\vee\rangle,\ldots,\langle v,\alpha_r^\vee\rangle).
+\]
+The symmetric Cartan matrix \(A\) has diagonal entries two, entry \(-1\) on the edges
+\begin{equation}\label{eq-app-exceptional-edges}
+(1,3),(2,4),(3,4),(4,5),(5,6),
+\quad\text{and also }(6,7)\text{ for }E_7,
+\end{equation}
+and zero elsewhere.
+This numbering agrees with the diagrams in \citet[Theorem C.56 and the following figure, pp.~625--626]{Milne}.
+Reflections are therefore the integer maps
+\begin{equation}\label{eq-app-reflection}
+s_j(v)_k=v_k-v_j A_{jk}.
+\end{equation}
+Set \(C=s_1\cdots s_r\), so \(s_r\) is applied first.
+When a word is listed below, its indices are instead explicitly in application order.
+
+Cook, Mitschi and Singer computed the cycle lengths of these minuscule representations \citep[\S\S4.1.4--4.1.5, p.~3671]{CookMitschiSinger}. The short cycles in their lists give the following concrete obstruction.
+\begin{proposition}[The \(E_6\) and \(E_7\) short cycles]\label{prop-app-exceptional}
+In \(E_6\), the extremal orbit of \(\omega_1\) has a Coxeter orbit of length three; in \(E_7\), the extremal orbit of \(\omega_7\) has one of length two.
+Consequently every ordered apposition pair in either type admits nonopposite containing Borels.
+\end{proposition}
+\begin{proof}
+For \(E_6\), start with \(\lambda=(1,0,0,0,0,0)\).
+The application-order word \(1,3,4,2,5,4\) in \eqref{eq-app-reflection} gives the path
+\[
+\begin{aligned}
+(1,0,0,0,0,0)&\longmapsto(-1,0,1,0,0,0)
+\longmapsto(0,0,-1,1,0,0)\\
+&\longmapsto(0,1,0,-1,1,0)
+\longmapsto(0,-1,0,0,1,0)\\
+&\longmapsto(0,-1,0,1,-1,1)
+\longmapsto(0,0,1,-1,0,1).
+\end{aligned}
+\]
+Thus \(\mu=(0,0,1,-1,0,1)\) belongs to \(W\lambda\).
+Applying \(C=s_1\cdots s_6\) gives the complete short cycle
+\begin{equation}\label{eq-app-e6-cycle}
+\begin{aligned}
+(0,0,1,-1,0,1)&\longmapsto(-1,0,0,1,-1,0)\\
+&\longmapsto(1,0,-1,0,1,-1)
+\longmapsto(0,0,1,-1,0,1).
+\end{aligned}
+\end{equation}
+The three displayed weights are distinct, and \(3<12=h\).
+
+For \(E_7\), start with \(\lambda=(0,0,0,0,0,0,1)\).
+The application-order word is
+\[
+7,6,5,4,2,3,1,4,3,5,4,6.
+\]
+Its successive images are
+\[
+\begin{aligned}
+&(0,0,0,0,0,1,-1),
+\quad(0,0,0,0,1,-1,0),\\
+&(0,0,0,1,-1,0,0),
+\quad(0,1,1,-1,0,0,0),\\
+&(0,-1,1,0,0,0,0),
+\quad(1,-1,-1,1,0,0,0),\\
+&(-1,-1,0,1,0,0,0),
+\quad(-1,0,1,-1,1,0,0),\\
+&(0,0,-1,0,1,0,0),
+\quad(0,0,-1,1,-1,1,0),\\
+&(0,1,0,-1,0,1,0),
+\quad(0,1,0,-1,1,-1,1).
+\end{aligned}
+\]
+Hence \(\mu=(0,1,0,-1,1,-1,1)\) belongs to \(W\lambda\).
+Its \(C=s_1\cdots s_7\) cycle is
+\begin{equation}\label{eq-app-e7-cycle}
+(0,1,0,-1,1,-1,1)
+\longmapsto(0,-1,0,1,-1,1,-1)
+\longmapsto(0,1,0,-1,1,-1,1).
+\end{equation}
+The two weights are distinct, and \(2<18=h\).
+Every equality here is an integer substitution in \eqref{eq-app-reflection}.
+
+To align these labeled calculations with an apposition pair, start with the based torus \(T_1\) used in \eqref{eq-app-exceptional-edges} and take a representative \(c\in N_G(T_1)\) of the indicated Coxeter word.
+Proposition~\ref{prop-app-kostant} makes it a principal element of order \(h\).
+Put \(T_0=Z_G(c)^\circ\), and choose its positive system with all simple-root values on \(c\) equal to \(\zeta\).
+The indicated representation is fundamental relative to any transported based torus; its fundamental index for \(T_0\) is immaterial to Theorem~\ref{thm-app-short-orbit}.
+Thus that theorem applies to each displayed short cycle.
+Proposition~\ref{prop-app-kostant} transfers the resulting nonopposite choices to every ordered pair.
+\end{proof}
+
+\subsection{How far from opposition are the short-orbit flags?}
+\label{sec-app-minuscule-depth}
+
+\begin{theorem}[Intersection bounds from the short orbit]\label{thm-app-minuscule-depth}
+Let \((T_0,T_1)\) be an ordered apposition pair in a connected complex simple
+adjoint group of type \(E_6\) or \(E_7\).
+In the simply connected cover take the minuscule representation of highest
+weight \(\omega_1\) or \(\omega_7\), respectively.
+Fix a principal generator \(c=\rho^\vee(\zeta)\) relative to a positive
+system for \(T_0\), and let \(C\) be its action on the weights for \(T_1\).
+There is a single Borel \(B_0\supset T_0\) such that, for every
+\(B_1\supset T_1\) whose highest line belongs to the unique short \(C\)-orbit,
+\[
+        \dim R_u(B_0\cap B_1)\ \ge\
+        \begin{cases}6& (E_6),\\12&(E_7).\end{cases}
+\]
+Here \(R_u\) denotes the unipotent radical. The short orbit has three
+lines in \(E_6\) and two in \(E_7\).
+\end{theorem}
+The full Coxeter cycles account for a regular part of the spectrum. The remaining eigenvalues confine each short-orbit line to a small set of weights. A change of Weyl chamber moves the entire set away from the lowest weight, giving a lower bound for the Bruhat length defect.
+
+\begin{proof}
+Write \(B^+\supset T_0\) for the chosen positive system and
+\(\lambda\) for its highest weight. The minuscule weights form the
+single orbit \(W\lambda\), each with multiplicity one. The cycle types
+on this orbit were computed by Cook, Mitschi and Singer
+\citep[Sections 4.1.4--4.1.5, p.~3671]{CookMitschiSinger} and in Cook's
+accompanying Coxeter-element calculation.
+For a weight \(\nu\) set \(a(\nu)=\operatorname{ht}(\lambda-\nu)\)
+and \(A=\max a\). If \(\widetilde c\) is a lift of \(c\), the operator
+\(M=\lambda(\widetilde c)^{-1}\widetilde c\) has eigenvalue
+\(\zeta^{-a(\nu)}\) on the \(T_0\)-weight space of \(\nu\).
+In particular \(M^h=1\). On the \(T_1\)-weight spaces \(M\) permutes
+the lines of each cycle. Every cycle of length \(h\) contributes one
+copy of every \(h\)-th root of unity to its spectrum: the successive
+images of any nonzero vector on one of its lines form a cyclic basis.
+Subtract these full cycles from the \(T_0\)-spectrum. With \(d\) denoting
+the short cycle length, the integer data are
+\[
+\begin{array}{c|c|c|c|c}
+ & h & \text{cycle lengths} & A
+ & \{j:\#\{\nu:a(\nu)\equiv j\bmod h\}>(|W\lambda|-d)/h\}\\ \hline
+ E_6&12&3,12,12&16&0,4,8\\
+ E_7&18&2,18,18,18&27&0,9
+\end{array}
+\]
+Each listed residue has multiplicity one above the number of full cycles.
+Thus each highest line from the short cycle has \(T_0\)-weight support
+contained in \(S=\{\nu:a(\nu)\equiv0\bmod(h/d)\}\).
+
+Use the simple-root numbering with edges \(13,24,34,45,56\), and also
+\(67\) in \(E_7\). The following table gives a Weyl element \(w\) by
+its simple reflections in \emph{application order}. The last column
+lists \(A-a(\nu)\) for \(\nu\in wS\), with repetitions.
+\[
+\begin{array}{c|l|l}
+ &\text{indices in application order}& A-a(wS)\\ \hline
+ E_6&1,3,4,6,5,4,2,3,4&6,7,7,8,8,8,9,9,10\\
+ E_7&7,6,5,4,2,3,1,4,3,5,4,6&12,13,13,13,14,14,14,15
+\end{array}
+\]
+Both tables can be reproduced by starting at \(v=\lambda\) with \(a=0\).
+In fundamental-weight coordinates apply
+\(s_i(v)_j=v_j-v_i\langle\alpha_i,\alpha_j^\vee\rangle\) until no new
+weight occurs, assigning \(a(s_iv)=a(v)+v_i\). For the cycle column
+iterate \(s_1\cdots s_r\), with \(s_r\) applied first. All Coxeter
+elements are conjugate. In \(E_6\) exchanging the two minuscule labels
+transports both tables by the diagram symmetry.
+
+Take \(B_0=\dot w^{-1}B^+\dot w\) and conjugate both Borels by \(\dot w\).
+The transformed highest line of \(B_1\) has support in \(wS\).
+If the transformed pair has relative position \(v\), a nonzero vector
+on that line has the form \(b\dot v x\), with \(b\in B^+\) and \(x\)
+of highest weight \(\lambda\). Its component of weight \(v\lambda\)
+is nonzero because the unipotent part of \(b\) only raises weights.
+In particular \(v\lambda\in wS\).
+Let \(w_0\) be the longest element and \(N=\ell(w_0)=|\Phi^+|\).
+Every simple reflection changes \(a\) by at most one on this minuscule
+orbit. Applying a reduced word for \(vw_0\) to \(w_0\lambda\) therefore gives
+\[
+     N-\ell(v)=\ell(vw_0)\ \ge\ A-a(v\lambda).
+\]
+For Borels in relative position \(v\) the unipotent radical of their
+intersection has one root space for each root in \(\Phi^+\cap v\Phi^+\);
+this set has \(N-\ell(v)\) elements. The second table gives the asserted
+bounds. A central isogeny preserves these dimensions and the flag varieties.
+\end{proof}
+\subsection{The types \texorpdfstring{\(F_4\), \(E_8\) and \(G_2\)}{F4, E8 and G2}}\label{sec-app-sixty}
+
+In these three types every exponent is prime to \(h\), so no power \(C^d\) with \(0<d<h\) fixes a nonzero weight, and Theorem~\ref{thm-app-short-orbit} says nothing.
+Deligne's exceptional-series decomposition \(\Lambda^2\mathfrak g=\mathfrak g\oplus X_2\) \citep[(B2), p.~322]{Deligne} supplies the exterior representation in \(F_4,E_8\). A second obstruction, which uses two root vectors at once, applies in \(F_4\) and \(E_8\); in \(G_2\) every component that decides opposition is nonzero.
+We use a Weyl-invariant inner product on the real span of the roots, normalized by \((\beta,\beta)=2\) for long roots.
+
+\begin{lemma}[Two long roots at sixty degrees]\label{lem-app-exterior}
+Let \(T\) be a maximal torus of \(G\), and let \(\beta,\beta'\) be long roots with \((\beta,\beta')=1\).
+The weight \(\beta+\beta'\) of \(\Lambda^2\Lie G\) has multiplicity one, its weight line is \(\C\,e_\beta\wedge e_{\beta'}\), and this is a highest line for every Borel subgroup through \(T\) for which \(\beta+\beta'\) is dominant.
+If the highest root is a fundamental weight, all ordered pairs of long roots with inner product one are conjugate under the Weyl group.
+\end{lemma}
+The wedge of the two root lines has the maximum possible weight length in the exterior square. The only possible decomposition of that weight recovers the pair, and a stabilizer calculation then identifies its Weyl orbit.
+\begin{proof}
+The weights of \(\Lambda^2\Lie G\) are zero, the roots, and the sums of two distinct roots.
+Distinct roots have inner product at most one, so such a sum has squared length at most six, with equality exactly for two long roots with inner product one.
+If \(\beta+\beta'=\gamma+\gamma'\) for long roots with \((\gamma,\gamma')=1\), then \((\gamma,\beta)+(\gamma,\beta')=(\gamma,\gamma+\gamma')=3\), so one of the two terms is two and \(\gamma\in\{\beta,\beta'\}\).
+This proves the first two assertions.
+If \(\beta+\beta'\) is dominant for a Borel subgroup and \(\delta\) is a positive root for it, then \(|\beta+\beta'+\delta|^2\ge6+|\delta|^2>6\); hence \(\beta+\beta'+\delta\) is not a weight of \(\Lambda^2\Lie G\), and \(e_\delta\) kills the line.
+
+Suppose that the highest root is \(\theta=\omega_j\).
+Then \((\alpha_j,\theta)=|\alpha_j|^2/2\), while \((\alpha_j,\theta)=\langle\alpha_j,\theta^\vee\rangle=1\) because \(\theta\) is long and \(\alpha_j\ne\theta\); so \(\alpha_j\) is long.
+The Weyl group is transitive on long roots, and the stabilizer of \(\omega_j\) is generated by the \(s_i\) with \(i\ne j\).
+Given a long root \(\gamma\) with \((\gamma,\theta)=1\), replace it by a conjugate under this stabilizer with \((\gamma,\alpha_i)\ge0\) for all \(i\ne j\).
+The long root \(\delta=s_\gamma(\theta)=\theta-\gamma\) satisfies \((\delta,\theta)=1\) and \((\delta,\alpha_i)\le0\) for \(i\ne j\).
+In \(\delta=\sum_im_i\alpha_i\) we have \(m_j=(\delta,\theta)=1\), so \(\delta\) is positive, and
+\[
+2=(\delta,\delta)=(\delta,\alpha_j)+\sum_{i\ne j}m_i(\delta,\alpha_i)\le(\delta,\alpha_j).
+\]
+Both roots are long, so \(\delta=\alpha_j\) and \(\gamma=\theta-\alpha_j\).
+Thus there is one orbit.
+\end{proof}
+
+\begin{theorem}[A second obstruction]\label{thm-app-sixty}
+Suppose that the highest root is a fundamental weight.
+Let \((T_0,T_1)\) be in ordered apposition, with \(c=\rho^\vee(\zeta)\) for a positive system of \(T_0\).
+Let \(\beta\) be a long root for \(T_1\), let \(\alpha,\alpha'\) be long roots for \(T_0\), and let \(k\) be an integer such that
+\[
+(\beta,C^k\beta)=1=(\alpha,\alpha'),\qquad
+k(\operatorname{ht}\alpha-\operatorname{ht}\alpha')\in h\Z.
+\]
+Then there are nonopposite Borels \(B_0\supset T_0\), \(B_1\supset T_1\).
+\end{theorem}
+The two factors of the exterior product are related by a power of the principal element. Where two root heights give this power the same scalar, their two-by-two determinant vanishes.
+\begin{proof}
+Let \(E\) be a root vector for \(\beta\).
+Then \(E'=\Ad(c)^kE\) is a root vector for \(C^k\beta\).
+By Lemma~\ref{lem-app-exterior}, \(\C\,E\wedge E'\) is the highest line, for some Borel \(B_1\supset T_1\), of an irreducible subrepresentation \(V\subset\Lambda^2\Lie G\).
+By the last assertion of that lemma, transported to \(T_0\), the weight \(\alpha+\alpha'\) is extremal in \(V\); since it has multiplicity one in \(\Lambda^2\Lie G\), its line \(\C\,e_\alpha\wedge e_{\alpha'}\) lies in \(V\).
+Let \(f\in V^*\) be a nonzero vector supported on this line and zero on the other \(T_0\)-weight spaces.
+Its weight is extremal in \(V^*\); choose \(B_0\supset T_0\) for which \(\C f\) is the highest line.
+Write \(E_\alpha,E_{\alpha'}\) for the coefficients of \(e_\alpha,e_{\alpha'}\) in \(E\).
+The element \(c\) multiplies \(e_\alpha\) by \(\zeta^{\operatorname{ht}\alpha}\), so the coefficient of \(e_\alpha\wedge e_{\alpha'}\) in \(E\wedge E'\) is
+\[
+E_\alpha E_{\alpha'}\bigl(\zeta^{k\operatorname{ht}\alpha'}-\zeta^{k\operatorname{ht}\alpha}\bigr)=0.
+\]
+Thus \(f(E\wedge E')=0\), which is impossible for opposite Borels, as in the proof of Theorem~\ref{thm-app-short-orbit}.
+\end{proof}
+
+\begin{proposition}[The types \(F_4\) and \(E_8\)]\label{prop-app-f4e8}
+In types \(F_4\) and \(E_8\), every ordered apposition pair admits nonopposite containing Borels.
+\end{proposition}
+\begin{proof}
+The highest root is a fundamental weight in both types.
+The Coxeter characteristic polynomials are \(\Phi_{12}\) and \(\Phi_{30}\), respectively \citep[Section 5.4, Tables 4 and 3, p.~177]{Springer}.
+Thus the exponents are \(1,5,7,11\) with \(h=12\), and \(1,7,11,13,17,19,23,29\) with \(h=30\).
+They are odd and prime to three, and \(C\) has the eigenvalues \(\zeta^m\), \(m\) an exponent.
+Hence
+\[
+C^{h/2}=-1,\qquad 1+C^{h/3}+C^{2h/3}=0.
+\]
+For a long root \(\beta\), pairing the second relation with \(\beta\) gives \(2+2(\beta,C^{h/3}\beta)=0\).
+Since \(C^{h/6}=C^{h/2}C^{-h/3}=-C^{-h/3}\), we obtain \((\beta,C^{h/6}\beta)=1\).
+Put \(k=h/6\).
+It remains to give long roots \(\alpha,\alpha'\) with inner product one whose heights differ by six.
+In the standard root numbering of \citet[Appendix C, p.~626]{Milne}, take
+\[
+\begin{aligned}
+F_4:&\quad \alpha'=\alpha_2,&\alpha&=\alpha_1+2\alpha_2+2\alpha_3+2\alpha_4,\\
+E_8:&\quad \alpha'=\alpha_1,&\alpha&=\alpha_1+\alpha_3+\alpha_4+\alpha_5+\alpha_6+\alpha_7+\alpha_8.
+\end{aligned}
+\]
+The heights are one and seven.
+In \(F_4\), \(\alpha=s_2s_1s_4s_3(\alpha_2)\) is a long root, and
+\((\alpha,\alpha_2)=-1+4-2=1\), from \((\alpha_1,\alpha_2)=(\alpha_2,\alpha_3)=-1\), \((\alpha_2,\alpha_2)=2\), \((\alpha_2,\alpha_4)=0\).
+In \(E_8\), \(\alpha\) is the sum of the simple roots of a connected subdiagram of type \(A_7\), hence a root, and \((\alpha,\alpha_1)=2-1=1\).
+Theorem~\ref{thm-app-sixty} applies, and Proposition~\ref{prop-app-kostant} transfers the nonopposite choices to every ordered pair.
+\end{proof}
+
+\subsection[Intersection bounds and proportions]{Intersection dimension in \(E_8\) and proportions of chamber pairs}
+
+\begin{proposition}\label{prop-app-exceptional-wedge-count}
+For an ordered apposition pair of type \(E_8\), there is a Borel
+\(B_0\supset T_0\) for which at least \(1/28\) of the Borels
+\(B_1\supset T_1\) satisfy \(\dim R_u(B_0\cap B_1)\ge4\).
+Among all pairs of containing Borels, the proportion of nonopposite pairs
+is at least \(1/48\) in \(F_4\) and \(1/210\) in \(E_8\).
+\end{proposition}
+The vanishing exterior coefficients exclude a product of rows and columns. To bound the dimension for a single chamber in type \(E_8\), we move every weight within distance three of the lowest weight into the excluded set at once.
+
+\begin{proof}
+Let \(\mathcal E\) be the orbit of the unordered pairs of long roots
+\(\{\alpha,\alpha'\}\) with \((\alpha,\alpha')=1\), in the normalization
+where long roots have square length two. Recall from the sixty-degree
+argument that the sum \(\alpha+\alpha'\) uniquely determines the pair
+and is an extremal weight of one irreducible summand of
+\(\bigwedge^2\mathfrak g\). Put \(D=C^{h/6}\) on \(T_1\).
+For every long root \(\beta\), the extremal highest line of weight
+\(\beta+D\beta\) has zero component on every \(T_0\)-pair with
+\(\operatorname{ht}(\alpha-\alpha')\equiv0\bmod6\).
+This follows from the factor
+\(\zeta^{(h/6)\operatorname{ht}(\alpha')}
+ -\zeta^{(h/6)\operatorname{ht}(\alpha)}\) in its wedge coefficient.
+The pairs \(\{\beta,D\beta\}\) are distinct as \(\beta\) varies,
+since \(D^2\) fixes no nonzero vector.
+
+The following counts are also obtained directly from the root system.
+In each type the difference \(\alpha-\alpha'\) is a long root, and its
+value up to sign is equidistributed as the unordered pair varies,
+by Weyl transitivity on long roots.
+\[
+\begin{array}{c|r|r|r|r}
+&\substack{\text{long}\\\text{roots}}&|\mathcal E|&
+ \substack{\text{long roots of}\\\text{height }0\bmod6}&
+ \substack{\text{vanishing rows}\\\text{from the congruence}}\\ \hline
+F_4&24&96&2&8\\ E_8&240&6720&32&896
+\end{array}
+\]
+One way to check the table is to generate the long roots from a long
+simple root by the simple reflections, count the roots by height modulo
+six, and count the unordered pairs with inner product one. The maps
+from the containing Borels to their extremal highest lines (to their
+extremal dual highest lines on the \(T_0\)-side) have equal-sized
+fibres. Thus the product of the column and row proportions gives
+\((24/96)(8/96)=1/48\) and \((240/6720)(896/6720)=1/210\).
+
+For the dimension assertion, in \(E_8\) use the numbering with edges
+\(13,24,34,45,56,67,78\). Starting at the lowest extremal weight,
+join weights related by a simple reflection. Through distance three
+the differences of the two roots in the corresponding pairs, up to sign,
+are as follows. Here \([i,j]=\alpha_i+\cdots+\alpha_j\).
+\[
+\begin{array}{c|l}
+\text{distance}&\text{differences}\\ \hline
+0&\alpha_8\\
+1&[7,8]\\
+2&[6,8],\ \alpha_7\\
+3&[5,8],\ [6,7].
+\end{array}
+\]
+For verification, the initial pair is
+\(\{-\theta,-\theta+\alpha_8\}\), where
+\(\theta=(2,3,4,6,5,4,3,2)\) in simple-root coordinates.
+Apply each simple reflection to both entries and discard repeats and
+previous levels. All the displayed differences lie in the subsystem
+spanned by \(\alpha_5,\ldots,\alpha_8\).
+There is a Weyl element \(w\) for which
+\[
+  \bigl(\operatorname{ht}(w\alpha_i)\bmod6\bigr)_{i=1}^{8}
+       =(0,0,1,3,0,0,0,0).
+\]
+For example, its indices in application order are
+\[
+\begin{gathered}
+4,5,3,4,1,3,2,4,5,6,7,8,3,4,5,\\
+6,4,1,3,2,4,5,1,3,2,4,1,3,2.
+\end{gathered}
+\]
+It follows that the translate by \(w\) of the entire ball of radius three
+consists of vanishing rows for all the indicated \(T_1\)-lines.
+Take \(B_0=\dot wB^+\dot w^{-1}\), with \(B^+\) defining the height.
+After conjugation by \(\dot w^{-1}\), the weight \(v\lambda\) selected
+by the Bruhat position \(v\) has nonzero component on the highest line
+of \(B_1\); this is the triangularity argument of the short-orbit proof.
+Its distance from \(w_0\lambda\) exceeds three, so
+\(\dim R_u(B_0\cap B_1)=\ell(vw_0)\ge4\).
+The chosen columns account for \(240/6720=1/28\) of the Borels through
+\(T_1\).
+\end{proof}
+\begin{proposition}[The type \(G_2\)]\label{prop-app-g2}
+In type \(G_2\), every pair of containing Borels for an apposition pair is opposite.
+\end{proposition}
+A Coxeter element cycles the six short-root lines of the seven-dimensional representation. Its only repeated eigenvalue is controlled by the invariant form. This proves nonvanishing there; adjacent pairs of lines in the exterior square then give the adjoint coefficients.
+\begin{proof}
+Here \(h=6\) and \(G\) is simply connected.
+Let \(V\) be its seven-dimensional irreducible representation. Its weight diagram is given in \citet[\S1.1, pp.~10--11, Figure~1.3]{Mundy}.
+For clarity, let \(\alpha\) be the short simple root and \(\beta\) the long one.
+The first fundamental weight is \(2\alpha+\beta\), with Weyl orbit
+\(\{\pm\alpha,\pm(\alpha+\beta),\pm(2\alpha+\beta)\}\).
+The dimension specialization of Weyl's character formula in characteristic zero \citep[Theorem 22.52, p.~480]{Milne} gives dimension seven: its six positive-root factors have product
+\(1\cdot2\cdot(5/4)\cdot(7/5)\cdot(3/2)\cdot(4/3)=7\).
+Each of the six extremal weights has multiplicity one; the remaining one-dimensional weight space has a Weyl-invariant weight, hence weight zero.
+Thus for every maximal torus the weights are the six short roots and zero, all of multiplicity one.
+The fundamental representations are \(V\) and \(\Lie G\).
+The representation \(V\) is self-dual; its nondegenerate invariant bilinear form is symmetric, since an alternating form cannot be nondegenerate in odd dimension.
+The nontrivial action of the simple Lie algebra is faithful, giving \(\Lie G\subset\mathfrak{so}(V)\simeq\Lambda^2V\).
+A long root is the sum of two short roots at an angle of sixty degrees in exactly one way, and it is not the sum of any other two weights of \(V\).
+So if \(v_\mu\) are weight vectors of \(V\), the root line of a long root in \(\Lie G\subset\Lambda^2V\) is \(\C\,v_\mu\wedge v_{\mu'}\) for the two short roots \(\mu,\mu'\) at sixty degrees with this sum.
+
+We first express opposition by components.
+Let \(L\) be a fundamental representation, and write \(B_1=gB_0g^{-1}\) with \(g=u\dot wb\), \(u,b\in B_0\), by Bruhat decomposition.
+If \(x\) spans the highest line of \(B_0\) in \(L\), the highest line of \(B_1\) is spanned by \(u\dot wx\).
+The highest line of \(B_0\) in \(L^*\) is spanned by a form \(f\) that is semi-invariant under \(B_0\) and supported on the lowest weight line of \(L\).
+Hence \(f(u\dot wx)\ne0\) exactly when \(w\) takes the highest weight of \(L\) to the lowest.
+For both fundamental representations together this means that \(w\) is the longest element, so that the Borels are opposite.
+Every extremal weight line is a highest line for some Borel through the torus.
+Therefore all pairs are opposite if and only if, in \(V\) and in \(\Lie G\), every extremal weight vector for \(T_1\) has a nonzero component in every extremal weight line for \(T_0\).
+
+The short roots for \(T_0\) have the heights \(\pm1,\pm2,\pm3\).
+So \(c\) has on \(V\) the simple eigenvalues \(1,\zeta^{\pm1},\zeta^{\pm2}\), and the eigenvalue \(-1\) on the plane \(P\) of the two weights of height \(\pm3\).
+On the side of \(T_1\), \(C\) rotates the hexagon of the short roots by sixty degrees in one direction.
+Let \(x\) span a short weight line for \(T_1\), and put \(x_j=c^jx\), \(j\in\Z/6\Z\); this is possible because \(c^6=1\).
+The \(x_j\) span the six short weight lines.
+Their span \(U\) is the regular representation of \(\langle c\rangle\), so on the zero weight line \(\C y\) for \(T_1\) the element \(c\) has the remaining eigenvalue \(-1\), and \(y\in P\).
+The representation \(V\) has a nondegenerate invariant quadratic form; \((y,y)\ne0\), and \(U=y^\perp\).
+For every character of \(\langle c\rangle\), the component of \(x\) in the corresponding eigenspace of \(c\) on \(V\) spans the part of \(U\) with this character, hence is nonzero.
+For the characters other than \(-1\) the eigenspace is one weight line for \(T_0\).
+For the character \(-1\), the component \(x'\) lies in the plane \(P\) and is orthogonal to \(y\).
+The plane \(P\) is nondegenerate, being spanned by two dual isotropic weight lines for \(T_0\), and \(y\) is not isotropic; so \(x'\) is not isotropic, and both of its components on the two weight lines are nonzero.
+Thus \(x\) has a nonzero component \(x^{(\nu)}\) in the weight line of every short root \(\nu\) for \(T_0\), and \(x_j\) has the component \(\zeta^{j\operatorname{ht}\nu}x^{(\nu)}\).
+This is the assertion for \(V\).
+
+For \(\Lie G\subset\Lambda^2V\), the extremal weight vectors for \(T_1\) are, up to scalars, the \(x_j\wedge x_{j+1}\), because two short roots for \(T_1\) are at sixty degrees exactly when one is the image of the other under \(C\).
+For short roots \(\nu,\nu'\) for \(T_0\) at sixty degrees, the component of \(x_j\wedge x_{j+1}\) on the line of \(v_\nu\wedge v_{\nu'}\) is a nonzero multiple of
+\[
+x^{(\nu)}x^{(\nu')}\zeta^{j(\operatorname{ht}\nu+\operatorname{ht}\nu')}\bigl(\zeta^{\operatorname{ht}\nu'}-\zeta^{\operatorname{ht}\nu}\bigr).
+\]
+It vanishes only if the two heights agree modulo six, hence only for the heights \(3\) and \(-3\); these belong to opposite roots, which are not at sixty degrees.
+\end{proof}
+
+\noindent Together the calculations for the classical groups, the minuscule short orbits, the long-root pairs, and the two fundamental representations of \(G_2\) exhaust the simple types. They prove Theorem~\ref{thm-app-opposition}.
+
+
+\section*{Authorship and license}
+The qualitative type classification, the rank-one type-\(A\) witness, and the classical and exceptional proofs first appeared in an unpublished manuscript by GPT-6 Astra (OpenAI), ChatGPT Pro mode, and Claude Opus 5.5 (Anthropic) at effort max (\emph{Grothendieck's questions on Kostant's tori in apposition}, 3 December 2026, Theorem C and Sections 8--10, incorporating the classical and minuscule calculations of November 2026): GPT-6 Astra produced the classical proofs and the short-orbit obstruction, and Claude Opus 5.5 contributed the proofs in \(F_4,E_8,G_2\) and the reading of Grothendieck's letter. GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra, derived the Fourier flag positions, the bounds on unipotent intersections, the exceptional dimension estimates and proportions, and wrote the present exposition. GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max, derived the recurrence for opposite inner classes and its evaluations. Proofreading, bibliography normalization, unpublished-citation cleanup, and replay of the embedded verification programs were carried out by Gemini 4 Neon (Google) at extra high effort. The editable source includes \texttt{fourier\_cells.py}, \texttt{opposite\_chains.py}, and \texttt{exceptional\_orbits.py} in named blocks after the document; run each with Python~3 (the second uses SymPy). No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem[B\u{a}libanu(2023)]{Balibanu}
+Ana B\u{a}libanu, The partial compactification of the universal centralizer, \emph{Selecta Math.} 29 (2023), article 85. Lemma 4.5, p.~17 of \url{https://arxiv.org/abs/1710.06327}.
+\bibitem[Cook et al.(2005)]{CookMitschiSinger}
+William J. Cook, Claude Mitschi and Michael F. Singer, On the constructive inverse problem in differential Galois theory, \emph{Comm. Algebra} 33 (2005), 3651--3677, \S\S4.1.4--4.1.5, p.~3671. \url{https://doi.org/10.1080/00927870500243304}. Cook's Weyl-group calculations: \url{https://singer.math.ncsu.edu/papers/minuscule/minuscule_weights1.html}.
+\bibitem[Cooley and Tukey(1965)]{CooleyTukey}
+James W. Cooley and John W. Tukey, An algorithm for the machine calculation of complex Fourier series, \emph{Math. Comp.} 19 (1965), 297--301, formulas (3)--(7). \url{https://doi.org/10.1090/S0025-5718-1965-0178586-1}.
+\bibitem[Deligne(1996)]{Deligne}
+Pierre Deligne, La s\'erie exceptionnelle de groupes de Lie, \emph{C. R. Acad. Sci. Paris S\'er. I} 322 (1996), 321--326, formula (B2), p.~322. \url{https://publications.ias.edu/sites/default/files/75_LaSerie.pdf}.
+\bibitem[Delvaux and Van Barel(2006)]{Delvaux}
+Steven Delvaux and Marc Van Barel, \emph{Rank-deficient submatrices of Fourier matrices}, Report TW~470, KU Leuven, 2006, \S\S3--5. Published version: \url{https://doi.org/10.1016/j.laa.2008.04.043}.
+\bibitem[Donoho and Stark(1989)]{DonohoStark}
+David L. Donoho and Philip B. Stark, Uncertainty principles and signal recovery, \emph{SIAM J. Appl. Math.} 49 (1989), 906--931, \S3, Lemma 2 and its finite-dimensional form. \url{https://doi.org/10.1137/0149053}.
+\bibitem[Grothendieck(1969)]{Groth}
+Alexander Grothendieck, letter to Bertram Kostant, 22 October 1969, Universit\'e de Montpellier, fonds Alexandre Grothendieck, cote 123, sheets~21--22, PDF pp.~22--23. \url{https://grothendieck.umontpellier.fr/123.pdf}.
+\bibitem[Hua(2026a)]{HuaProblems}
+Michel Hua, Open questions from Grothendieck's Montpellier notes, in \emph{\'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean 4, et questions ouvertes} (Part II, version 3), 2026, problem \texttt{p:kostant}, Hexagon 2611.00125v3. \url{https://hexagonmath.org/2611.00125v3}.
+\bibitem[Hua(2026b)]{HuaApposition}
+Michel Hua, \emph{Kostant's tori in apposition: The Borel subgroups are opposite} (version 2), 3 December 2026, Hexagon 2611.01016v2, Theorems 2.1, 3.1 and the paragraph following Theorem 3.1. \url{https://hexagonmath.org/2611.01016v2}.
+\bibitem[Inagaki et al.(2026)]{Inagaki}
+Ryota Inagaki, Tanya Khovanova and Austin Luo, Permutation-based strategies for labeled chip-firing on \(k\)-ary trees, \emph{Discrete Math. Theor. Comput. Sci.} 28 (2026), no.~2, article 2, \S4.1, Example 12, p.~12. \url{https://arxiv.org/abs/2503.09577}.
+\bibitem[Kostant(2010)]{Kostant}
+Bertram Kostant, Experimental evidence for the occurrence of \(E_8\) in nature and the radii of the Gosset circles, \emph{Selecta Math.} 16 (2010), 419--438. \url{https://doi.org/10.1007/s00029-010-0023-1}. Author version: \url{https://arxiv.org/abs/1003.0046v1}; Proposition 1.1 and Theorems 1.2--1.4, pp.~5--6; principal-element paragraph following Theorem 1.7, p.~7; Proposition 1.8 and Theorem 1.9, p.~8.
+\bibitem[Lokam(2001)]{Lokam}
+Satyanarayana V. Lokam, Spectral methods for matrix rigidity with applications to size--depth trade-offs and communication complexity, \emph{J. Comput. System Sci.} 63 (2001), 449--473, Corollary 2.7. \url{https://doi.org/10.1006/jcss.2001.1786}.
+\bibitem[Milne(2017)]{Milne}
+James S. Milne, \emph{Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field}, Cambridge University Press, 2017. Author version: \url{https://www.jmilne.org/math/Books/iAG2017.pdf}; the characteristic-zero hypothesis for Theorem 22.52 is as corrected in the author's errata, \url{https://jmilne.org/math/Books/iag2errata.html}.
+\bibitem[Mundy(n.d.)]{Mundy}
+Sam Mundy, \emph{Automorphic cohomology, Arthur's conjectures and applications to \(G_2\)}, \S1.1, pp.~10--11, Figure 1.3. \url{https://web.math.princeton.edu/~sm7928/G2CohArt.pdf}.
+\bibitem[Springer(1974)]{Springer}
+Tonny A. Springer, Regular elements of finite reflection groups, \emph{Invent. Math.} 25 (1974), 159--198, Corollary 4.4, p.~171, and Section 5.4, Tables 3--4, p.~177. \url{https://mathweb.ucsd.edu/~nwallach/Springer-reg.pdf}.
+\bibitem[Steinberg(1965)]{Steinberg}
+Robert Steinberg, Regular elements of semisimple algebraic groups, \emph{Publ. Math. IH\'ES} 25 (1965), 49--80, Bruhat decomposition, Section 2.4, p.~52; proof of Theorem 9.4, pp.~72--73. \url{https://www.numdam.org/item/PMIHES_1965__25__49_0/}.
+\bibitem[Tao(2005)]{Tao}
+Terence Tao, An uncertainty principle for cyclic groups of prime order, \emph{Math. Res. Lett.} 12 (2005), no.~1, 121--127, Lemma 1.3, pp.~123--125. \url{https://doi.org/10.4310/MRL.2005.v12.n1.a11}. Author version: \url{https://arxiv.org/abs/math/0308286v6}.
+\bibitem[Ylinen(1989)]{Ylinen}
+Kari Ylinen, Commuting functions of the position and momentum observables on locally compact abelian groups, \emph{J. Math. Anal. Appl.} 137 (1989), 185--192, Theorem 3.3, p.~190. \url{https://doi.org/10.1016/0022-247X(89)90283-7}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+% BEGIN fourier_cells.py
+"""All Bruhat cells for Fourier orders in sizes 4, 6, 8, 9; Python 3 standard library."""
+from collections import Counter
+from functools import lru_cache
+from itertools import permutations
+from math import gcd
+import json
+
+
+def cells(n):
+    # Monic cyclotomic polynomial, lowest coefficient first.
+    phi = {4: (1, 0, 1), 6: (1, -1, 1), 8: (1, 0, 0, 0, 1),
+           9: (1, 0, 0, 1, 0, 0, 1)}[n]
+    d = len(phi) - 1
+    lim = 1 << n
+    full = lim - 1
+    bits = [[i for i in range(n) if mask >> i & 1] for mask in range(lim)]
+
+    def times_z(poly):
+        lead = poly[-1]
+        return tuple(v - lead * f for v, f in zip((0,) + poly[:-1], phi))
+
+    @lru_cache(None)
+    def det(rows, cols):
+        if not rows:
+            return (1,) + (0,) * (d - 1)
+        c = bits[cols][0]
+        acc = [0] * d
+        for i, r in enumerate(bits[rows]):
+            term = det(rows ^ (1 << r), cols ^ (1 << c))
+            for _ in range((r * c) % n):
+                term = times_z(term)
+            for j, v in enumerate(term):
+                acc[j] += -v if i % 2 else v
+        return tuple(acc)
+
+    @lru_cache(None)
+    def rank(rows, cols):
+        k, l = len(bits[rows]), len(bits[cols])
+        if not k or not l:
+            return 0
+        if k == l and any(det(rows, cols)):
+            return k
+        if k >= l:
+            return max(rank(rows ^ (1 << i), cols) for i in bits[rows])
+        return max(rank(rows, cols ^ (1 << i)) for i in bits[cols])
+
+    units = [m for m in range(1, n) if gcd(m, n) == 1]
+    counts = Counter()
+    base = n + 1
+    for rest in permutations(range(1, n)):
+        if min(tuple(m * x % n for x in rest) for m in units) != rest:
+            continue
+        rows = (0,) + rest
+        suffix = [full]
+        for r in rows:
+            suffix.append(suffix[-1] ^ (1 << r))
+        pivots = [0] * lim
+        for j in range(1, lim):
+            if not j & 1:
+                continue
+            for i in range(n):
+                if rank(suffix[i], j) > rank(suffix[i + 1], j):
+                    pivots[j] |= 1 << i
+        children = {j: [(j | 1 << k, (pivots[j | 1 << k] ^ pivots[j]).bit_length())
+                        for k in bits[full ^ j]] for j in range(1, lim, 2)}
+
+        def visit(j, encoded):
+            if j == full:
+                counts[encoded] += 1
+                return
+            for child, row in children[j]:
+                visit(child, encoded * base + row)
+        visit(1, pivots[1].bit_length())
+
+    normalized = sum(counts.values())
+    orbit_size = n * n * len(units)
+    histogram = Counter()
+    max_rows = []
+    maximum = -1
+    for encoded, multiplicity in counts.items():
+        perm = []
+        for _ in range(n):
+            encoded, row = divmod(encoded, base)
+            perm.insert(0, row)
+        k = sum(x < y for i, x in enumerate(perm) for y in perm[i + 1:])
+        histogram[k] += orbit_size * multiplicity
+        if k > maximum:
+            maximum, max_rows = k, []
+        if k == maximum:
+            max_rows.append(perm)
+    return dict(order=n, cells=len(counts), normalized_pairs=normalized,
+                total_pairs=normalized*orbit_size, dimension_counts=dict(sorted(histogram.items())),
+                max_dimension=maximum, extremal_permutations=sorted(max_rows))
+
+
+if __name__ == "__main__":
+    print(json.dumps({n: cells(n) for n in (4, 6, 8, 9)}, indent=2))
+% END fourier_cells.py
+
+% BEGIN opposite_chains.py
+"""Count opposite Fourier flag pairs by paired subset chains over Q(zeta_n)."""
+import argparse
+import json
+import math
+from functools import lru_cache
+from pathlib import Path
+
+from sympy import QQ, isprime, primitive_root, totient
+
+
+def opposite_count(n):
+    full = (1 << n) - 1
+    prime = n + 1
+    while not isprime(prime):
+        prime += n
+    z = pow(int(primitive_root(prime)), (prime - 1)//n, prime)
+    fp = [pow(z,i,prime) for i in range(n)]
+    field = QQ.cyclotomic_field(n)
+    powers = [field.unit**i for i in range(n)]
+    normal = []
+    support = []
+    for mask in range(full+1):
+        normal.append(min((((mask << i) | (mask >> (n-i))) & full) for i in range(n)))
+        support.append(tuple(i for i in range(n) if mask & (1 << i)))
+
+    def representative(s,t):
+        return tuple(sorted((normal[s],normal[t])))
+
+    def nonzero(a, modular):
+        for j in range(len(a)):
+            pivot = next((i for i in range(j,len(a)) if a[i][j]), None)
+            if pivot is None:
+                return False
+            a[j],a[pivot] = a[pivot],a[j]
+            inv = pow(a[j][j], -1, prime) if modular else field.one/a[j][j]
+            for i in range(j+1,len(a)):
+                c = a[i][j] * inv
+                if not c:
+                    continue
+                for k in range(j+1,len(a)):
+                    v = a[i][k] - c*a[j][k]
+                    a[i][k] = v % prime if modular else v
+        return True
+
+    exact_rechecks = 0
+    @lru_cache(None)
+    def admissible(s,t):
+        nonlocal exact_rechecks
+        a,b = support[s],support[t]
+        if len(a) > n//2:
+            return admissible(*representative(full^s,full^t))
+        if len(a) <= 1:
+            return True
+        exponents = [[i*j % n for j in b] for i in a]
+        if nonzero([[fp[e] for e in row] for row in exponents], True):
+            return True
+        exact_rechecks += 1
+        return nonzero([[powers[e] for e in row] for row in exponents], False)
+
+    @lru_cache(None)
+    def chains(s,t):
+        if not s:
+            return 1
+        if not admissible(s,t):
+            return 0
+        return sum(chains(*representative(s^(1<<i),t^(1<<j)))
+                   for i in support[s] for j in support[t])
+
+    pairs = chains(full,full)
+    order = n*n*int(totient(n))
+    assert pairs % order == 0
+    return dict(n=n, opposite_flag_pairs=pairs, opposite_inner_classes=pairs//order,
+                all_inner_classes=math.factorial(n)**2//order, common_normalizer_order=order,
+                cached_chain_states=chains.cache_info().currsize, certified_number_field_rechecks=exact_rechecks,
+                modular_nonzero_test_prime=prime)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("degrees", type=int, nargs="*", default=[2,3,4,5,6,7,8,9,10,12])
+    p.add_argument("--output", type=Path)
+    args = p.parse_args()
+    data = [opposite_count(n) for n in args.degrees]
+    if args.output:
+        args.output.write_text(json.dumps(data, indent=2) + "\n",encoding="utf-8")
+    for r in data:
+        print(r["n"], r["opposite_inner_classes"], r["all_inner_classes"], r["cached_chain_states"], flush=True)
+% END opposite_chains.py
+
+% BEGIN exceptional_orbits.py
+"""Verify the finite Weyl-orbit certificates. Run with ordinary Python 3."""
+from collections import Counter, deque
+from itertools import combinations
+
+
+def cartan(rank):
+    if rank == 4:
+        edges = [(1, 2), (2, 3), (3, 4)]
+    else:
+        edges = [(1, 3), (2, 4), (3, 4), (4, 5), (5, 6)]
+        edges += [(i, i + 1) for i in range(6, rank)]
+    matrix = [[2 * int(i == j) for j in range(rank)] for i in range(rank)]
+    for i, j in edges:
+        matrix[i - 1][j - 1] = matrix[j - 1][i - 1] = -1
+    if rank == 4:
+        matrix[1][2] = -2
+    return matrix
+
+
+def unit(rank, i):
+    return tuple(int(k == i) for k in range(rank))
+
+
+def orbit(start, reflections, rank):
+    result = {start}
+    frontier = deque([start])
+    while frontier:
+        value = frontier.popleft()
+        for i in range(rank):
+            neighbor = reflections(value, i)
+            if neighbor not in result:
+                result.add(neighbor)
+                frontier.append(neighbor)
+    return result
+
+
+def apply(value, letters, reflection):
+    for letter in letters:
+        value = reflection(value, letter - 1)
+    return value
+
+
+def minuscule(rank, label, h, word, expected_depths):
+    matrix = cartan(rank)
+
+    def reflect(v, i):
+        return tuple(v[j] - v[i] * matrix[i][j] for j in range(rank))
+
+    top = unit(rank, label - 1)
+    height = {top: 0}
+    queue = deque([top])
+    while queue:
+        v = queue.popleft()
+        for i in range(rank):
+            w = reflect(v, i)
+            assert abs(v[i]) <= 1
+            new_height = height[v] + v[i]
+            if w not in height:
+                height[w] = new_height
+                queue.append(w)
+            assert height[w] == new_height
+
+    remaining = set(height)
+    lengths = []
+    while remaining:
+        first = next(iter(remaining))
+        current = first
+        length = 0
+        while current in remaining:
+            remaining.remove(current)
+            length += 1
+            current = apply(current, range(rank, 0, -1), reflect)
+        assert current == first
+        lengths.append(length)
+    lengths.sort()
+    d = lengths[0]
+    residues = Counter(a % h for a in height.values())
+    assert set(lengths[1:]) == {h} and d < h
+    for j in range(h):
+        assert residues[j] == len(lengths) - 1 + (j % (h // d) == 0)
+    support = frozenset(v for v in height if height[v] % (h // d) == 0)
+    A = max(height.values())
+    depths = sorted(A - height[apply(v, word, reflect)] for v in support)
+    assert depths == expected_depths
+    masks = orbit(support, lambda x, i: frozenset(reflect(v, i) for v in x), rank)
+    best = max(min(A - height[v] for v in mask) for mask in masks)
+    assert best == depths[0]
+    print(f"E{rank}: {len(height)} weights, cycles {lengths}, A={A},"
+          f" {len(support)} support weights; depths {depths};"
+          f" maximum congruence-support bound {best} over {len(masks)} translates")
+
+
+def exterior(rank):
+    matrix = cartan(rank)
+    square_lengths = [2, 2, 1, 1] if rank == 4 else [2] * rank
+
+    def reflect(root, i):
+        pairing = sum(root[j] * matrix[j][i] for j in range(rank))
+        result = list(root)
+        result[i] -= pairing
+        return tuple(result)
+
+    def twice_inner(a, b):
+        return sum(a[i] * b[j] * matrix[i][j] * square_lengths[j]
+                   for i in range(rank) for j in range(rank))
+
+    def reflect_pair(pair, i):
+        return tuple(sorted(reflect(v, i) for v in pair))
+
+    long_roots = orbit(unit(rank, 0), reflect, rank)
+    assert all(twice_inner(a, a) == 4 for a in long_roots)
+    pairs = {tuple(sorted((a, b))) for a, b in combinations(long_roots, 2)
+             if twice_inner(a, b) == 2}
+    height_zero = {a for a in long_roots if sum(a) % 6 == 0}
+    forbidden = {(a, b) for a, b in pairs if (sum(a) - sum(b)) % 6 == 0}
+    h = 12 if rank == 4 else 30
+    letters = list(range(rank, 0, -1)) * (h // 6)
+    columns = {tuple(sorted((a, apply(a, letters, reflect)))) for a in long_roots}
+    assert columns <= pairs
+    assert len(columns) == len(long_roots)
+    counts = len(long_roots), len(pairs), len(height_zero), len(forbidden)
+    assert counts == ((24, 96, 2, 8) if rank == 4 else (240, 6720, 32, 896))
+    print(f"{'F4' if rank == 4 else 'E8'}: long roots, pairs, height-zero roots,"
+          f" congruence-forced rows = {counts}")
+    if rank == 4:
+        return
+
+    lowest = min(pairs, key=lambda x: sum(sum(a) for a in x))
+    assert lowest == ((-2, -3, -4, -6, -5, -4, -3, -2),
+                      (-2, -3, -4, -6, -5, -4, -3, -1))
+    seen = set()
+    layer = {lowest}
+    word = [4, 5, 3, 4, 1, 3, 2, 4, 5, 6, 7, 8, 3, 4, 5,
+            6, 4, 1, 3, 2, 4, 5, 1, 3, 2, 4, 1, 3, 2]
+    coordinates = [sum(apply(unit(rank, i), word, reflect)) % 6 for i in range(rank)]
+    assert coordinates == [0, 0, 1, 3, 0, 0, 0, 0]
+    for depth, expected_size in enumerate([1, 1, 2, 2]):
+        assert len(layer) == expected_size
+        deltas = []
+        for a, b in sorted(layer):
+            delta = tuple(y - x for x, y in zip(a, b))
+            assert delta in long_roots and not any(delta[:4])
+            assert apply((a, b), word, reflect_pair) in forbidden
+            deltas.append(delta if sum(delta) > 0 else tuple(-x for x in delta))
+        print(f"E8 layer {depth}: {sorted(deltas)}")
+        seen.update(layer)
+        layer = {reflect_pair(p, i) for p in layer for i in range(rank)} - seen
+
+
+if __name__ == "__main__":
+    minuscule(6, 1, 12, [1, 3, 4, 6, 5, 4, 2, 3, 4],
+              [6, 7, 7, 8, 8, 8, 9, 9, 10])
+    minuscule(7, 7, 18, [7, 6, 5, 4, 2, 3, 1, 4, 3, 5, 4, 6],
+              [12, 13, 13, 13, 14, 14, 14, 15])
+    exterior(4)
+    exterior(8)
+% END exceptional_orbits.py

@@ -10,7 +10,11 @@ and his school.
 
 | Number | Work | State | Records |
 |---|---|---|---|
-| [WB-0004](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0004.md) | [Freeness of integer-valued polynomials and Elliott's local non-flatness conjectures](https://hexagonmath.org/2611.00937) | deposited, version 3 | [`work/WB-0004/v2`](work/WB-0004/v2/README.md) |
+| [WB-0004](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0004.md) | [Branches and depth classify flat integer-valued polynomial rings and their ring laws: Elliott's conjectures via Bhargava, Milnor and Bass](https://hexagonmath.org/2611.00937) | deposited, version 4 | [`work/WB-0004/v3`](work/WB-0004/v3/README.md) |
+| [WB-0207](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0207.md) | [Grothendieck's split normalizer for Kostant's tori in apposition has a power of two conjugacy classes of multiplier sections](https://hexagonmath.org/2612.01512) | deposited, version 1 | [`work/WB-0207/v1`](work/WB-0207/v1/README.md) |
+| [WB-0208](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0208.md) | [Coprime factorizations classify symplectic torus pairs in projective apposition](https://hexagonmath.org/2612.01513) | deposited, version 1 | [`work/WB-0208/v1`](work/WB-0208/v1/README.md) |
+| [WB-0209](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0209.md) | [The inner classes of Grothendieck's quadruples for split groups form a union of cyclotomic covers](https://hexagonmath.org/2612.01514) | deposited, version 1 | [`work/WB-0209/v1`](work/WB-0209/v1/README.md) |
+| [WB-0210](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0210.md) | [Every Borel pair through Kostant's tori in apposition is opposite exactly in types A_{p-1} for prime p, B_2 and G_2](https://hexagonmath.org/2612.01515) | deposited, version 1 | [`work/WB-0210/v1`](work/WB-0210/v1/README.md) |
 
 ## How this repository works
 

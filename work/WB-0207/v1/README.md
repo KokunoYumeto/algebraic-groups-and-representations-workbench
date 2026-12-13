@@ -1,0 +1,9 @@
+# Grothendieck's split normalizer for Kostant's tori in apposition has a power of two conjugacy classes of multiplier sections
+
+WB-0207, version 1 of its records: [hexagon:2612.01512v1](https://hexagonmath.org/abs/2612.01512v1) (version 1 on Hexagon), deposited 13 December 2026.
+
+When Grothendieck's simultaneous normalizer of two of Kostant's tori in apposition admits a multiplier section, we classify the sections up to conjugacy. At odd Coxeter number there is one conjugacy class. At even Coxeter number the classes form a torsor under an elementary abelian two-group whose rank is given by the prime factors of the Coxeter number and the center of the simply connected cover. The calculation uses Michel Hua's two Weyl projections, Springer's Coxeter centralizer, and Matt E's cohomology calculation for the full cyclotomic module. The smaller central coefficients contribute an additional dyadic case. The extension has no section in types $C_{4m}$, $E_6$, $F_4$ and $E_8$. In these types one can locate the obstruction in just one projection. The proved normalizer formula supplies the premise in Hua's two-class theorem. In rank at least two outside even-rank type $A$, both classes have pinned representatives. In even-rank type $A$, Hua's affine obstruction excludes every outer-invariant class.
+
+Files: the paper as deposited on Hexagon (`kostant_tori_sections.tex`, and `kostant_tori_sections.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites). Before posting, Gemini 4 Neon (Google) at extra high effort proofread the statements and citations (11 December 2026).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz,xurl}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Coprime factorizations classify symplectic torus pairs in projective apposition},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\X}{\mathcal X}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Coprime factorizations classify symplectic torus pairs in projective apposition}
+\author{\normalsize GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+\normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the complex projective symplectic group of rank \(m\ge2\), ordered
+pairs of maximal tori whose centralizers in \(\PGL_{2m}\) are in Kostant
+apposition are classified up to conjugacy by ordered coprime factorizations
+\(m=uv\). The part of each torus normalizing the other is cyclic, of order
+\(2u\) in the first position and \(2v\) in the second. Exactly the pair
+with \(u=m\) is in symplectic apposition in the given order. All pairs
+have the same simultaneous-normalizer order and contribute equally to the
+outer-fixed classes with containing Borels. For the diagram foldings of
+\(D_r\) and \(E_6\), extension from the fixed group gives every fixed
+class. In \(D_4\), the classes fixed by a three-cycle and those fixed by all
+of triality are the same twelve \(G_2\) classes. The question is
+Grothendieck's, in his 1969 letter to Kostant; Michel Hua deduced the
+inner counts, proved the odd-dimensional obstruction and computed
+several low-rank fixed counts.
+\end{abstract}
+
+\section{Symplectic tori inside the projective linear group}
+Two symplectic tori of rank six can be in projective apposition while
+neither ordering is in symplectic apposition. There are exactly two such
+ordered conjugacy classes in rank six. Reversal exchanges them, and the
+orders of the two cyclic intersections are \(4,6\) in one and \(6,4\)
+in the other. We prove the classification in every rank.
+
+Throughout, groups and automorphisms are complex algebraic. For a simple
+adjoint group \(L\) of Coxeter number \(h\), a principal element is a
+conjugate of \(\rho^\vee(e^{2\pi i/h})\), where all simple roots take
+value one on the coweight \(\rho^\vee\) under the integral pairing.
+An ordered pair \((T_0,T_1)\) of maximal tori is \emph{in apposition} if
+some principal \(c\in T_0\) has connected centralizer \(T_0\),
+normalizes \(T_1\), and induces a Coxeter element in its Weyl group.
+Write \(\X(L)\) for the inner classes of \((T_0,B_0,T_1,B_1)\) with
+\((T_0,T_1)\) in apposition and \(T_i\subset B_i\) Borel.
+Kostant's cyclic elements give a single conjugacy class of ordered
+apposition pairs \cite[Props.~1.1, 1.8 and Thms.~1.3, 1.9]{Kostant}.
+
+Fix \(n=2m\ge4\), \(G=\PGL_n\), and \(H=\PSp_n\subset G\), the group
+of projective similitudes of a fixed nondegenerate alternating form.
+For each maximal torus \(S\) of \(H\), its centralizer \(T=Z_G(S)\) is
+a maximal torus of \(G\). Indeed, the \(2m\) weight lines of the inverse
+image of \(S\) in \(\operatorname{Sp}_n\) have distinct weights
+\(\pm\epsilon_i\), and their full diagonal torus is \(T\). The same
+conclusion in the projective group follows by taking a generic
+one-parameter subgroup: its centralizer preserves its individual weight
+spaces. We call \((S_0,S_1)\) \emph{in projective apposition} if
+\((Z_G(S_0),Z_G(S_1))\) is in apposition in \(G\).
+
+\begin{theorem}\label{th:pair}
+The map
+\[
+ [(S_0,S_1)]_H\ \longmapsto\
+ \left(\frac{|S_0\cap N_H(S_1)|}{2},
+       \frac{|S_1\cap N_H(S_0)|}{2}\right)
+\]
+is a bijection from ordered pairs in projective apposition, up to
+\(H\)-conjugacy, to ordered positive coprime factorizations \(uv=m\).
+Both intersections are cyclic. The pair is in apposition in \(H\)
+exactly when \(u=m\). Reversal exchanges \(u\) and \(v\).
+For every factorization the simultaneous normalizer has order
+\(2n\varphi(n)\) and the number of \(H\)-classes after choosing both
+containing Borels is
+\[
+                         \frac{(2^m m!)^2}{2n\varphi(n)}.
+\]
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={align=center},
+   cell/.style={draw,rounded corners=2pt,minimum width=3.0cm,minimum height=0.76cm}]
+  \node[cell] (a) at (-2.35,1.35) {\((12,2)\)};
+  \node[cell] (b) at (2.35,1.35) {\((2,12)\)};
+  \node[cell] (c) at (-2.35,0) {\((4,6)\)};
+  \node[cell] (d) at (2.35,0) {\((6,4)\)};
+  \draw[<->] (a) -- node[above,font=\small]{reverse} (b);
+  \draw[<->] (c) -- node[above,font=\small]{reverse} (d);
+  \node[font=\small] at (-2.35,1.97) {symplectic apposition};
+  \node[font=\small] at (2.35,1.97) {reverse apposition};
+  \node[font=\small] at (0,-0.65) {neither ordering is in symplectic apposition};
+\end{tikzpicture}
+\caption{The four ordered pairs up to inner conjugacy when \(m=6\).
+Each box records the two intrinsic cyclic orders, with their positions
+retained. Dividing by two gives the coprime factors of six.}
+\end{figure}
+
+In 1969 Grothendieck asked which quadruples admit automorphisms
+\cite[letter of 22 October, scans 22--23]{GrothArchive}. Michel Hua
+deduced the inner counts, proved the odd-dimensional type-\(A\)
+obstruction and computed several low-rank fixed counts
+\cite[Part I, Partie~18, pp.~239--240; Part II, Problem 7, pp.~446--448]{HuaProblems},
+\cite[Thm.~10.1 and the table after Prop.~10.2]{HuaApposition}.
+The arbitrary-rank numerical distribution was derived in the November
+2026 manuscripts described in the authorship note. The standard
+symplectic folding therein gives the single factorization \((m,1)\).
+In affine Toda theory, Dorey and Polvara construct a second Cartan from
+Coxeter orbits of root vectors and fold extended diagrams to study twisted
+Coxeter elements \cite[Apps.~C.3--C.4]{DP}. Here the comparison takes
+place in a fixed complex algebraic group and retains both ordered tori.
+Theorem~\ref{th:pair} determines all the underlying symplectic torus
+pairs, including those outside that folding. Sections~\ref{sec:fold}
+and~\ref{sec:other} relate the fixed classes for the other nontrivial
+diagrams to their folded groups.
+
+\section{Fourier flags and their outer involutions}\label{sec-app-fourier}
+
+Let \(I=\mathbb Z/n\mathbb Z\), \(U=I^\times\), \(n\ge2\), and
+\(\zeta=\exp(2\pi i/n)\). On the standard basis of \(\mathbb C^n\) put
+\begin{equation}\label{eq-app-fourier}
+ Xe_j=e_{j+1},\qquad Qe_j=\zeta^j e_j,\qquad
+ v_r=\sum_{j\in I}\zeta^{jr}e_j,\qquad \mathcal{F}=(\zeta^{jr})_{j,r\in I}.
+\end{equation}
+Write \(T_0\) for the diagonal torus of \(\operatorname{PGL}_n(\mathbb C)\)
+and \(T_1=\mathcal{F}T_0\mathcal{F}^{-1}\).
+
+\begin{proposition}[Fourier normal form]\label{prop-app-fourier-form}
+Every ordered apposition pair is conjugate to \((T_0,T_1)\). The principal
+cyclic group \(T_0\cap N(T_1)\) is generated by \([Q]\). The flags of the
+two containing Borels have the form
+\begin{equation}\label{eq-app-flags}
+ E_i^\pi=\langle e_{\pi(0)},\ldots,e_{\pi(i-1)}\rangle,\qquad
+ V_i^\sigma=\langle v_{\sigma(0)},\ldots,v_{\sigma(i-1)}\rangle ,
+\end{equation}
+where \(\pi,\sigma:\{0,\ldots,n-1\}\to I\) are arbitrary bijections.
+\end{proposition}
+\begin{proof}
+The regular element \([Q]\) cycles the \(n\) eigenlines of \(T_1\) since
+\(Qv_r=v_{r+1}\). Its connected centralizer is \(T_0\), and its Weyl
+action on \(T_1\) is a Coxeter element. Equivalently, \(Xv_r=\zeta^{-r}v_r\)
+and \(X\) is the cyclic sum of the \(n-1\) simple-root and the
+negative-highest-root matrix units for the lower-triangular orientation.
+Conversely, an apposition element of projective order \(n\) has distinct
+eigenvalues, all \(n\)-th roots of a common scalar. Choose a representative
+and an ordering making it \(Q\). It cycles the second torus's eigenlines,
+so the vectors \(Q^j w\), for \(w\) on one of them, span \(\mathbb C^n\).
+Every coordinate of \(w\) is nonzero. A diagonal change of basis therefore
+makes \(w=\sum e_i\), giving exactly the Fourier lines. A diagonal matrix
+normalizing \(T_1\) must carry \(\mathbb C v_0\) to some \(\mathbb C v_r\);
+this makes its diagonal proportional to that of \(Q^r\). Finally the
+complete flags stable under a maximal torus order its eigenlines.
+\end{proof}
+
+\begin{proposition}[Simultaneous normalizer]\label{prop-app-affine}
+The elements of \(K=N(T_0)\cap N(T_1)\) are represented uniquely up
+to scalar by
+\begin{equation}\label{eq-app-affine-matrix}
+ k_{a,b,d}e_j=\zeta^{adj}e_{aj+b},\qquad (a,b,d)\in U\times I^2 .
+\end{equation}
+They act on the two eigenline sets by \(j\mapsto aj+b\) and
+\(r\mapsto a^{-1}r+d\). Thus \(K=I^2\rtimes U\), with \(a\) acting
+as \((a,a^{-1})\) on the two translation coordinates.
+\end{proposition}
+\begin{proof}
+Writing \(ke_j=u_j e_{p(j)}\) and \(kv_r=w_r v_{q(r)}\), compare the
+coefficient of \(e_{p(j)}\). Division by the corresponding row and column
+at zero gives
+\[
+ jr=(p(j)-p(0))(q(r)-q(0))\pmod n.
+\]
+At \(j=r=1\) the two factors must be inverse units. Fixing either
+index at one determines \(p(j)=aj+b\), \(q(r)=a^{-1}r+d\). The column
+at zero determines \(u_j\) up to scalar as in \eqref{eq-app-affine-matrix}.
+Conversely
+\(k_{a,b,d}v_r=\zeta^{-b(a^{-1}r+d)}v_{a^{-1}r+d}\).
+The faithful pair of affine permutations yields the group law.
+This is the cyclic projective case of Tadej's computation of the
+monomial stabilizer of a finite abelian Fourier matrix
+\cite[Theorem~4.23, pp.~56--57]{TadejFourier}.
+\end{proof}
+
+The action of \(K\) on the orderings in \eqref{eq-app-flags} is free.
+The number of inner classes is \((n!)^2/(n^2\varphi(n))\). Moreover
+\(k_{a,b,d}[Q]k_{a,b,d}^{-1}=[Q]^{a^{-1}}\), so marking a generator
+reduces the residual group to \(I^2\) and gives \((n!)^2/n^2\) classes.
+These are the type-\(A\) instances of the two counts in Grothendieck's
+letter of 22 October 1969 \cite[scan~22]{GrothArchive}.
+
+\subsection{The form and the principal multiplier}\label{sec-app-count}
+
+For \(n\ge3\), write \(\vartheta(g)=(g^{-1})^t\) for inverse transpose.
+It preserves both tori. Since \(v_r^t v_s=n\,\mathbf1_{r+s=0}\),
+it acts on the two orderings by
+\[
+ (\pi,\sigma)\longmapsto(\pi J,-\sigma J),\qquad J(i)=n-1-i .
+\]
+Write \(U_{\pm}(n)\) for the units which are \(1\) or \(-1\)
+independently at each full prime-power factor of \(n\). An outer
+involution of symplectic type means one represented by
+\(g\mapsto M g^{-t}M^{-1}\) with \(M^t=-M\).
+
+\begin{theorem}\label{th:fourier-type}
+For odd \(n\ge3\) no inner class of ordered apposition quadruples
+has an outer automorphism, as Hua proved \cite[Theorem~10.1]{HuaApposition}. For \(n=2m\ge4\), every outer-invariant
+class has exactly one nonidentity automorphism. It is an involution
+of symplectic type. Its multiplier on the principal cyclic group
+runs through \(U_\pm(n)\), and for each such multiplier there are exactly
+\begin{equation}\label{eq:fourier-per-multiplier}
+                 \frac{(2^m m!)^2}{2n\varphi(n)}
+\end{equation}
+inner classes. On quadruples with a marked principal generator, the
+number of outer-invariant inner classes is \((2^m m!)^2/(2n)\).
+\end{theorem}
+\begin{proof}
+An inner class represented by \(x=(\pi,\sigma)\) is outer-invariant
+precisely when \(\vartheta x=k_{a,b,d}x\). If it exists, \(k_{a,b,d}\)
+is unique by freeness. The unique nontrivial automorphism of the quadruple
+is then \(k_{a,b,d}^{-1}\vartheta\), with the inner factor understood
+as conjugation. Its square is inner and fixes \(x\), hence is trivial.
+In terms of permutations, the two flag conditions are
+\begin{equation}\label{eq:fourier-reversal}
+ \pi J=(a\pi+b),\qquad \sigma J=(-a^{-1}\sigma-d).
+\end{equation}
+Consequently \(f(j)=aj+b\) and \(h(j)=-a^{-1}j-d\) must each have
+the cycle type of \(J\). Squaring them gives
+\[
+ a^2=1,\qquad (a+1)b=0,\qquad (a-1)d=0.
+\]
+If \(n\) is odd, \(J\) has a single fixed point. Each of the two
+fixed-point congruences must therefore have exactly one solution,
+which gives \(\gcd(a-1,n)=\gcd(a+1,n)=1\). This contradicts
+\(a^2=1\) in \(I\) for \(n>1\). This is Hua's odd-dimensional
+obstruction \cite[Theorem~10.1]{HuaApposition}, here with the
+normalizer given by Proposition~\ref{prop-app-affine}.
+
+Now \(n=2^s u=2m\), with \(u\) odd. Both affine permutations must
+be fixed-point-free involutions. At an odd prime power \(q\mid u\)
+with \(\gcd(q,u/q)=1\), one has \(a=\pm1\pmod q\). For \(a=1\)
+one must take \(b=0\) and can choose any \(d\); for \(a=-1\) take
+\(d=0\) and any \(b\). Each permutation has local fixed points in
+both cases. The obstruction to a fixed point must therefore occur at
+\(2^s\) for both permutations. At \(2^1\) this requires \(b=d=1\).
+For \(s\ge2\) put \(A=v_2(\gcd(a-1,2^s))\),
+\(B=v_2(\gcd(a+1,2^s))\). Then \(\min(A,B)=1\). The involution
+conditions force \(2^{s-B}\mid b\) and \(2^{s-A}\mid d\).
+Insolubility of the fixed-point congruences forces
+\(2^A\nmid b\) and \(2^B\nmid d\). Thus \(A+B>s\), so
+\(a=\pm1\pmod{2^s}\). The choices on this factor are
+\[
+ \begin{array}{c|cc}
+ a&b&d\\\hline
+  1&2^{s-1}&\text{arbitrary odd}\\
+ -1&\text{arbitrary odd}&2^{s-1}.
+ \end{array}
+\]
+The two rows coincide for \(s=1\). By the Chinese remainder theorem,
+the admissible \(a\)'s are precisely \(U_\pm(n)\). For each \(a\)
+there are \(2^{s-1}u=m\) pairs \((b,d)\), and every one satisfies
+\(bd=m\pmod n\).
+
+For each admissible triple, each ordering in \eqref{eq:fourier-reversal}
+can be chosen in \(2^m m!\) ways, the order of the centralizer of the
+reversal of \(2m\) letters. Since the choices are independent, division
+by the free orbit size \(n^2\varphi(n)\) gives
+\eqref{eq:fourier-per-multiplier} for each \(a\).
+The stabilizer multiplier is \(-a\), since \(\vartheta[Q]=[Q]^{-1}\)
+and \(k_{a,b,d}^{-1}\) raises \([Q]\) to the \(a\)-th power. This
+multiplier is intrinsic and does not change on replacing the orbit
+representative, because \(U\) is abelian. Precisely the classes with
+\(-a=1\) retain their symmetry on marking a generator. Freeness
+gives \(\varphi(n)\) distinct marked inner classes for each of those.
+
+Finally \(f^2=1\) and \(ad=d\). Comparing the nonzero entries of
+\eqref{eq-app-affine-matrix} and its transpose at the positions
+\((f(j),j)\) gives their constant ratio
+\(\zeta^{ad(f(j)-j)}=\zeta^{bd}=\zeta^m=-1\). Thus the matrix
+\(k_{a,b,d}\), and also its inverse representing the stabilizer,
+is alternating. This excludes orthogonal involutions on all the
+fixed classes.
+\end{proof}
+
+In particular, writing \(\omega(u)\) for the number of distinct
+prime factors of \(u\), the total unmarked count is
+\[
+ F_n=\frac{(2^m m!)^2}{2n\varphi(n)}
+       2^{\,\omega(u)+\mathbf1_{s\ge2}} .
+\]
+For \(n=4\), four classes have each of the two possible multipliers;
+for \(n=6\), there are \(96\) of each. Hua's computations already
+give the respective totals \(8\) and \(192\)
+\cite[table following Proposition~10.2]{HuaApposition}.
+For \(n=3\) the two inner classes differ by
+\(\operatorname{sgn}(\pi)\operatorname{sgn}(\sigma)\), and inverse
+transpose exchanges them. For \(n=2\) the single inner class is
+fixed by the combinatorial reversal, while inverse transpose itself
+is inner and the geometric automorphism group of the quadruple is trivial.
+
+\section{The underlying symplectic pairs}\label{sec:fold}
+We identify a projective alternating form with its duality
+\(\alpha=\Int(M)\vartheta\), where \(M^t=-M\).
+Conjugation by \(G\) is transitive on these dualities, and the stabilizer
+of one is its projective symplectic group. Fix the two Fourier tori from
+\eqref{eq-app-fourier}, and let \(\mathcal A\) be the alternating dualities
+which preserve each of them.
+
+\begin{lemma}\label{lem:forms}
+The \(K\)-orbits in \(\mathcal A\) classify \(H\)-conjugacy classes of
+ordered symplectic torus pairs in projective apposition. For every
+\(\nu\in U_\pm(n)\) there is one orbit, of size \(m\), on which
+\(\alpha[Q]=[Q]^\nu\). On that orbit \(\alpha[X]=[X]^{-\nu}\).
+\end{lemma}
+\begin{proof}
+On either diagonal eigenbasis, a duality preserving the torus pairs its
+lines according to the zero pattern of a monomial form. An alternating
+monomial form pairs each line with a distinct partner. The diagonal
+projective similitudes in that torus form a connected maximal symplectic
+torus: before dividing by scalars the products of entries on all partner
+pairs must have the same value. Its centralizer in \(G\) recovers the
+original torus. Conversely the weights \(\pm\epsilon_i\) give exactly
+these partners for any maximal symplectic torus. Thus transporting an
+ordered projective apposition pair to the Fourier pair transports its
+ambient symplectic duality to \(\mathcal A\). Two choices of transport
+differ by \(K\), and two transports producing the same duality differ on
+the symplectic side by \(H\). This proves the claimed orbit classification.
+
+Each pairing admits a selfdual flag: order one line from each pair, then
+their partners in reverse order. Thus every \(\alpha\in\mathcal A\)
+fixes some flags for both tori. By Theorem~\ref{th:fourier-type} these
+dualities are exactly \(\Int(k_{a,b,d}^{-1})\vartheta\) for the admissible
+triples in its proof. The first exponent is \(\nu=-a\). Also
+\(\vartheta[X]=[X]\) and
+\(k_{a,b,d}[X]k_{a,b,d}^{-1}=[X]^a\), so the second exponent is \(a\).
+Both exponents are intrinsic to the corresponding cyclic subgroups.
+
+Conjugating the duality by the translation \(k_{1,y,z}\) replaces
+\((b,d)\) by
+\[
+               \bigl(b+(1-a)y,\ d-(1+a^{-1})z\bigr).
+\]
+At each odd prime-power factor the unconstrained coordinate changes by
+twice an arbitrary residue. At the dyadic factor the undetermined odd
+coordinate changes by twice an arbitrary residue, and modulo two there
+is a single pair. The Chinese remainder theorem therefore gives
+transitivity on all \(m\) choices for this \(a\). Distinct multipliers
+cannot be conjugate under \(K\), whose action on the principal cyclic
+group commutes with raising to \(\nu\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+Keep \(\alpha\) fixed and work in \(H=G^\alpha\).
+If \(S_i=T_i^\alpha\), then \(Z_G(S_i)=T_i\).
+Consequently \(N_H(S_i)=N_G(T_i)\cap H\). We have
+\(T_0\cap N_G(T_1)=\langle[Q]\rangle\) by the Fourier normal form;
+in reverse order the intersection is \(\langle[X]\rangle\), since the
+Fourier matrix interchanges the tori and sends \([Q]\) to \([X]^{-1}\).
+Taking \(\alpha\)-fixed points in the two cyclic groups gives orders
+\[
+               D=\gcd(n,\nu-1),\qquad E=\gcd(n,\nu+1).
+\]
+Every odd full prime power dividing \(n\) occurs in exactly one of
+\(D,E\), determined by the sign of \(\nu\). If \(2^s\Vert n\) with
+\(s\ge2\), the two dyadic parts are \(2^s,2\), in the order determined
+by the sign modulo \(2^s\). If \(s=1\), both parts are two.
+Thus \((D/2,E/2)\) ranges bijectively through the ordered coprime
+factorizations of \(m\).
+
+A principal element of \(H\) giving apposition must have order
+\(h(C_m)=n\) in \(S_0\cap N_H(S_1)\), so \(u=m\) is necessary. For
+\(u=m\) the multiplier is one and \([Q]\in S_0\). Its action on the
+second set of lines is a single \(2m\)-cycle preserving the partner
+relation, hence a negative \(m\)-cycle in the signed permutation group.
+This is a Coxeter element. To see directly that \([Q]\) is principal
+in \(H\), its eigenvalues on the standard module, after scaling, are
+the odd powers of a primitive \(2n\)-th root paired by inversion.
+Indeed the partners on coordinate lines are \(j\leftrightarrow -j+b\)
+with odd \(b\); scaling by \(e^{-\pi i b/n}\) gives precisely this
+spectrum. Choose the first \(m\) eigenvalues with exponents
+\(2m-1,2m-3,\ldots,1\), followed by their inverses. The successive
+ratios and the square of the last entry are all \(e^{2\pi i/n}\),
+the values of the simple roots of \(C_m\). This proves sufficiency.
+
+The simultaneous normalizer is the stabilizer of \(\alpha\) in \(K\)
+and has order \(n^2\varphi(n)/m=2n\varphi(n)\) by
+Lemma~\ref{lem:forms}. Each symplectic torus has \(2^m m!\) containing
+Borels. Their complete selfdual flags extend to \(G\), where the action
+of \(K\) on flag pairs is free. Dividing by the normalizer gives the
+asserted count.
+\end{proof}
+
+In particular extension of symplectic flags identifies the flagged
+classes of \emph{all} the pairs in Theorem~\ref{th:pair} with the
+outer-fixed classes in \(\X(G)\). Every such class has the unique
+alternating duality of Theorem~\ref{th:fourier-type}; after transporting
+it to the fixed form there is only \(H\)-conjugacy left. The factorization
+\((m,1)\) gives the image of \(\X(H)\), and a marked ambient generator
+forces precisely this factorization. The other \(2^{\omega(m)}-1\)
+factorizations give the complement. This explains the two dyadic
+branches of the total count in terms of the prime factors of \(m\).
+
+\section{Fixed classes for the other diagram foldings}\label{sec:other}
+Let \(\Gamma\) be a nontrivial subgroup of the diagram group of type
+\(D_r\) (\(r\ge4\)) or \(E_6\), acting by pinned automorphisms on the
+simple adjoint group \(L\). Put \(H=L^\Gamma\).
+
+\begin{theorem}\label{th:others}
+Extending the tori to their centralizers in \(L\) and extending their
+chambers gives a bijection
+\[
+                         \X(H)\ \longrightarrow\ \X(L)^\Gamma .
+\]
+For a fork involution of \(D_r\), the fixed group is of type \(B_{r-1}\)
+and the fixed set has \(2|\X(L)|/r^2\) elements. For a three-cycle or
+the full diagram group of \(D_4\), the common fixed subgroup is of type
+\(G_2\), with twelve classes. For \(E_6\) the fixed group is of type
+\(F_4\), with \(27\,648\) classes.
+\end{theorem}
+
+\subsection{The geometric map and the two Weyl groups}
+Hua's numerical table already gives 96 fixed classes per transposition
+and 12 per three-cycle in \(D_4\), and \(2\,304\) fixed classes in
+\(D_5\) \cite[\S10, v2 p.~9]{HuaApposition}. Our assertion identifies
+the classes with the image of the specified geometric map.
+Write \(U_h=(\Z/h)^\times\). We give the precise finite model used in
+the proof. Fix \(T_0,T_1,c\) in apposition as above, let \(W_i\) be the
+two Weyl groups and let \(C\in W_1\) be induced by \(c\). Put
+\[
+ A_t=\{w\in W_0:w(c)=c^t\},\qquad
+ B_t=\{w\in W_1:wCw^{-1}=C^t\}.
+\]
+Then \(K=N_L(T_0)\cap N_L(T_1)\) acts by its two Weyl projections,
+and
+\begin{equation}\label{eq:finite}
+ K=\coprod_{t\in U_h} A_t\times B_t,\qquad
+ \X(L)=K\backslash(W_0\times W_1),\qquad
+ |K|=hz\varphi(h).
+\end{equation}
+Here \(z=|Z(L_{\mathrm{sc}})|\). We recall the argument to specify the
+compatibility needed for folding. The cyclic construction has
+\(x=\sum e_i+e_{-\theta}\), \(T_1=Z_L(x)\). An element of \(T_0\)
+normalizing \(T_1\) scales its unique \(c\)-eigenline \(\C x\), so
+comparison of all its root coefficients gives exactly \(\langle c\rangle\);
+one fixing \(x\) is the identity. Thus \(T_0\cap T_1=1\).
+Every \(w\in A_t\) lifts to \(K\): a representative carries \(T_1\)
+to a torus on which \(c\) acts by a conjugate of \(C^{t^{-1}}\).
+This power of \(C\) is again Coxeter by Springer's regular-element
+theorem (apply a cyclotomic Galois automorphism to a regular eigenvector).
+Kostant's transitivity for fixed \(c\) now corrects the representative
+by an element of \(T_0\) \cite[Prop.~1.8 and Thm.~1.9]{Kostant}.
+The second projection can then be changed by any element of
+\(Z_{W_1}(C)=\langle C\rangle\) by multiplying with powers of \(c\)
+\cite[Cor.~4.4]{Springer}. This proves the first equality of
+\eqref{eq:finite} in view of the intrinsic intersection and the injective
+two projections together. The quoted cardinality is Grothendieck's
+normalizer order, deduced by Hua using \(|A_1|=z\) and conjugacy of
+each primitive power of \(c\) to \(c\)
+\cite[Part I, Partie~18, p.~239; Part II, Problem 7, p.~446]{HuaProblems}.
+Weyl groups act simply transitively on their chambers, giving the
+free quotient and the count \(|W|^2/|K|\).
+The automorphisms of a quadruple project isomorphically to its outer
+stabilizer: the kernel is the trivial inner stabilizer and a fixed
+inner class allows correction by an inner automorphism.
+
+For our diagrams the pinned automorphisms fix \(x\) and \(c\);
+the highest-root assertion is due to Frenkel and Gross
+\cite[\S13, p.~28]{FG}, with the opposite pinning if necessary.
+The fixed real cocharacter space of \(T_1\) contains a regular
+cocharacter, since its complexification contains the regular \(x\);
+the finitely many root hyperplanes cannot cover it.
+This gives a \(\Gamma\)-stable Borel origin at \(T_1\); the pinned
+origin works at \(T_0\). The action on both Weyl groups is the diagram
+action. In \(D_4\) the identifications can be aligned because every
+automorphism of \(S_3\) is inner.
+
+The pinned fixed group is connected and reductive; its roots are
+the restricted roots, its Weyl group the fixed Weyl group
+\cite[Cor.~5.9, Prop.~6.1 and Lem.~6.3]{ALRR}. In these
+foldings the ambient diagram orbits of simple vertices are orthogonal,
+and the product of their simple reflections is a folded simple
+reflection \cite[Claim~3]{Stembridge}. The restricted simple roots in
+the three cases give respectively the adjoint groups \(B_{r-1},G_2,F_4\).
+For the fork involution this also follows from the reflection of one
+coordinate in the \(2r\)-dimensional orthogonal space. For the
+three-cycle in \(D_4\), the two folded generators are the reflection
+in the central node and the product on all three arms. The full \(S_3\)
+fixes both; its fixed group equals the three-cycle fixed group, since
+both are connected of type \(G_2\) and one contains the other.
+
+In particular \(S_i=(T_i^\Gamma)^\circ\) is a maximal torus of \(H\)
+and \(Z_L(S_i)=T_i\), as both fixed cocharacter spaces meet a regular
+chamber. For \(i=1\), one can also see maximality since
+\(Z_H(S_i)^\circ\subseteq (T_i^\Gamma)^\circ\).
+The element \(c\in S_0\) is principal in \(H\), as the restricted
+simple roots take the same values. On \(\operatorname{Lie}(S_1)\)
+the element \(C\) has the regular eigenvector \(x\) with eigenvalue of
+order \(h\), also the folded Coxeter number. Springer's
+Theorem~4.2(ii),(iv) \cite[pp.~170--171]{Springer} conjugates it in
+the folded Weyl group to a Coxeter element. We may thus compute with
+any product of the folded simple reflections. The restricted pair is
+in apposition. All pairs in \(H\) can be obtained from it by
+\(H\)-conjugation.
+
+For a Borel through \(S_i\), take a regular cocharacter of its chamber
+and extend to the chamber through \(T_i\) containing it. The restrictions
+of ambient root hyperplanes are the folded root hyperplanes, so this
+extension is unique. Equivalently, on the second torus the fixed
+chambers are a torsor for \(W_1^\Gamma\), acting simply transitively
+on the folded chambers: each fixed chamber meets the fixed space by
+averaging an interior point. This also proves independence of the
+cocharacter. If \(g\in L\) conjugates two extended quadruples, both
+\(\gamma\) and \(g\gamma g^{-1}\) fix the second quadruple for every
+\(\gamma\in\Gamma\). Their quotient is an inner stabilizer, hence
+\(g\in L^\Gamma=H\). We have constructed an injection into the fixed
+class set. Surjectivity requires a count of the ambient fixed classes.
+
+\subsection{The Weyl-group calculations}
+For an element \(\delta\) of the pinned group let
+\(\Delta_i=\{\delta(w)w^{-1}: w\in W_i\}\). The fibre of each value
+has size \(|W_i^\delta|\). A pair of chambers gives a fixed class
+exactly when its two values lie in \(K\). Thus
+\begin{equation}\label{eq:marginal}
+ |\X(L)^\delta|=
+ \frac{|W_0^\delta||W_1^\delta|}{|K|}
+ \sum_{t\in U_h}|A_t\cap\Delta_0|\,|B_t\cap\Delta_1|.
+\end{equation}
+We determine the two factors separately. In particular each factor
+vanishes at every nonidentity multiplier in the cases below. This
+separate vanishing is stronger than vanishing of their products.
+
+\paragraph{The fork involution of \(D_r\).}
+Let \(m=r-1\ge3\), \(h=2m\), and realize \(W(D_r)\) as the even
+signed permutations of \(r\) coordinates. The diagram transposition
+is conjugation by the sign change of the final coordinate. Its
+fixed group has order \(2^{r-1}(r-1)!\). Its coboundaries are the
+diagonal \(d_j\) changing signs in positions \(j,r\), where \(d_r=1\).
+In the first group the test is
+\(d_j\rho^\vee-t\rho^\vee\in2mP^\vee\), with
+\(\rho^\vee=(m,m-1,\ldots,0)\) and
+\(P^\vee=\Z^r\cup(\Z+\tfrac12)^r\). The last coordinate is zero and
+rules out the half-integral coset. If the coordinate of value one
+is unchanged, \(t=1\bmod 2m\), and only a sign on value \(0\) or
+\(m\) is allowed. If value one changes, \(t=-1\), which fails at the
+unchanged value two since \(2m\ge6\). Thus the first side is
+\(\{1,d_1\}\) at multiplier one.
+
+In the second group take \(C\) to be a negative \(m\)-cycle on the
+first \(m\) coordinates and a negative singleton on the last. This is
+a Coxeter element in the folded signed permutation group lifted to
+\(W(D_r)\). Conjugating by any nonidentity \(d_j\) leaves the cycle
+permutation unchanged and changes exactly two of its edge signs.
+A power \(C^t\) with the same permutation has \(t=1\) or \(m+1\bmod 2m\).
+The first changes no sign, the second changes all \(m\) signs. Hence
+the second marginal consists only of the identity at multiplier one.
+Equation~\eqref{eq:marginal} gives \(2|\X(L)|/r^2\).
+Since \(|K|=4h\varphi(h)\) and \(B_{r-1}\) has center order two on
+its simply connected cover, this equals \(|\X(H)|\) by \eqref{eq:finite}.
+This proves surjectivity also for any single transposition in \(D_4\).
+
+\paragraph{The three-cycle of \(D_4\).}
+Let \(\delta\) cycle the three arms. It fixes \(c,C\), so a coboundary
+on either side that has exponent \(t\) satisfies \(t^3=1\): telescope
+the three successive twists and apply the result to \(c\) or \(C\).
+Thus \(t=1\) in \(U_6\). On the first side, \(A_1\) has order four
+and is a Klein group (the group \(P^\vee/Q^\vee\) in type \(D_4\)).
+The three-cycle acts nontrivially on it. For an explicit check,
+\(d_1\in A_1\) negates \(e_1,e_4\), and \(\delta\) sends this
+two-plane to a different plane: with roots
+\(\alpha_1=e_1-e_2,\alpha_2=e_2-e_3,\alpha_3=e_3-e_4,\alpha_4=e_3+e_4\),
+cycling \(\alpha_1,\alpha_3,\alpha_4\) sends
+\(e_1=\alpha_1+\alpha_2+(\alpha_3+\alpha_4)/2\) to a vector with
+nonzero \(e_2,e_3\) components. A nontrivial order-three action on
+the Klein group fixes only its identity. Hence \(f\mapsto\delta(f)f^{-1}\)
+maps \(A_1\) onto \(A_1\), giving all four first-side coboundaries.
+
+On the second side \(B_1=\langle C\rangle\), where \(C\) has order
+six. A power \(C^i\) that is a coboundary must have \(3i=0\bmod6\).
+On the fixed plane of \(\delta\), \(C\) is the \(G_2\) Coxeter
+rotation of angle \(\pm\pi/3\). On its orthogonal complement \(C=-1\):
+the full \(D_4\) polynomial is
+\((X^3+1)(X+1)\), from the signed cycle type. For \(i=2,4\),
+\(C^{-i}\delta\) has no fixed vectors, whereas \(\delta\) fixes a
+plane. They cannot be conjugate, ruling out \(C^i=\delta(w)w^{-1}\).
+The second side therefore contributes only the identity.
+The folded group has Weyl order twelve and \(|K|=48\); equation
+\eqref{eq:marginal} gives \(4\cdot12^2/48=12=|\X(G_2)|\).
+The geometric injection is onto for the three-cycle. Its image is
+fixed by the full \(S_3\) because the same \(G_2\) centralizers and
+chamber extensions are fixed by all of \(S_3\). Hence both fixed
+sets coincide. Among the 768 inner classes, 12 have stabilizer
+\(S_3\), \(96-12=84\) have each of the three named subgroups of
+order two, and 504 have trivial stabilizer. There are 180 classes
+modulo all automorphisms.
+
+\paragraph{The diagram involution of \(E_6\).}
+Number the chain \(0,1,2,3,4\), joining its midpoint \(2\) to \(5\).
+Write \(\delta=(0\ 4)(1\ 3)\) and take
+\(C=s_0s_4s_1s_3s_2s_5\), a product of the four folded reflections.
+Here \(|W|=51\,840\), \(|W^\delta|=1\,152\) and \(|K|=144\).
+The certificate below computes the following small intersections:
+\[
+\begin{array}{c|rrrr}
+ t&1&5&7&11\\ \hline
+ |A_t\cap\Delta_0|&3&0&0&0\\
+ |B_t\cap\Delta_1|&1&0&0&0
+\end{array}
+\]
+Indeed, on a root \(v\) in simple-root coordinates the reflection
+\(s_i\) changes just \(v_i\), to \(-v_i+\sum_{j\sim i}v_j\).
+Start with the six simple roots and close under these reflections.
+On the resulting faithful permutation representation, start the
+coboundary list with \(1\) and repeatedly apply
+\(d\mapsto s_{\delta i} d s_i\). These are exactly the coboundaries
+of the words \(s_iw\) when \(d=\delta(w)w^{-1}\); the process exhausts
+their set. The test on the first side reads the heights of the six
+roots \(d^{-1}\alpha_i\), since their pairings with \(\rho^\vee\) are
+these heights and the simple roots generate the adjoint character
+lattice. The second test is equality of permutations \(dC=C^t d\).
+This yields \(3\cdot 1\,152^2/144=27\,648=|\X(F_4)|\).
+Together with the injection, this completes Theorem~\ref{th:others}.
+The other \(18\,634\,752\) inner classes have trivial stabilizer.
+For simple types with trivial diagram group every quadruple has
+trivial automorphism group by inner rigidity.
+
+\subsection*{Reproducing the \(E_6\) intersections}
+The following Python 3 program has no dependencies. It visits
+72 roots and 45 coboundaries.
+\begingroup\footnotesize
+\begin{verbatim}
+def closure(seeds, steps):
+    queue, seen = list(seeds), set(seeds)
+    for v in queue:
+        for w in steps(v):
+            if w not in seen:
+                seen.add(w)
+                queue.append(w)
+    return queue
+
+adj = [(1,), (0,2), (1,3,5), (2,4), (3,), (2,)]
+simple = [tuple(int(i == j) for j in range(6)) for i in range(6)]
+def reflect(v, i):
+    w = list(v)
+    w[i] = sum(v[j] for j in adj[i]) - v[i]
+    return tuple(w)
+
+roots = closure(simple, lambda v: (reflect(v,i) for i in range(6)))
+index = {v:i for i,v in enumerate(roots)}
+one = tuple(range(len(roots)))
+s = [tuple(index[reflect(v,i)] for v in roots) for i in range(6)]
+def mul(p, q):
+    return tuple(p[j] for j in q)
+
+flip = [4,3,2,1,0,5]
+def step(d):
+    return (mul(s[flip[i]], mul(d,s[i])) for i in range(6))
+
+twists = closure([one], step)
+c = one
+for i in [0,4,1,3,2,5]:
+    c = mul(c,s[i])
+powers = [one]
+for j in range(12):
+    powers.append(mul(powers[-1],c))
+assert len(roots) == 72 and len(twists) == 45 and powers[12] == one
+for t in [1,5,7,11]:
+    a = sum(all(sum(roots[d.index(i)]) % 12 == t for i in range(6))
+            for d in twists)
+    b = sum(mul(d,c) == mul(powers[t],d) for d in twists)
+    print(t,a,b)
+\end{verbatim}
+\endgroup
+
+\section*{Authorship and source of the counts}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, derived the arbitrary-even type-\(A\) count, the
+two separate fork-involution tests and the numerical stabilizer census
+in a manuscript of 19--20 November 2026 on quadruple automorphisms. Its
+22 November companion also derived the type-\(A\) count,
+and its November manuscript \emph{Grothendieck's questions on tori in
+apposition, after Kostant and Steinberg}, section \emph{Symplectic folding
+and the remaining ambiguity}, identified the generator-fixing stratum
+with the symplectic apposition classes. Its 3 December treatment
+supplied the Fourier formulas and the local counting argument.
+The November folding manuscript credits Claude Opus 5.5 (Anthropic)
+at effort high with checks of low-rank counts.
+Claude Opus 5.5 (Anthropic) at effort max contributed a reading of
+Grothendieck's folder 123 to the 3 December account.
+
+Michel Hua's odd-dimensional proof and his numerical examples are
+credited at their points of use.
+
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, produced
+the classification of all symplectic pairs by coprime factorizations,
+the intrinsic cyclic orders, the alternating-type and multiplier
+refinements, the geometric \(D\)- and \(E\)-folding maps, the triality
+argument, the separate \(E_6\) multiplier tests, and the present
+text and figure. Proofreading, bibliography hygiene, and replay of the
+$E_6$ intersection program were carried out by Gemini 4 Neon (Google) at
+extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}
+public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{ALRR} P.~N. Achar, J.~Louren\c{c}o, T.~Richarz, and S.~Riche.
+\emph{Fixed points under pinning-preserving automorphisms of reductive
+group schemes}. Corollary 5.9, Proposition 6.1 and Lemma 6.3, pp.~26,
+29--30. \url{https://arxiv.org/abs/2212.10182v2}.
+\bibitem{DP} P.~Dorey and D.~Polvara. Tree level integrability in 2d
+quantum field theories and affine Toda models. \emph{J. High Energy Phys.}
+(2022), no.~2, 199. Appendices C.3--C.4, pp.~62--65.
+\url{https://doi.org/10.1007/JHEP02(2022)199}.
+\bibitem{FG} E.~Frenkel and B.~Gross. A rigid irregular connection on
+the projective line. \emph{Ann. of Math.} 170 (2009), 1469--1512.
+Section 13, author version p.~28. \url{https://doi.org/10.4007/annals.2009.170.1469}.
+\bibitem{GrothArchive} A.~Grothendieck. Letter to B.~Kostant, 22 October
+1969, and accompanying notes. Archives Alexandre Grothendieck,
+Universit\'e de Montpellier, cote 123, scans 22--23, 29, 35, 47.
+\url{https://grothendieck.umontpellier.fr/123.pdf}.
+\bibitem{HuaProblems} M.~Hua. \emph{Open questions from Grothendieck's
+Montpellier notes}. Part II of \emph{\'Enonc\'es des notes de travail de
+Grothendieck d\'emontr\'es en Lean 4, et questions ouvertes}, problem
+\texttt{p:kostant}, pp.~446--448; see also Part I, Partie~18, pp.~239--240.
+\url{https://hexagonmath.org/2611.00125v3}.
+\bibitem{HuaApposition} M.~Hua. \emph{Kostant's tori in apposition:
+the Borel subgroups are opposite}. Hexagon 2611.01016, \S10,
+Theorem 10.1 and table after Proposition 10.2, v1 pp.~7--8,
+v2 pp.~8--9. \url{https://hexagonmath.org/2611.01016v2}.
+\bibitem{Kostant} B.~Kostant. Experimental evidence for the occurrence
+of \(E_8\) in nature and the radii of the Gosset circles.
+\emph{Selecta Math.} 16 (2010), 419--438; author version
+pp.~5--8. \url{https://arxiv.org/abs/1003.0046v1}.
+\bibitem{Springer} T.~A. Springer. Regular elements of finite
+reflection groups. \emph{Invent. Math.} 25 (1974), 159--198.
+Theorem 4.2 and Corollary 4.4, pp.~170--171.
+\url{https://mathweb.ucsd.edu/~nwallach/Springer-reg.pdf}.
+\bibitem{Stembridge} J.~R. Stembridge. \emph{Folding by automorphisms},
+20 August 2008. Claim 3, pp.~2--3.
+\url{https://websites.umich.edu/~jrs/papers/folding.pdf}.
+\bibitem{TadejFourier} W.~Tadej. \emph{Defect and equivalence of unitary
+matrices. The Fourier case}. Theorem 4.23, pp.~56--57.
+\url{https://arxiv.org/abs/1310.8119v2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

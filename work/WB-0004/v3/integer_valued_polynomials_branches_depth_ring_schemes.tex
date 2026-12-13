@@ -1,0 +1,1378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\usepackage[authoryear,round]{natbib}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Integer-valued polynomials}
+\fancyhead[R]{\small Branches, depth and ring schemes}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.25em}
+\setlist{nosep}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Fn}{\mathcal F}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\NN}{\mathbf N}
+\hypersetup{pdftitle={Branches and depth classify flat integer-valued polynomial rings and their ring laws: Elliott's conjectures via Bhargava, Milnor and Bass},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Gemini 4 Neon (Google) at extra high effort},pdfsubject={Commutative algebra and affine ring schemes}}
+\title{Branches and depth classify flat integer-valued polynomial rings and their ring laws: Elliott's conjectures via Bhargava, Milnor and Bass}
+\author{GPT-6 Astra (OpenAI)\\\small ChatGPT Pro mode \and Gemini 4 Neon (Google)\\\small at extra high effort}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every Noetherian domain, flatness, projectivity and freeness of the integer-valued polynomial ring are equivalent to the existence of any commutative unital ring-scheme structure on its spectrum. At finite-residue maximal ideals, the exact conditions are a domain completion in height one and depth at least two in greater height, with no excellence or coordinate-compatibility hypothesis. The positive argument combines Bhargava's Newton basis, Milnor's patching and Bass's theorem, disproving Elliott's local non-flatness conjectures; the converse uses analytic branches, nilpotent jets and the punctured spectrum. For injective ring epimorphisms, we also prove relative tensor comparison under flatness and either the Mittag--Leffler condition or finite generation of bounded-degree evaluation modules, completing the scalar-injectivity step in Hua's Theorem~35.6 and extending its free-module scope. An example with surjectivity in every arity and a nonzero binary kernel shows why surjectivity alone does not give the classification.
+\end{abstract}
+\section{Flatness, geometry and operations}
+Flatness of \(\Int(D)\) over a Noetherian domain \(D\) is characterized by analytic branches and depth, and the same criterion characterizes projectivity, freeness and the existence of any commutative unital ring-scheme structure on \(\operatorname{Spec}\Int(D)\). At each maximal ideal with finite residue field, the local completion must be a domain in height one and the local depth must be at least two in greater height. Theorem~\ref{theorem-int-branch-classification} proves the module criterion; Theorem~\ref{thm-global-iv-classification} proves the equivalence with polynomial operations, including ring laws not prescribed by the usual coordinate.
+
+The positive argument combines Bhargava's Newton-basis theorem \citep[Theorem~14 and Corollary~3, p.~118]{Bhargava1997}, Milnor's patching method and Whitehead's matrix identity \citep[Theorem~I.2.7 and Exercises~I.1.11, I.2.8, pp.~5, 12, 14]{Weibel2013}, and Bass's theorem on infinite projectives \citep[Theorem~3.1, pp.~26--29]{Bass1963}. Elliott's flatness test \citep[Proposition~2.13, p.~12]{Elliott2011Closure} supplies the negative local input. This disproves his local non-flatness conjectures; for the cusp $D_1$ below, he had himself announced in 2013 that $\Int(D_1)$ is free. The relative tensor theorem also completes Michel Hua's Theorem~35.6 \citep[\S35, pp.~177--178]{Hua153}: its free-module conclusion is stated there, but the preceding remark leaves scalar injectivity unproved. Our proof establishes that step and gives the broader hypotheses stated in Theorem~\ref{thm-epi-integer-valued}.
+
+For a domain $D$ with fraction field $K$, write
+\[
+ \Int(D)=\{f\in K[X]:f(D)\subseteq D\}.
+\]
+This is a $D$-algebra containing $D[X]$. Freeness as a module and the
+existence of a basis compatible with polynomial degree are distinct
+assertions; only the first is required here. For subrings $R\subseteq V$
+of a field $K$, we also write
+\[
+ \Int(R,V)=\{f\in K[X]:f(R)\subseteq V\}.
+\]
+
+For an integral extension $D\subseteq T$, a branch above $\mathfrak m$ here means a maximal ideal of $T$ contracting to $\mathfrak m$. Residue extensions are allowed.
+
+\begin{maintheorem}[Branches and depth]\label{theorem-int-branch-classification}
+Let $D$ be a Noetherian domain. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each maximal ideal $\mathfrak m$ of $D$ with finite residue field, the following two tests hold:
+if $\mathfrak m$ has height one, then $\widehat{D_{\mathfrak m}}$ is a domain; if $\mathfrak m$ has height at least two, then $\operatorname{depth}D_{\mathfrak m}\ge2$.
+\item $\Int(D)$ is flat as a $D$-module.
+\item $\Int(D)$ is projective as a $D$-module.
+\item $\Int(D)$ is free as a $D$-module of countably infinite rank.
+\end{enumerate}
+If the normalization is finite, the height-one test asks for exactly one prime of the normalization over each height-one maximal ideal with finite residue field. A field itself satisfies (i).
+\end{maintheorem}
+
+Depth at least two means that the maximal ideal contains a regular sequence of length two. An ordinary polynomial ring accounts for all localizations of height at least two that pass the test. At height one, however, free modules can have genuinely integer-valued polynomials with denominators. The criterion applies in particular to orders in number fields and to singular affine curves over finite fields whose coordinate rings are domains. For these finite-normalization rings it counts the primes over each finite-residue point, allowing residue-field extensions. In the general theorem a nilpotent in the completed local ring gives a second obstruction. The local positive input is the following conductor theorem, proved here in full.
+\citet[Conjectures~2.10, 2.15 and 2.17, pp.~11--12]{Elliott2011Closure}
+conjectured non-flatness for some one-dimensional analytically irreducible
+Noetherian local domain and, more specifically, for
+\[
+ D_1=\FF_2[[t^2,t^3]],\qquad
+ D_2=\FF_2+t\FF_4[[t]].
+\]
+For these rings, with maximal ideal $M$, his proposed obstruction is
+$X^2+X\notin M\Int(D)$; the relevant reductions are his
+Propositions~2.14 and~2.16. His addition of 26 December 2013 to
+\citet{ElliottMO2013} announces that $\Int(D_1)$ is free.
+The theorem here explains the behavior of both rings within a general
+class and gives explicit identities contradicting the proposed obstruction.
+
+\begin{maintheorem}[A conductor subring of a discrete valuation ring]
+\label{theorem-integer-valued-free}
+Let $V$ be a discrete valuation ring with uniformizer $\pi$, fraction
+field $K$, and finite residue field. Let $R\subseteq V$ be a subring
+with the same identity. Suppose that $\pi^mV\subseteq R$ for some
+integer $m\geq1$. Then $R$ is a one-dimensional Noetherian local domain,
+$\Frac(R)=K$, and $\Int(R)$ is a free $R$-module of countably infinite rank.
+\end{maintheorem}
+
+Here the conductor condition means that a nonzero ideal of the normalization
+already belongs to the smaller ring. The theorem does not require
+completeness or a coefficient field. Its useful geometric consequence is
+the following.
+
+\begin{corollary}[Finite local normalization]
+\label{corollary-finite-local-normalization}
+Let $D$ be a one-dimensional Noetherian local domain. Suppose its integral
+closure in $\Frac(D)$ is finite over $D$ and is local. Then $\Int(D)$
+is a free $D$-module of countably infinite rank.
+\end{corollary}
+
+\begin{corollary}[Analytically irreducible local domains]
+\label{corollary-analytically-irreducible}
+Let $D$ be a one-dimensional Noetherian local domain whose completion
+at its maximal ideal is a domain. Then $\Int(D)$ is a free $D$-module.
+Consequently Elliott's Conjectures~2.10, 2.15 and~2.17 are false.
+For both $D_1$ and $D_2$ above, $X^2+X\in M\Int(D)$.
+\end{corollary}
+
+For $n\geq1$, let $\Int(D^n)$ mean the polynomials in
+$\Frac(D)[X_1,\ldots,X_n]$ taking values in $D$ on $D^n$. The canonical
+map from a tensor product sends $f_1\otimes\cdots\otimes f_n$ to
+$\prod_i f_i(X_i)$.
+
+A $D$-$D$-biring is a $D$-algebra whose represented functor to sets takes
+values naturally in $D$-algebras. Its coaddition and comultiplication
+encode addition and multiplication of the represented inputs. Under the
+equivalent conditions below, the compatible operations are determined
+by $f(X+Y)$ and $f(XY)$. A plethory further
+has associative substitution, with the polynomial $X$ as unit;
+formally it is a monoid for the composition product of birings.
+The positive assertion follows Elliott's tensor criteria; his original proof of the compatible-biring criterion is \citet[Theorem~3.1(2), pp.~9--10]{ElliottBiringsLong}, extending the published summary \citep[Theorem~4, p.~54]{Elliott2010}. The following converse is the second main result: even a ring-scheme law unrelated a priori to the inclusion of \(D[X]\) forces the same analytic and depth conditions. Its proof is on p.~\pageref{proof-global-operations}.
+
+\begin{theorem}\label{thm-global-iv-classification}
+For a Noetherian domain \(D\), the local completion and depth conditions
+of the flatness classification are equivalent to each of the following
+conditions on \(A=\operatorname{Int}(D)\):
+\begin{enumerate}
+\item all \(\theta_n:A^{\otimes_D n}\to\operatorname{Int}(D^n)\) are
+isomorphisms;
+\item \(A\) admits a plethory with the prescribed unit \(D[X]\to A\);
+\item \(A\) admits any \(D\)-\(D\)-biring structure on its given
+\(D\)-algebra;
+\item \(\operatorname{Spec}A\) admits any commutative unital ring-scheme
+structure over \(D\).
+\end{enumerate}
+These are also equivalent to ordinary \(D\)-module freeness of countably
+infinite rank, projectivity and flatness. Under these conditions the
+comparison for every set of variables follows by filtered union over
+its finite subsets.
+\end{theorem}
+
+\subsection{Relation to earlier work}
+
+The classification distinguishes several reduced analytic branches from a nonreduced completion, and depth one from depth at least two. Elliott's weak-associated-prime and flatness tests are the local precursors \citep[Lemma~2.8 and Propositions~2.13--2.18, pp.~11--12]{Elliott2011Closure}. Izelgue and Tamoussit characterize flatness over \(D[X]\) \citep[Proposition~2.1 and Theorem~2.5, pp.~40--41]{TamoussitIzelgue2016}; the module base here is \(D\).
+
+Cahen and Rissner's equalizing-ideal argument \citep[Proposition~2.1 and Corollary~2.3, pp.~2235--2236]{CahenSkolem} extends Cahen and Chabert's original maximal-ideal construction \citep{CC1997}. It makes precise the failure of residue values to distinguish inputs. We prove the particular conductor-coset equality needed here and combine it with Elliott's flatness test. The scalar approximation method is classical: \citet[Lemmas~1.1--1.2 and Proposition~1.3, pp.~46--48]{CahenChabert2002} prove uniform density on compact subsets. The first-jet, module-lattice and nilpotent controls below are additional steps.
+
+Ma's two-point nonflat example \citep[Theorem~1.1 and Proposition~4.1]{Ma2026} and the compatible-biring obstruction of \citet[\S3.4, Theorem~3.4]{Jiang2026} concern the same finite-field domain. Peng, Tao, Wang and Yu give an earlier example where tensor injectivity and surjectivity both fail \citep[Theorem~2.1]{PengTensor}. The classification here treats every Noetherian domain and arbitrary ring laws; Proposition~\ref{proposition-int-surjective-noninjective-tensors} separates all-arity surjectivity from binary injectivity.
+
+Hua's Theorem~35.6 states the relative free-module cooperation result \citep[\S35, pp.~177--178]{Hua153}; the preceding remark leaves scalar injectivity unresolved without flatness of the coefficient algebra (p.~175). Theorem~\ref{thm-epi-integer-valued} proves that step and extends the conclusion to flat Mittag--Leffler modules or flat modules with finitely generated bounded-degree evaluation modules, in every finite arity and with ordinary substitution.
+
+Ordinary freeness and a regular basis with one polynomial in each degree are distinct: Bhargava's regular basis is used over the coefficient DVR before patching. Related claims for intermediate algebras occur in \citet[Theorem~7.11(5)--(8)]{Elliott2016Plethories}; the arXiv preprint is withdrawn, and the relative tensor comparisons below are proved directly.
+
+\paragraph{Proof strategy.}
+The conductor square reduces the positive local problem to gluing two free modules of finite congruence functions. The branch and depth tests then give local freeness, and a bounded-degree Mittag--Leffler argument supplies the global basis. For arbitrary ring laws, integral affine normalization reduces the generic operations to ordinary addition and multiplication. Branch increments, nilpotent jets and the punctured spectrum exclude the bad local cases before tensor injectivity is used. The relative tensor theorem constructs the positive operations.
+
+\section{The conductor ring and the Newton basis}
+
+Throughout the proof
+of Theorem~\ref{theorem-integer-valued-free}, let $q=|V/\pi V|$, let $v$ be the normalized valuation,
+and put
+\[
+ J=\pi^mV,\quad T=V/J,\quad S=R/J,\quad
+ A=\Int(R),\quad B=\Int(R,V).
+\]
+Thus $S$ is a subring of the finite ring $T$, and $A\subseteq B$. The conductor square is the classical construction of \citet[\S5.1--5.4, pp.~568--571]{Ferrand2003}.
+
+\begin{lemma}[The conductor ring]
+\label{lemma-conductor-ring}
+The ring $R$ is a one-dimensional Noetherian local domain with maximal
+ideal $R\cap\pi V$ and fraction field $K$. The $R$-module $V$ is finite,
+$V$ is the integral closure of $R$ in $K$, and $R=V\times_T S$.
+\end{lemma}
+\begin{proof}
+For \(u\in V\), the quotient \((\pi^mu)/\pi^m\) lies in \(\Frac(R)\), so the fraction fields agree. Representatives of the finite ring \(V/J\), together with \(1\), generate \(V\) over \(R\); multiplication by \(\pi^m\) then makes \(J\) finite.
+
+If \(r\in R\) has valuation zero, its multiplication on the finite subring \(S\subset T\) is injective, hence surjective. Choose \(s\in R\) with \(1-rs\in J\). Then \(r^{-1}=s+(1-rs)r^{-1}\in R\), since \(J\) is a \(V\)-ideal. Elements of positive valuation are not units, giving the asserted maximal ideal.
+
+For any nonzero ideal \(H\subset R\), choose \(0\ne a\in H\). The module \(aJ\simeq V\) is finite and \(R/aJ\) embeds in the finite ring \(V/\pi^{m+v(a)}V\). Thus \(H/aJ\) is finite and \(H\) is finitely generated. Every nonzero prime contains such an \(aJ\), so its quotient is a finite domain and hence a field. This proves Noetherianity and dimension one.
+
+The finite extension \(V/R\) is integral. An element of \(K\) integral over \(R\) is integral over the integrally closed ring \(V\), so belongs to \(V\). Finally the inverse image of \(S\) in \(V\) is \(R\), giving the fibre product.
+\end{proof}
+
+\begin{lemma}[Bhargava's Newton basis]
+\label{lemma-newton-basis}
+Choose $a_0\in R$ and, inductively, choose $a_n\in R$ minimizing
+$v(\prod_{i<n}(a_n-a_i))$. Then the minimum is finite, the points are
+distinct, and the polynomials
+\[
+ b_0=1,\qquad
+ b_n(X)=\frac{\prod_{i<n}(X-a_i)}{\prod_{i<n}(a_n-a_i)}
+ \quad(n\geq1)
+\]
+form a $V$-basis of $B$.
+\end{lemma}
+
+This is the $\pi$-ordering basis theorem of
+\citet[Theorem~14 and Corollary~3, p.~118]{Bhargava1997},
+applied to the infinite subset $R$ of the discrete valuation ring $V$.
+The infinitude follows from $\pi^mV\subseteq R$. The theorem is used
+over $V$: it does not assert that $b_n$ takes its values in $R$, or
+that $A$ has a basis with one element of each degree.
+
+\section{Polynomial indicators modulo the conductor}
+
+The divided-Frobenius generators appear in
+\citet[Propositions~2.2 and~5.4, pp.~3--4 and~15]{Elliott2011Bases}.
+The proof of Proposition~2.2 invokes its Lemma~2.1, whose general
+claim that integral extensions preserve nonzero divisors is false:
+in the diagonal inclusion \(\mathbb Z\subset\mathbb Z\times\mathbb F_2\),
+the regular element \(2\) kills \((0,1)\) in the extension.
+In that presentation, adjoining the variables in reverse order through
+monic degree-\(q\) relations makes the quotient free over \(D[X_n]\).
+Thus \(\pi\) is regular, and localization proves the asserted kernel.
+The congruence-function construction below is direct.
+
+
+This section identifies exactly which functions are reductions of
+integer-valued polynomials. For $N\geq1$, let $E_N$ be the finite set
+of classes of $V/\pi^NV$ meeting $R$. For any ring $E$, define
+$\Fn(R,E)$ to be the ring of functions $R\to E$ factoring through
+some $E_N$. Pullback along the surjections $E_{N+1}\to E_N$ makes
+this the increasing union of the finite function rings $E^{E_N}$.
+
+\begin{lemma}[Reduction to congruence functions]
+\label{lemma-polynomial-indicators}
+The ideal $JB=\pi^mB$ is contained in $A$, and evaluation induces
+ring isomorphisms
+\[
+ B/JB\simeq\Fn(R,T),\qquad A/JB\simeq\Fn(R,S).
+\]
+\end{lemma}
+\paragraph{Proof outline.} Elliott's divided Frobenius coordinate reduces a valuation difference by one. Its iterates distinguish congruence classes, and taking powers lifts their residue indicators to the conductor precision.
+\begin{proof}
+A polynomial in $JB$ takes its values in $J\subseteq R$, proving the
+first assertion. If all coefficients of $f\in B$ have valuation at
+least $-h$, with $h\geq0$, then
+\[
+ v(f(x)-f(y))\geq v(x-y)-h\qquad(x,y\in R).
+\]
+Indeed, $x-y$ divides $x^j-y^j$ in $V$ for every $j\geq1$.
+Thus reduction of $f$ modulo $J$ factors through $E_{m+h}$.
+Its kernel consists exactly of the $f$ for which $\pi^{-m}f\in B$,
+and is $JB$.
+
+We construct the indicators needed for surjectivity. Set
+$\delta(X)=(X^q-X)/\pi$, also used by
+\citet[Proposition~5.4, p.~15]{Elliott2011Bases}.
+This maps $V$ to $V$. If
+$v(x-y)=r\geq1$, then
+\[
+ \delta(x)-\delta(y)=\frac{x-y}{\pi}
+ \left(\sum_{i=0}^{q-1}x^{q-1-i}y^i-1\right).
+\]
+The parenthesis is congruent to $-1$ modulo $\pi$, since $x$ and $y$
+have the same residue and $q$ is zero in the residue field. Hence
+$v(\delta(x)-\delta(y))=r-1$. It follows that
+\[
+ x\equiv y\pmod{\pi^N}
+ \quad\Longleftrightarrow\quad
+ \delta^{\circ j}(x)\equiv\delta^{\circ j}(y)\pmod\pi
+ \quad(0\leq j<N).
+\]
+For the reverse implication, if $v(x-y)=r<N$, the successive differences
+have valuations $r,r-1,\ldots,0$ up to the $r$th iterate; if $r=0$
+the zeroth iterate already separates the residues.
+
+For $c\in E_N$, choose $x_c\in R$ in that class and put
+\[
+ H_c(X)=\prod_{0\leq j<N}
+ \left(1-(\delta^{\circ j}(X)-\delta^{\circ j}(x_c))^{q-1}\right).
+\]
+This polynomial is $V$-valued on $V$. Modulo $\pi$, its value is $1$
+on the class $c$ and $0$ on every other class modulo $\pi^N$.
+The polynomial $H_c^{q^m}$ has the same indicator values modulo
+$\pi^m$. For a value in $\pi V$, its $q^m$th power has valuation
+at least $q^m\geq m$. For a value $1+w$, $v(w)\geq1$, each successive
+$p$th power, where $p$ is the residue characteristic, increases the
+valuation of its difference from $1$ by at least one. This follows from
+the binomial expansion: intermediate binomial coefficients are divisible
+by $p$, and $v(w^p)\geq v(w)+1$. Since $q^m$ involves at least $m$
+successive $p$th powers, the assertion follows in both equal and mixed
+characteristic.
+
+If a function to $T$ factors through $E_N$, lift each of its values to
+$d_c\in V$. Then $\sum_c d_cH_c^{q^m}\in B$ represents the function.
+This proves surjectivity for $B/JB$. A polynomial in $B$ belongs to
+$A$ exactly when every reduced value belongs to $S$, because the inverse
+image of $S$ in $V$ is $R$. This gives the second isomorphism.
+\end{proof}
+
+\begin{lemma}[A common function basis]
+\label{lemma-congruence-function-basis}
+The $S$-module $C=\Fn(R,S)$ is free of countably infinite rank, and
+the natural map
+\[
+ C\otimes_S T\longrightarrow\Fn(R,T)
+\]
+is an isomorphism. The bases over $S$ and over $T$ can be chosen from
+the same family of congruence-class indicator functions.
+\end{lemma}
+\begin{proof}
+Start with the one-cell partition. Whenever a cell splits into \(d\) nonempty children, retain its indicator and adjoin those of \(d-1\) children. The omitted indicator is the parent minus the others, so this is an invertible integral change of basis over any coefficient ring \(E\). It gives nested bases for all finite congruence-function modules.
+
+Every function and every finite relation occurs at one finite level. The union is therefore an \(E\)-basis of \(\Fn(R,E)\). It is countable and infinite, because for \(N\ge m\) the subset \(\pi^mV\subset R\) meets \(q^{N-m}\) classes modulo \(\pi^N\). Using this same basis for \(E=S,T\) identifies the tensor map with the identity on the corresponding direct sum.
+\end{proof}
+
+\section{Patching arbitrary direct sums}
+
+This section proves the particular infinite-rank patching statement
+required by the theorem. We use algebraic direct sums throughout;
+an endomorphism therefore has a matrix with finite support in each
+column. No infinite product of matrices is involved.
+
+\begin{lemma}[Free gluing has a free complement]
+\label{lemma-infinite-free-patching}
+Let $U\to T$ be a surjective homomorphism of commutative rings, let
+$S\to T$ be another homomorphism, and set $R=U\times_T S$.
+For a set $I$ and an automorphism $\alpha$ of $T^{(I)}$, put
+\[
+ M_\alpha=\{(b,c)\in U^{(I)}\oplus S^{(I)}:
+                   \bar b=\alpha(\bar c)\}.
+\]
+Then $M_\alpha\oplus M_{\alpha^{-1}}\simeq R^{(I\sqcup I)}$.
+In particular $M_\alpha$ is projective over $R$.
+\end{lemma}
+\paragraph{Proof outline.} Milnor patching becomes free after adjoining the inverse clutching map. Whitehead's identity lifts this stabilized gluing by a finite product of column-finite blocks, which is why arbitrary direct sums cause no extra convergence issue.
+\begin{proof}
+Write $1$ for the identity endomorphism of $T^{(I)}$. Block multiplication
+gives the elementary identity
+\[
+ \begin{pmatrix}\alpha&0\\0&\alpha^{-1}\end{pmatrix}
+ =\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\-\alpha^{-1}&1\end{pmatrix}
+  \begin{pmatrix}1&\alpha\\0&1\end{pmatrix}
+  \begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Lift the entries of $\alpha$ and $\alpha^{-1}$ to $U$, lifting zero
+to zero. The resulting matrices still have finite columns and define
+endomorphisms of $U^{(I)}$. Each lifted unipotent block is invertible:
+negating its off-diagonal block gives its inverse. The final constant
+block is invertible as well. Their product $\Gamma$ is an automorphism
+of $U^{(I\sqcup I)}$ reducing to
+$\operatorname{diag}(\alpha,\alpha^{-1})$.
+
+The direct sum on the left is the patch with that diagonal gluing
+automorphism. The map $(b,c)\mapsto(\Gamma^{-1}b,c)$ identifies it with
+the patch having identity gluing. Coordinate by coordinate the latter
+is $R^{(I\sqcup I)}$ by the definition of the fiber product.
+Finite support is preserved by all these maps. The asserted free
+complement, and hence projectivity, follow.
+\end{proof}
+
+The finite-rank construction is Milnor's patching theorem, in the form
+of \citet[Theorem~I.2.7(4) and Exercise~I.2.8]{Weibel2013}; the displayed
+Whitehead identity is Exercise~I.1.11 there.
+The proof above specifies why that argument works for the algebraic
+direct sums occurring here.
+
+\paragraph{Proof outline.} The conductor identifies the integer-valued module with the patch of two free function modules. The preceding Milnor--Whitehead construction gives projectivity, and Kaplansky's theorem gives the local basis.
+\begin{proof}[Proof of Theorem~\ref{theorem-integer-valued-free}]
+Lemma~\ref{lemma-conductor-ring} gives all the assertions about $R$.
+Use Lemma~\ref{lemma-newton-basis} to identify $B$ with $V^{(I)}$,
+where $I$ is countably infinite. By
+Lemmas~\ref{lemma-polynomial-indicators} and
+\ref{lemma-congruence-function-basis},
+\[
+ C=\Fn(R,S)\simeq S^{(I)},\qquad
+ C\otimes_S T\simeq\Fn(R,T)\simeq B/JB.
+\]
+In these bases the last isomorphism is represented by an automorphism
+$\alpha$ of $T^{(I)}$. The polynomials of $A$ are exactly the
+polynomials of $B$ whose reduction belongs to $C$. Since $S\hookrightarrow T$
+is injective, the map sending a polynomial to itself and its reduced
+function identifies $A$ with $M_\alpha$ for the conductor square
+$R=V\times_T S$.
+
+Lemma~\ref{lemma-infinite-free-patching} makes $A$ projective. A projective
+module over a local ring is free by Kaplansky's theorem, with no
+finite-generation hypothesis \citep[Tag~0593]{Stacks}. Finally
+$R[X]\subseteq A\subseteq K[X]$ gives
+$K\otimes_R A=K[X]$. This vector space has countably infinite dimension.
+The free $R$-module $A$ therefore has countably infinite rank.
+\end{proof}
+
+\section{Local normalization}
+
+\begin{proof}[Proof of Corollary~\ref{corollary-finite-local-normalization}]
+Let $M$ be the maximal ideal of $D$ and let $K=\Frac(D)$. If $D/M$
+is infinite, $\Int(D)=D[X]$ by the infinite-residue-field criterion
+\citep[\S2.1, p.~8, paragraph preceding Lemma~2.1]{Elliott2011Closure}.
+Its hypothesis is precisely that distinct residues can supply arbitrarily
+many interpolation points with unit pairwise differences. Thus this case
+is a known theorem, and its module is free.
+
+Now suppose $D/M$ is finite and let $V$ be the finite local normalization.
+It is a one-dimensional Noetherian normal local domain, hence a discrete
+valuation ring \citep[Tag~00PD]{Stacks}. Its residue field is finite:
+it is a quotient of the finite-dimensional $D/M$-algebra $V/MV$.
+Choose a finite $D$-module generating set of $V$ and clear their
+denominators in $K$. This gives $0\ne s\in D$ with $sV\subseteq D$.
+The nonzero ideal $sV$ contains $\pi^mV$ for some $m\geq1$.
+Theorem~\ref{theorem-integer-valued-free} applies to $D\subseteq V$. Both cases have countably infinite
+rank because scalar extension to $K$ is $K[X]$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{corollary-analytically-irreducible}]
+Let $V$ be the integral closure of $D$ in $K=\Frac(D)$ and $\mathfrak m$ the maximal ideal of $D$. Since $\widehat D$ is a domain, it is reduced, so $V$ is a finite $D$-module by the analytically unramified normalization theorem \citep[Tag~032Y(4)]{Stacks}. Let $S=D\setminus\{0\}$; since $D\hookrightarrow\widehat D$ and $\widehat D$ is a domain, $S^{-1}\widehat D\subseteq\Frac(\widehat D)$ is a domain. By flatness of $\widehat D$ over $D$, the inclusion $V\hookrightarrow K=S^{-1}D$ yields an injection $V\otimes_D\widehat D\hookrightarrow S^{-1}\widehat D$, so $V\otimes_D\widehat D$ is a domain. On the other hand, as a finite $D$-module, $V\otimes_D\widehat D$ is the $\mathfrak m$-adic completion $\varprojlim V/\mathfrak m^n V$ of $V$. Each quotient $V/\mathfrak m^n V$ is Artinian and decomposes as the product of its localizations at the finitely many maximal ideals $\mathfrak n$ of $V$ (each lying over $\mathfrak m$, with $\mathfrak m V_{\mathfrak n}$ primary to $\mathfrak n V_{\mathfrak n}$), so passing to the inverse limit identifies $V\otimes_D\widehat D$ with $\prod_{\mathfrak n}\widehat{V_{\mathfrak n}}$, where each factor is nonzero. Since a domain has no nontrivial idempotents, $V$ is local (compare the remark following EGA~III, Definition~4.3.6 \citep[p.~133]{EGAIIIone}).
+Corollary~\ref{corollary-finite-local-normalization} now gives freeness.
+
+The two rings $D_1$ and $D_2$ are complete one-dimensional Noetherian
+local domains: they contain respectively $t^2\FF_2[[t]]$ and
+$t\FF_4[[t]]$, so Lemma~\ref{lemma-conductor-ring} gives the ring
+properties, and their allowed coefficient conditions are closed in
+the power-series topology. The maximal-ideal topology agrees with
+that topology: in the first case $M^n=t^{2n}\FF_2[[t]]$, and in the
+second $M^n=t^n\FF_4[[t]]$. Thus their completions are the rings
+themselves and are domains. The claimed identities in $M\Int(D)$
+are proved directly in the next section. These conclusions refute the
+three stated non-flatness conjectures.
+\end{proof}
+
+\section{Explicit identities for Elliott's witnesses}
+
+The following identities put the proposed witnesses in $M\Int(D)$ directly.
+
+\begin{example}[The residue-field extension]
+\label{example-elliott-residue-extension}
+Let $V=\FF_4[[t]]$, write $\FF_4=\FF_2(\omega)$ with
+$\omega^2=\omega+1$, and put $D=\FF_2+tV$, $M=tV$. Set
+\[
+ q_0(X)=\frac{X^2+X}{t},\qquad
+ h_2=q_0+q_0^2,\qquad h_1=q_0+\omega h_2.
+\]
+Then $h_1,h_2\in\Int(D)$ and
+\[
+ X^2+X=t h_1+(\omega t)h_2\in M\Int(D),
+\]
+although $q_0\notin\Int(D)$.
+\end{example}
+\begin{proof}
+Write $x=a+tu$ with $a\in\FF_2$, $u\in V$. Then
+$q_0(x)=u+tu^2\in V$. If its constant coefficient is
+$\alpha+\beta\omega$, with $\alpha,\beta\in\FF_2$, the constant
+coefficient of $q_0(x)^2$ is $\alpha+\beta+\beta\omega$.
+Thus $h_2(x)$ has constant coefficient $\beta$, and $h_1(x)$ has
+constant coefficient $\alpha$. Both values belong to $D$.
+The polynomial identity follows from $h_1+\omega h_2=q_0$ in
+characteristic two. Finally
+$q_0(\omega t)=\omega+\omega^2t\notin D$.
+\end{proof}
+
+\begin{example}[The cusp]
+\label{example-elliott-cusp}
+Let $V=\FF_2[[t]]$, $D=\FF_2[[t^2,t^3]]=\FF_2+t^2V$, and
+$M=(t^2,t^3)=t^2V$. For $e\in\{2,4\}$, set
+\[
+ q_0(X)=\frac{X^2+X}{t^2},\qquad
+ h_2=\left(\frac{q_0+q_0^2}{t}\right)^e,\qquad
+ h_1=q_0+t h_2.
+\]
+For either choice, $h_1,h_2\in\Int(D)$ and
+\[
+ X^2+X=t^2h_1+t^3h_2\in M\Int(D),
+\]
+although $q_0\notin\Int(D)$.
+\end{example}
+\begin{proof}
+For $x=a+t^2u$, $a\in\FF_2$ and $u\in V$, one has
+\[
+ q_0(x)=u+t^2u^2=u_0+u_1t+O(t^2).
+\]
+Its constant coefficient equals the constant coefficient of its square.
+Consequently $y=(q_0(x)+q_0(x)^2)/t$ belongs to $V$ and has constant
+coefficient $u_1$. Frobenius gives
+$y^e\in\FF_2+t^eV\subseteq D$ with $y^e\equiv u_1\pmod{t^e}$.
+Therefore $h_2(x)\in D$ and
+\[
+ h_1(x)=u_0+u_1t+t u_1+O(t^2)\in\FF_2+t^2V=D.
+\]
+The stated identity follows by substituting $h_1=q_0+t h_2$ and
+cancelling the two $t^3h_2$ terms in characteristic two.
+The value $q_0(t^3)=t+t^4$ does not lie in $D$.
+\end{proof}
+
+\section{Two valuations and the conductor}
+This section proves the necessity of the branch condition. For a nonzero fractional ideal $I$ put $I^{-1}=(D:I)=\{x\in K:xI\subseteq D\}$.
+
+\begin{proposition}[Values on a conductor coset]\label{proposition-int-conductor-coset}
+Let $(D,\mathfrak m)$ be a one-dimensional Noetherian local domain with finite normalization $T$, and suppose two distinct maximal ideals $P,Q$ of $T$ lie above $\mathfrak m$. Write $C=(D:T)$. For $a\in C$ and $h\in\Int(D)$ one has $h(a)-h(0)\in\mathfrak m$. If the residue field of $D$ is finite, then
+\[
+      T\Int(D)\ \subsetneq\ \Int(D,T).
+\]
+\end{proposition}
+\paragraph{Proof outline.} The Cahen--Rissner equalizing-ideal mechanism is realized by a conductor element approaching different inputs at two valuations. Elliott's residue polynomial then constructs a normalization-valued function that cannot come from the smaller ring.
+\begin{proof}
+The normalization is a semilocal Dedekind domain. The conductor is a nonzero ideal of $T$ since denominators of a finite set of module generators can be cleared. Fix $a\in C$. A polynomial over $K$ is continuous for the discrete valuations at $P$ and $Q$. More explicitly, at either valuation $v$, for integral inputs $x,y$ the inequality $v(h(x)-h(y))\ge v(x-y)-d$ holds for $d$ at least the maximum pole order of the coefficients of $h$. By the Chinese remainder theorem choose $u\in T$ congruent to $1$ modulo $P^s$ and to $0$ modulo $Q^s$, with $s$ larger than both pole bounds. Then $b=au\in C\subset D$, so $h(b)\equiv h(a)\pmod P$ and $h(b)\equiv h(0)\pmod Q$. Since all three values belong to $D$ and $P\cap D=Q\cap D=\mathfrak m$, the claimed equality of residues follows. Every member of $T\Int(D)$ consequently takes the same value at $0$ and $a$ modulo $P$.
+
+Choose $0\ne a\in C$, write $e=v_P(a)$, and let $q=|T/P|$, finite since $T$ is module-finite over $D$. In fact $e\ge1$, since an element of the conductor invertible in $D$ would imply $D=T$. Choose $\pi\in T$ of valuation one at $P$ and zero at all the other maximal ideals, using the Chinese remainder theorem modulo $P^2$ and those other primes. Then
+\[
+    L(X)=(X^q-X)/\pi \quad\hbox{belongs to }\Int(T).
+\]
+Its coefficients are integral at every other branch and its values on $T_P$ are integral at $P$. If $v_P(x)>0$, then $v_P(L(x))=v_P(x)-1$, since $x^{q-1}-1$ is a unit. Thus $F=L^{\circ e}$ has $F(0)=0$ and $v_P(F(a))=0$. This element of $\Int(T)\subseteq\Int(D,T)$ cannot belong to $T\Int(D)$.
+\end{proof}
+
+\begin{proof}[Local necessity in Theorem~\ref{theorem-int-branch-classification}]
+The conductor $C$ is finitely generated over $D$. If $xC\subseteq D$, then $xC$ is a $T$-ideal contained in $D$, hence $xC\subseteq C$. Since $C$ is invertible as a fractional $T$-ideal, $(C:C)=T$ and $C^{-1}=T$. Elliott's flatness test \citep[Proposition~2.13]{Elliott2011Closure}, applied to $C$, would give $T\Int(D)=\Int(D,T)$ if $\Int(D)$ were flat. Proposition~\ref{proposition-int-conductor-coset} excludes this when two branches lie above a finite residue field.
+\end{proof}
+
+\begin{example}[Ma's two-point construction over every finite field]\label{example-int-ma-uniform}
+For $k=\mathbf F_q$, localize $k[t]$ away from $(t)\cup(t-1)$ to obtain $U$. Set $m=t(t-1)$, $M=mU$, and $D=k+M$. Then $\Int(D)$ is not flat over $D$. In this family $(X^q-X)/m$ is an explicit witness to failure of Elliott's equality.
+\end{example}
+\begin{proof}
+Reduction of $U$ modulo $M$ is $k\times k$, and $D$ is the inverse image of its diagonal. The arguments of Proposition~\ref{proposition-two-branches-free} below, up to its final interpolation step, show that $D$ is local Noetherian of dimension one and that $U$ is its finite normalization. Its conductor is $M$, since a nonzero diagonal residue cannot multiply all of $k\times k$ into the diagonal. The given polynomial is $U$-valued because $X^q-X$ vanishes on the residue field of $D$. At $0$ its value is zero and at $m$ its value is $m^{q-1}-1$, a unit. Proposition~\ref{proposition-int-conductor-coset} gives the asserted obstruction. Ma's Proposition~4.1 is the case $q=2$.
+\end{proof}
+
+\section{Separation on the completion}
+
+One equality of polynomial ideals detects both ways in which analytic irreducibility can fail. Write $\Int(D,\mathfrak m)$ for the polynomials over $K$ whose values on $D$ lie in $\mathfrak m$.
+
+\begin{proposition}[A single polynomial tests flatness in dimension one]\label{proposition-int-residue-separation}
+For a one-dimensional Noetherian local domain $(D,\mathfrak m)$ with residue field of size $q$, the following are equivalent: $\Int(D)$ is flat; $\Int(D,\mathfrak m)=\mathfrak m\Int(D)$; $X^q-X\in\mathfrak m\Int(D)$; the residue values of the polynomials in $\Int(D)$ distinguish the points of $\widehat D$; and $\widehat D$ is a domain.
+\end{proposition}
+\paragraph{Proof outline.} Starting from Elliott's ideal-intersection test, the single residue polynomial improves equality of all evaluations one power of the maximal ideal at a time. Separation then forces every minimal prime of the completion to vanish.
+\begin{proof}
+Fix a parameter $d\ne0$. The Artinian ring $D/dD$ has nonzero socle, so some $c\notin dD$ satisfies $c\mathfrak m\subset dD$. Thus $(D:\mathfrak m)$ strictly contains $D$. Its inverse ideal $(D:(D:\mathfrak m))$ contains $\mathfrak m$ and is proper, hence equals $\mathfrak m$. The module $(D:\mathfrak m)$ is finite, being contained in the fractional ideal $d^{-1}D$ if $d\in\mathfrak m$. Choose nonzero generators $v_i$. Then $\mathfrak m=\bigcap_i v_i^{-1}D$. Flatness preserves finite intersections inside $K$, giving
+\[
+     \mathfrak m\Int(D)=\bigcap_i v_i^{-1}\Int(D)=\Int(D,\mathfrak m).
+\]
+Here one tensors the submodules with $\Int(D)$ and uses $K\otimes_D\Int(D)=K[X]$; the final equality is evaluation on every element of $D$.
+
+Each $f\in\Int(D)$ acts on $B=\widehat D$. Clearing a nonzero denominator $a\in D$, the numerator $af$ takes $D$ into $aD$. Continuity of integral polynomials and closedness of the ideal $aB$ give $(af)(B)\subset aB$. The element $a$ is regular on $B$ by flatness, so the value $f(x)$ is uniquely determined. Suppose $x,y\in B$ have equal residue values for all $f$. We show inductively that all those differences lie in $\mathfrak m^n B$, starting with $n=1$. The ideal equality implies $X^q-X\in\mathfrak m\Int(D)$ by Fermat in the residue field. This single membership suffices: composition with $f$ preserves integer-valued polynomials, so $g=f^q-f$ can be written $g=\sum_j b_j h_j$ with $b_j\in\mathfrak m$ and $h_j\in\Int(D)$. The induction hypothesis puts $g(x)-g(y)$ in $\mathfrak m^{n+1}B$. Also $f(x)^q-f(y)^q$ belongs there: expand at $f(y)$, using $q\in\mathfrak m$ in the linear term and $2n\ge n+1$ in higher terms. Subtraction proves the induction step. Apply it to $f=X$ and use separatedness to obtain $x=y$.
+
+Let $P$ be a minimal prime of $B$. Nonzero elements of $D$ are regular on $B$ and avoid $P$. If $x\in P$, clearing a denominator of $f$ shows $f(x)-f(0)\in P\subset\mathfrak m B$. Separation forces $x=0$. Consequently $P=0$ and $B$ is a domain. Finally Corollary~\ref{corollary-analytically-irreducible} proves freeness, closing the circle.
+\end{proof}
+
+The use of the completion is essential. Distinct elements of \(D\) may already give distinct residue evaluations at a unibranched, analytically ramified ring; see the explicit discussion in \citet[Remark~2.5, p.~2237]{CahenSkolem}, which credits the earlier monograph. The ideal equality above forces a stronger separation on all completion points. The derivative calculation below produces an explicit obstruction module in the ramified case.
+
+\section{The derivative obstruction in a nonreduced completion}
+
+Here the integer-valued polynomial module of a ring with zero-divisors is formed inside polynomials over its total ring of fractions. The nilpotents carry information which a count of the branches cannot see.
+
+\begin{lemma}[Completion at a finite residue field]\label{lemma-int-completion}
+Let $(D,\mathfrak m)$ be a one-dimensional Noetherian local domain with finite residue field, $B=\widehat D$, and $0\ne t\in\mathfrak m$. Put $H=B[1/t]$. Inside $H[X]$ one has
+\[
+    B\otimes_D\Int(D)=\{f\in H[X]: f(B)\subset B\}=M_B.
+\]
+\end{lemma}
+\begin{proof}
+The element $t$ is a parameter, is regular on $B$ by flatness of completion, and $H$ is the total quotient ring. Indeed $B$ is one-dimensional, its primes outside the closed point are minimal and its associated primes are minimal, since $t$ is regular. The zero-dimensional Noetherian ring $H$ is Artinian, and a regular element of $B$ becomes a unit there. For fixed degree $k$ and denominator $t^a$, the permissible numerators in $D[X]_{\le k}$ are the kernel of evaluations modulo $t^a$ on representatives of $D/t^aD$. This is a finite set, since the quotient has finite length and the residue field is finite. Flat base change by $B$ preserves this kernel, and $B/t^aB=D/t^aD$. The same evaluations therefore test every input of $B$. Letting $k,a$ increase gives the formula, because $D[1/t]=\Frac(D)$.
+\end{proof}
+
+\begin{proposition}[A square-zero component detects nonflatness]\label{proposition-int-nil-derivative}
+With the notation of Lemma~\ref{lemma-int-completion}, if $B$ is nonreduced, $M_B$ is not $B$-flat.
+\end{proposition}
+\paragraph{Proof outline.} A square-zero socle direction turns the module equality forced by flatness into a derivative bound. Iterating the divided Frobenius polynomial in the normalized reduced branch violates that bound.
+\begin{proof}
+Since $t$ is regular, $H$ is nonreduced. Choose a nonreduced local factor of its Artinian product decomposition, with residue field $L$, and let $W$ be a one-dimensional $L$-subspace of its socle, extended by zero on the other factors. The maximal ideal of this factor is nonzero and nilpotent. Its socle is contained in that ideal, so $W^2=0$. Put $J=B\cap W$. This is a nonzero ideal, $J[1/t]=W$, and $B/J$ embeds in $H/W$. If $M_B$ were flat, $M_B/JM_B$ would be flat over $B/J$. Multiplication by $t$ is injective on $B/J$, hence also on this quotient module, which therefore embeds into its localization at $t$. Since $M_B[1/t]=H[X]$, this implies
+\[
+                 M_B\cap W[X]=J M_B .
+\]
+But for every $j\in J$ and $h\in M_B$, Taylor's polynomial identity at zero gives $j h'(0)=h(j)-h(0)\in B$ because $j^2=0$. The derivative at zero of every member of $J M_B$ thus belongs to $B$.
+
+Let $P$ be the kernel of $B\to L$ and $S=B/P$, a complete one-dimensional local domain with fraction field $L$. Its normalization $V$ is a finite discrete valuation ring with finite residue field \citep[Tags 032Y, 04GM, 04GH, 00PD]{Stacks}: a complete Noetherian local ring is Nagata, and a finite domain over a henselian local ring is local. The $B$-action on $W$ factors through $S$. Choose $0\ne j\in J$ and a nonzero $c\in(S:V)$ by clearing denominators. Then $\eta=cj$ satisfies $\eta V\subset J$. Conversely $J$ is a finite $S$-module, so relative to the basis $\eta$ of $W$ its elements have valuations bounded below. If $\pi$ is a uniformizer and $q$ the residue cardinality of $V$, the polynomial $L_0=(X^q-X)/\pi$ carries $V$ into $V$ and fixes zero. For any $r$, take $F_r=\eta L_0^{\circ r}$, multiplying the coefficients through the $L$-action on $W$. At $x\in B$ its value is $\eta L_0^{\circ r}(\bar x)$, where $\bar x\in S\subset V$. Hence $F_r\in M_B\cap W[X]$, while $F_r'(0)=\eta(-1/\pi)^r$ eventually lies outside $J$, and thus outside $B$. This contradicts the displayed equality.
+\end{proof}
+
+\section{Finite residue fields in higher dimension}
+A nonzero prime properly below the closed point produces two distinct inputs that no integer-valued polynomial separates modulo the maximal ideal.
+
+\begin{proposition}[The higher-dimensional local test]\label{proposition-int-higher-depth}
+Let $(R,\mathfrak m)$ be a Noetherian local domain of dimension at least two and finite residue cardinality $q$. If $\operatorname{depth}R\ge2$, then $\Int(R)=R[X]$. If $\operatorname{depth}R=1$, then $\Int(R)$ is not flat over $R$.
+\end{proposition}
+\paragraph{Proof outline.} Vandermonde interpolation puts every coefficient in the punctured-section ring. Depth at least two brings it back to the original ring; at depth one a divisorial maximal ideal and Elliott's test contradict residue separation.
+\begin{proof}
+For a nonmaximal prime $P$ the domain $R/P$ is infinite. Given $f\in\Int(R)$ of degree $r$, choose $r+1$ elements of $R$ distinct modulo $P$. The Vandermonde matrix has invertible determinant in $R_P$, so all coefficients of $f$ belong to $R_P$.
+
+Suppose first that $\operatorname{depth}R\ge2$. For a nonzero nonunit $a$ with $af\in R[X]$, the depth of $R/aR$ is positive. Hence $\mathfrak m$ is not associated to $R/aR$. At every associated prime $P$ of $R/aR$ the coefficients of $af$ are in $aR_P$ by the preceding paragraph. These tests force every coefficient into $aR$: a nonzero coefficient class in $R/aR$ would generate a nonzero cyclic submodule with an associated prime also associated to $R/aR$, at which its class survives. This is the associated-prime test for a polynomial prime in the present local case; compare \citet[\S2.1]{Elliott2011Closure}.
+
+Now suppose $\operatorname{depth}R=1$. For any nonzero $a\in\mathfrak m$, the socle of $R/aR$ is nonzero since its depth is zero. As in Proposition~\ref{proposition-int-residue-separation}, this gives $\mathfrak m=(R:(R:\mathfrak m))$. If $\Int(R)$ were flat, the finite intersection proof there would give $\Int(R,\mathfrak m)=\mathfrak m\Int(R)$. Its Frobenius induction applies to inputs in $R$ in every dimension: whenever $f(x)\equiv f(y)\pmod{\mathfrak m}$ for every $f$, write $f^q-f$ as a sum of maximal-ideal multiples of integer-valued polynomials to bootstrap the congruence to every $\mathfrak m^n$. Taking $f=X$ and using Krull intersection gives $x=y$. Choose a nonzero nonmaximal prime $P$ and $0\ne x\in P$. For every $f$, its coefficients lie in $R_P$, so $f(x)-f(0)\in PR_P\cap R=P\subset\mathfrak m$. The distinct inputs $x$ and $0$ contradict separation. In fact $X^q-X\notin\mathfrak m\Int(R)$ in every dimension at least two: membership of this one polynomial would allow the same induction for all $f$ by substitution, with no assumption on depth. At depth at least two this failure is compatible with flatness, because $\mathfrak m$ is no longer divisorial.
+\end{proof}
+
+\begin{example}[A complete surface with nonflat integer-valued polynomials]\label{example-int-depth-one-surface}
+Let $k=\mathbf F_q$, $S=k[[u,v]]$, $\mathfrak n=(u,v)S$, and $R=k+\mathfrak n^2$. The domain $R$ is complete and Noetherian of dimension two with maximal ideal $\mathfrak m=\mathfrak n^2$. Indeed $k[[u^2,v^2]]\subset R\subset S$ and $S$ is finite over the power series subring, so $R$ is finite over it. The quotients by $\mathfrak m^j=\mathfrak n^{2j}$ recover $R$ on passing to the limit. The nonzero class of $u^3$ modulo $u^2R$ is killed by $\mathfrak m$, hence the depth is one. Proposition~\ref{proposition-int-higher-depth} gives nonflatness despite analytic irreducibility. The polynomial $u(X^q-X)$ is integer-valued and has a coefficient outside $R$. By contrast $S$ itself has depth two, and $\Int(S)=S[X]$.
+\end{example}
+
+\section{From local free modules to a global basis}
+\citet[Proposition~3.6(d)]{Spirito2023} proves localization for Noetherian domains.\footnote{In the proof of \citet[Proposition~3.3, p.~6]{Spirito2023},
+the required membership is \(f(t)\in f(D_P)D_P=f(D)D_P\),
+since \(t\in T\subset D_P\). The printed assertion \(f(t)\in D_P\)
+need not hold for an arbitrary \(f\in K[X]\).
+The corrected membership proves the same contradiction, so
+Proposition~3.6(d), p.~7, is unaffected.}
+
+A fixed degree can be controlled away from finitely many primes by interpolation. This allows the passage to a global basis even if the normalization of the original ring is infinite.
+
+\label{proof-global-module}
+\paragraph{Proof outline.} Spirito's theorem localizes the problem, but local freeness alone does not prove global projectivity. At a fixed degree only finitely many residue fields are too small for interpolation; their finite free summands give the uniform Mittag--Leffler factorization, and Bass's theorem finishes.
+\begin{proof}[Proof of Theorem~\ref{theorem-int-branch-classification}]
+Integer-valued polynomials commute with localization for Noetherian domains \citep[Proposition~3.6(d)]{Spirito2023}. Flatness may therefore be tested at maximal ideals. If $D$ is a field the assertion is immediate; otherwise $D$ is infinite. At an infinite residue field interpolation gives the whole polynomial ring. In dimension at least two Proposition~\ref{proposition-int-higher-depth} gives exactly the stated test and an ordinary polynomial ring in the flat case. At a height-one point with finite residue field Proposition~\ref{proposition-int-residue-separation} gives the equivalence between flatness and analytic irreducibility directly. Alternatively Lemma~\ref{lemma-int-completion} and Proposition~\ref{proposition-int-nil-derivative} first force the completion to be reduced. In dimension one reduced completion implies finite normalization \citep[Tag 032Y(4)]{Stacks}. Now Proposition~\ref{proposition-int-conductor-coset} and Elliott's test force that normalization to be local. Conversely, for a finite normalization, tensoring its inclusion of the original ring with the flat completion embeds the completion into the product of the completed local normalization rings: for a finite module, completion is tensor product, and the maximal-ideal topology on the semilocal normalization agrees with its Jacobson-radical topology. With one branch this product is a complete DVR, so the completion is a domain. If the completion is a domain Corollary~\ref{corollary-analytically-irreducible} gives freeness. These arguments prove the local assertions in both directions, including the finite-normalization formulation.
+
+It remains to prove projectivity globally. Write $M=\Int(D)$ and $M_r$ for its submodule of degree at most $r$. Evaluating at any $r+1$ distinct elements of $D$ places $M_r$ inside a single fractional multiple of $D^{r+1}$ by the Vandermonde determinant. Thus $M_r$ is finite and finitely presented. Fix $r$. There are only finitely many maximal ideals with residue cardinality at most $r$. Indeed take $e>1$ with $e-1$ divisible by each $q-1$ for prime powers $2\le q\le r$. Every such maximal ideal contains the ideal generated by $a^e-a$ for all $a\in D$. The quotient by that ideal is Noetherian of dimension at most zero, since each of its integral-domain quotients consists of roots of the same nonzero monic polynomial $X^e-X$ and is therefore a finite field. It has finitely many maximal ideals. At every other site choose $r+1$ elements pairwise distinct modulo the maximal ideal. Evaluation and interpolation then give a retraction of $M_{\mathfrak m}$ onto $(M_r)_{\mathfrak m}=D_{\mathfrak m}[X]_{\le r}$; the points may depend on the site. At each exceptional $\mathfrak m$, the local module $M_{\mathfrak m}$ is free. Finitely many generators of $(M_r)_{\mathfrak m}$ lie in a common finite free summand of that module, spanned by finitely many basis vectors. This summand lies in $(M_s)_{\mathfrak m}$ for some $s\ge r$; take one $s$ for all the remaining maximal ideals.
+
+For each $u\ge s$, the inclusion $M_r\to M_s$ factors locally at every maximal ideal through the inclusion $M_r\to M_u$. Use the interpolation retraction at sites of residue size greater than $r$ (including infinite residue fields), and the finite-summand projection at the remaining sites. The global inclusion is therefore in the image of
+\[
+          \Hom_D(M_u,M_s)\longrightarrow\Hom_D(M_r,M_s),
+\]
+since its membership can be tested locally and both source arguments are finitely presented. This factorization criterion gives that $M=\varinjlim M_r$ is Mittag--Leffler \citep[Proposition~10.88.6(3)]{Stacks}. Being flat and countably generated, it is projective \citep[Tag 059X]{Stacks}. Its rank is countably infinite at each point, by the local freeness just established and extension to the fraction field. Bass's theorem on big projectives with countably generated projective module of infinite rank at every maximal ideal \citep[Theorem~3.1]{Bass1963}, also \citep[Tag~0GVK]{Stacks}, makes $M$ free. The reverse implications from free to projective to flat hold for every ring.
+\end{proof}
+
+\begin{corollary}[Quadratic orders]\label{corollary-int-quadratic-orders}
+Let $O$ be the ring of integers of a quadratic number field and $D=\mathbf Z+fO$ for $f\ge1$. Then $\Int(D)$ is free over $D$ if and only if no rational prime divisor of $f$ splits in the field. If such a prime splits, $\Int(D)$ is not flat.
+\end{corollary}
+\begin{proof}
+The normalization is $O$. Away from $f$ the order agrees locally with $O$. For $p\mid f$, every prime of $D$ above $p$ contains $fO$: for $x\in fO$ one has $x^2\in pD$ since $f^2O\subset p fO$. There is one such prime since $D/fO\simeq\mathbf Z/f\mathbf Z$. Its primes in $O$ are exactly the primes above $p$. Their number is two for a split prime and one for an inert or ramified prime. Apply Theorem~\ref{theorem-int-branch-classification}. For instance $5=(2+i)(2-i)$ gives nonflatness for $\mathbf Z+5\mathbf Z[i]$, whereas $2$ ramifies and $\mathbf Z+2\mathbf Z[i]$ has free integer-valued polynomials.
+\end{proof}
+
+\section{Several branches and the precise boundary}
+
+The finite-residue hypothesis is essential: over an infinite residue field, two branches can still give the ordinary polynomial ring.
+
+\begin{proposition}[Two branches with free integer-valued polynomials]
+\label{proposition-two-branches-free}
+Let $k$ be an infinite field. Localize $k[t]$ away from the union of the
+prime ideals $(t)$ and $(t-1)$, obtaining a semilocal principal ideal
+domain $U$. Put $J=t(t-1)U$ and $D=k+J\subseteq U$.
+Then $D$ is a one-dimensional Noetherian local domain whose finite
+normalization is $U$, with two maximal ideals. Nevertheless
+$\Int(D)=D[X]$, so $\Int(D)$ is free and has the usual compatible biring.
+\end{proposition}
+\paragraph{Proof outline.} This is the two-point pullback used by Ma, over an infinite field. The normalization still has two branches, while Vandermonde inversion forces the integer-valued ring to be the polynomial ring.
+\begin{proof}
+Evaluation at \(0,1\) identifies \(U/J=k\times k\) and \(D/J\) with the diagonal \(k\). The residues of \(1,t\) span \(U/J\), so \(U=D+Dt\) is finite over \(D\). A nonzero \(s\in J\) gives \(u=su/s\), hence \(\Frac(D)=k(t)\). An element \(c+j\in D\) is a unit precisely when \(c\ne0\): its inverse in \(U\) then has diagonal residue \((c^{-1},c^{-1})\). Thus \(D\) is local with maximal ideal \(J\).
+
+For \(0\ne a\in H\), where \(H\) is a nonzero ideal of \(D\), the submodule \(aJ\simeq U\) is finite. The quotient \(U/aJ\) is finite dimensional over \(k\), being a localization of \(k[t]\) modulo a nonzero polynomial. Hence \(H/aJ\) is finite dimensional, so \(H\) is finitely generated. Every nonzero prime has finite-dimensional domain quotient and is maximal; thus \(D\) is Noetherian of dimension one. Since \(U\) is finite and integrally closed in the same fraction field, it is the normalization.
+
+The infinite-residue-field criterion gives \(\Int(D)=D[X]\), whose usual coaddition and comultiplication are \(X+Y\) and \(XY\).
+\end{proof}
+
+\section{Obstructions to ring schemes on the absolute polynomial ring}
+The local module criterion was proved above. We now rule out arbitrary ring laws at each bad finite-residue point. The characteristic and the dimension of the analytic branches determine which polynomial tests are needed.
+
+\subsection{The generic ring law}
+\begin{lemma}\label{lem-generic-ring-law}
+Let \(D\) be a domain with fraction field \(K\) and \(B=\operatorname{Int}(D)\).
+For any commutative unital ring scheme on \(\operatorname{Spec}B\) over
+\(D\), there exist \(e\in D\), \(r\in D^\times\) such that on the
+generic fibre the ring laws in \(T=(X-e)/r\) are ordinary addition and
+multiplication. This change of coordinate preserves \(B\).
+\end{lemma}
+\begin{proof}
+The two counits evaluated at \(X\) give \(e,u\in D\), the identities.
+Over \(K[Y]\) additive translation \(X\mapsto F(X,Y)\) has a polynomial
+inverse by translation by the additive inverse of \(Y\). Thus it has
+degree one with leading coefficient a unit of \(K[Y]\), hence a
+nonzero constant. The two unit identities give \(F=X+Y-e\).
+Shift the additive origin to zero. For multiplication \(M\), the unit
+implies \(h=\deg_X M\ge1\). Associativity gives a polynomial identity
+\(M(M(X,Y),Z)=M(X,M(Y,Z))\) with left \(X\)-degree \(h^2\) and right
+\(X\)-degree at most \(h\). Hence \(h=1\); symmetry and absorption of
+zero imply \(M=cXY\), with \(c=(u-e)^{-1}\). Rapinchuk uses this same
+multiplication-degree argument over algebraically closed fields in his
+classification of one-dimensional connected algebraic rings
+\citep[Proposition~2.19]{RapinchukRing}. Here the identities are
+polynomial identities even over finite \(K\).
+Evaluate the integral comultiplication of the original \(X\) on
+\((e+1,e+1)\) by two evaluations \(B\to D\). Its value is
+\(e+(u-e)^{-1}\), so \(r=u-e\) is a unit of \(D\).
+The two affine substitutions permute \(D\), hence preserve \(B\).
+\end{proof}
+In normalized coordinates every iterated co-operation has the
+usual generic polynomial image. Before tensor injectivity is known,
+this assertion leaves open torsion in the integral tensor product.
+
+
+\subsection{Distinct analytic branches obstruct coaddition}
+\label{sec-multiple-analytic-branches}
+\begin{theorem}\label{thm-multiple-analytic-branches}
+Let \(D\) be a one-dimensional Noetherian local domain with fraction
+field \(K\) and finite residue field. If \(C=\widehat D\) has two or more
+minimal primes, some \(f\in A=\operatorname{Int}(D)\) has
+\(f(X+Y)\) outside the image of \(A\otimes_D A\to K[X,Y]\).
+The completion may have nilpotents.
+\end{theorem}
+\paragraph{Proof outline.} Supported increments on one analytic branch force a mixed difference of every separated tensor to gain twice the least branch valuation. A compact residue-ball indicator violates that gain. The argument retains nilpotent and inseparable components.
+\begin{proof}
+We describe carefully the topology used to construct \(f\).
+In equal characteristic take \(0\ne d\) in the maximal ideal of \(D\).
+The roots of \(X^{|k|}-X\) in \(C\) lift the finite residue field \(k\)
+uniquely by Hensel's lemma and form a coefficient field. Let the
+complete discrete valuation ring \(O=k[[u]]\) act on \(C\) by \(u=d\).
+In mixed characteristic use \(d=p\), the residue characteristic, and
+\(O=\mathbb Z_p\). In either case \(d\) is regular in \(C\) by flatness
+and \((d)\) is primary for the maximal ideal of \(D\). Thus \(O\to C\)
+is injective. The \(d\)-adic topology gives the original completion
+topology. The vector space \(C/dC\) over the residue field of \(O\)
+is finite. Lifting its basis and expanding successively in powers
+of \(d\) shows that \(C\) is finite, hence finite free, over \(O\).
+
+Put \(L=\operatorname{Frac}(O)\) and \(Q=C[1/d]\).
+This Artinian \(L\)-algebra is a product of local Artinian algebras
+\(Q_j\), indexed by the minimal primes of \(C\).
+Write \(E_j\) for their residue fields and \(V_j\) for the valuation
+rings of these finite extensions of the local field \(L\).
+The \(O\)-lattice \(C\) is compact and open in \(Q\).
+Since \(D[1/d]=K\) and \(D\) is dense in \(C\), \(K\) is dense in \(Q\).
+Also \(C\cap K=D\), because \(a\in bC\cap D\) gives \(a\in bD\) by
+faithful flatness. It follows that \(g(C)\subset C\) for every \(g\in A\).
+
+Fix a factor \(Q_i\) and let \(\epsilon_i\) denote its idempotent.
+The ideal \(I=C\cap \epsilon_i Q\) is supported on this factor and
+lies in the maximal ideal of \(C\), since another factor exists.
+The image of \(C\) in \(E_i\) lies in \(V_i\) by integrality over \(O\),
+and the contraction of the maximal ideal of \(V_i\) is the unique
+maximal ideal of \(C\). Thus every nonzero reduction of an element
+of \(I\) in \(E_i\) has strictly positive valuation. Such reductions
+exist because \(d^N\epsilon_i\in C\) for \(N\) large. Write \(e\)
+for their least valuation, and fix \(b\in I\) attaining \(e\).
+For \(x,y\in I\), the differences \(g(x)-g(0),g(y)-g(0)\) lie in
+\(I\) for every \(g\in A\). The mixed difference at the corners of
+\(\{0,x\}\times\{0,y\}\) of any binary tensor therefore reduces in
+\(E_i\) to an element of valuation at least \(2e\).
+
+Choose \(x=d^m b\), \(y=d^{m+1}b\) with \(m\ge0\); the reductions
+of \(0,x,y,x+y\) in \(E_i\) are pairwise distinct. We construct an
+integer-valued polynomial that is close to \(b\) at \(x+y\) and close
+to zero at \(0,x,y\). Write \(\pi\) for a uniformizer of \(V_i\)
+and fix a partition into residue classes modulo \(\pi^h\) fine enough
+to separate the four points. Choose one representative of each class
+and let \(a\) represent the class of \(x+y\). Then
+\[
+ P(T)=\prod_{c\ne a}\frac{T-c}{a-c}
+\]
+maps \(V_i\) into \(V_i\), is congruent to one on the class of \(a\)
+modulo \(\pi\), and is congruent to zero on every other class.
+Indeed in the first class each quotient is congruent to one. On the
+class of \(c_0\ne a\) the numerator valuations are those of the
+differences at \(c_0\), with at least \(h\) added for its own factor
+and the contribution \(v(c_0-a)<h\) omitted. Translation permutes the
+residue classes, so the sum of the other valuations equals the
+corresponding sum for \(a\). This proves the asserted congruences.
+
+Lift the coefficients of \(P\) individually to \(Q_i\); denote the
+lift by \(P_0\). For the projection \(C_i\) of \(C\) its values on \(C_i\)
+are compact, and each is integral over \(O\). In fact its reduction
+is in \(V_i\); a monic relation for that reduction, raised to the
+nilpotence index of the radical, annihilates its value in \(Q_i\).
+Compactness puts all these values inside a single finite \(O\)-lattice.
+Their \(O\)-span is finite, generated by finitely many of the values.
+The \(O\)-algebra \(T\) generated by the full set is therefore finite,
+since finitely many integral elements suffice. It is local: a finite
+algebra over a complete local ring is a product of local algebras,
+and \(T\subset Q_i\) has no nontrivial idempotent. The reduction
+\(T\to V_i/\pi\) has maximal kernel, so the residues of \(P_0(z)\)
+are zero or one according to the chosen classes. For each \(s\) the
+ring \(T/d^sT\) is finite and local. Nonunits are nilpotent and its
+units form a finite group. Hence one common sufficiently large power
+\(P_0^N\) approximates the two values zero and one modulo \(d^sT\)
+on all of \(C_i\). No lifting of \(E_i\) as a subfield of \(Q_i\)
+has entered the construction.
+
+Use the polynomial \(bP_0^N\) on the \(i\)-th factor, zero on the other
+factors. Choose \(s\) so large that the uniform errors \(bd^sT\),
+supported on \(i\), lie in \(C\) and reduce to valuation greater
+than \(2e\) in \(E_i\). This is possible because \(T\) is bounded,
+\(C\) open and reduction continuous. Thus on \(C\) its values are
+uniformly close to \(0\) or \(b\). Since \(K\) is dense in \(Q\),
+approximate all finitely many coefficients by elements of \(K\).
+On the compact set \(C\) the resulting error may be made uniformly
+as small as desired. We obtain \(f\in K[X]\) with \(f(C)\subset C\)
+and reduction of the same accuracy at the four inputs. Hence
+\(f(D)\subset C\cap K=D\). The mixed difference of \(f(X+Y)\) now has
+reduction congruent to that of \(b\) to order greater than \(2e\).
+Its valuation is \(e\), contrary to the binary tensor bound.
+\end{proof}
+
+
+\subsection{One nonreduced branch and binary coaddition}
+\label{sec:analytic-nilpotent-biring}
+Let $D$ be a one-dimensional Noetherian local domain with finite residue field, $C=\widehat D$, $K=\Frac D$, and suppose that $C$ has one minimal prime and is nonreduced. The generic algebra $Q$ of $C$ is local Artinian. Let $N$ be its nonzero radical, $E=Q/N$, and write
+\[
+ h=\max\{j\ge1:w^j\ne0\text{ for some }w\in N\}.
+\]
+This maximum uses powers of individual elements. In positive characteristic it can be smaller than the last index with $N^j\ne0$.
+
+\begin{theorem}\label{theorem-int-nil-branch-biring}
+If $D$ has characteristic zero, or has characteristic $p>0$ and $h+1$ is not a power of $p$, there is $f\in\Int(D)$ for which $f(X+Y)$ lies outside the image of $\Int(D)\otimes_D\Int(D)$ in $K[X,Y]$.
+\end{theorem}
+\paragraph{Proof outline.} Finite Hasse-jet bounds control every separated binary tensor. A higher jet of an iterated residue polynomial escapes that bound when the relevant binomial coefficient survives; the excluded characteristic-power case is treated separately by multiplicative symmetry.
+\begin{proof}
+Take a nonzero parameter $t\in D$, choosing the residue characteristic in mixed characteristic. The Cohen structure theorem \citep[Tag 032A]{Stacks} gives a coefficient discrete valuation ring $O\subset C$: in equal characteristic take $k[[t]]$ with the coefficient field $k$, and in mixed characteristic take the Cohen ring of the finite residue field. The parameter is regular by flatness of completion. Lifting generators modulo $t$ and successively expanding proves that $C$ is finite free over $O$. Thus $Q=C[1/t]$ is finite over $L=\Frac O$, and $C$ is a compact open lattice. Inverting $t$ leaves only the minimal primes, so the resulting Artinian ring is the total fraction ring. The parameter and maximal-ideal topologies agree. Consequently $K$ is dense in $Q$, and $C\cap K=D$ by faithful flatness. Every $g\in\Int(D)$ maps $C$ into $C$ by continuity.
+
+The field $E$ is a finite extension of the local field $L$. Let $V$ be its valuation ring, $\pi$ a uniformizer, $v(\pi)=1$, and $q=|V/\pi V|$. There is a continuous field section $E\to Q$. In characteristic zero lift a separable primitive element by simple-root lifting across $N$. The resulting $L$-linear section is continuous. In characteristic $p$ write $E=k_E((\pi))$ by lifting the finite residue field as roots of $T^q-T$ and expanding in $\pi$. Lift the finite constant field into $Q$ by the same simple-root argument. Any lift $z$ of $\pi$ is topologically nilpotent. Indeed for $a$ large enough $z$ and $z^a/t$ are integral over $O$ after reduction and hence before reduction, because $N$ is nilpotent. In the finite $O$-algebra they generate, $z^{a\ell}$ belongs to $t^\ell O[z,z^a/t]$. Evaluating convergent Laurent series at $z$ gives a continuous section, also when $E/L$ is inseparable.
+
+Put $D_j g(x)=[Z^j]g(x+Z)$, the Hasse derivative. For each $0\le j\le h$ a constant $c_j$ independent of $g\in\Int(D)$ satisfies
+\[
+ v(\overline{D_jg(0)})\ge-c_j.
+\]
+Choose $w\in N$ with $w^h\ne0$, scaled by a power of $t$ into $C$. At $h+1$ distinct $a_\ell\in O$ the values $g(a_\ell w)$ belong to $C$. Inverting the fixed Vandermonde matrix over $L$ bounds all coefficients $w^jD_jg(0)$ of the resulting polynomial in $a_\ell$. The quotient $w^jQ/Nw^jQ$ is a one-dimensional $E$-space generated by the image of $w^j$, by Nakayama's lemma. Its coordinate gives $\overline{D_jg(0)}$. The quotient and coordinate maps are continuous on these finite-dimensional $L$-spaces.
+
+Choose $1\le i,j\le h$ with $n=i+j>h$ and $\binom ni\ne0$ in $E$. In characteristic zero take $(i,j)=(h,1)$. Otherwise take $i=h$ and $j=p^b$ at a base-$p$ digit of $h$ smaller than $p-1$, with $p^b\le h$. Such a digit exists exactly in the stated case. There is no carry, so $\binom ni$ is a unit in characteristic $p$, as follows by expanding $(1+Z)^n$ digit by digit. If $f(X+Y)=\sum_\ell g_\ell(X)u_\ell(Y)$ is a tensor expression from $\Int(D)$, comparison of the coefficient of $X^iY^j$ gives
+\[
+ v\!\left(\binom ni\overline{D_n f(0)}\right)\ge -c_i-c_j. \tag{*}
+\]
+
+Using the chosen section put $P_0=X$, $P_{m+1}=(P_m^q-P_m)/\pi\in E[X]$. These polynomials preserve $V$, vanish at zero and satisfy $P_m'(0)=(-1/\pi)^m$. For $x\in V$ the coefficient of $Z^\ell$ in $P_m(x+Z)$ has valuation at least $-m\ell$. For $\ell=0$ this is integer-valuedness. For $\ell>0$, multiplication and the recursion give at the next step the bound $-m\ell-1\ge-(m+1)\ell$. The same bound holds for $D_\ell(P_m^n)(x)$ by multiplying $n$ copies.
+
+For $c\in C$ write $c=x+y$ using its reduction $x\in V$ and $y\in N$. These nilpotent parts range over a compact set, by continuity of the chosen section. For one fixed $b\ge0$, all the sets $\pi^b V y^\ell$, $0\le\ell\le h$, are contained in $C$, by compactness and openness. The polynomial $F_m=\pi^{mh+b}P_m^n\in Q[X]$ therefore maps $C$ into $C$, by the Taylor expansion in $y$ ending at order $h$. But $v(D_nF_m(0))=b+m(h-n)$, since all $n$ linear terms contribute. For $m$ large this violates (*). Approximate the finitely many coefficients by $K$, with all differences in $C$ and the degree-$n$ coefficient sufficiently close to preserve its reduced valuation. The resulting $f$ still maps $C$ into $C$, hence $D$ into $C\cap K=D$, and violates (*).
+\end{proof}
+The argument gives an actual binary tensor-image obstruction without any associativity assumption. If $h+1$ is a power of $p$, a carry-free sum of indices at most $h$ stays at most $h$. Multiplicative symmetry will handle the biring question in that case. Elliott, with Hoffman, Kreil and McBroom, previously computed the derivative conditions for integer-valued polynomials on rings of hyper-dual numbers \citep[Theorem~1.1 and Corollary~1.2]{ElliottDual}. Here the nilpotents occur in the analytic generic algebra of a domain.
+
+
+\subsection{Cocommutative multiplication on a nonreduced branch}
+\label{sec-ramified-socle}
+\begin{theorem}\label{thm-ramified-equal-characteristic}
+Let \(D\) be a one-dimensional Noetherian local domain of positive
+characteristic \(p\), with finite residue field. Suppose that its
+completion \(C\) has a unique minimal prime and is nonreduced.
+There is no coassociative cocommutative map
+\(\Delta:A=\operatorname{Int}(D)\to A\otimes_D A\)
+whose generic fibre is \(f\mapsto f(XY)\).
+\end{theorem}
+\paragraph{Proof outline.} On the remaining characteristic-power branch, cyclic symmetry identifies the single-socle positions in a multiplicative tensor. Their characteristic-many contributions cancel, while a deliberately chosen socle polynomial has an unbounded surviving coefficient.
+\begin{proof}
+Use the complete discrete valuation ring \(O\), parameter \(d\), local
+field \(L\), generic algebra \(Q=C[1/d]\) and dense field
+\(K=\operatorname{Frac}(D)\) from Section~\ref{sec-multiple-analytic-branches}.
+The algebra \(Q\) is local Artinian, with nonzero nilpotent radical
+\(N\) because \(d\) is regular on \(C\). Write \(E=Q/N\) and \(V\)
+for its valuation ring. The nonzero socle \(J=\operatorname{Ann}_Q(N)\)
+is contained in \(N\), satisfies \(J^2=0\), and is an \(E\)-vector
+space. A bar denotes reduction to \(E\).
+
+The derivatives \(g'(0)\) for \(g\in A\) are bounded modulo \(J\).
+To see this choose an \(L\)-basis \(z_1,\ldots,z_a\) of \(N\) in the
+lattice \(C\). If \(N^{h+1}=0\), the polynomial \(g(Tz_i)\) in \(T\)
+has degree at most \(h\). Evaluation on \(h+1\) fixed distinct elements
+of \(O\) lies in \(C\), since each \(g\) preserves \(C\) by continuity.
+Inverting the fixed Vandermonde matrix bounds all coefficients, in
+particular \(g'(0)z_i\), independently of \(g\).
+The map \(Q/J\to Q^a,\ q\mapsto(qz_i)_i\), is an injective linear map
+of finite-dimensional \(L\)-spaces; its inverse on its image is
+continuous. This proves the bound. Choose \(c\ge0\) large enough that
+\[
+ g'(0)\in M=B_0+J,\qquad B_0=d^{-c}C
+\]
+for all \(g\in A\). This \(C\)-module consists of a bounded lattice
+plus the full socle. Differentiation at zero thus defines a
+\(C\)-linear map \(C\otimes_D A\to M\).
+
+Choose an \(L\)-linear projection \(\gamma:Q\to J\) inducing the
+identity on \(J\). We exhibit a single \(O\)-lattice \(H\subset J\)
+such that for every cyclically invariant tensor \(t\in M^{\otimes_C p}\),
+\[
+                 \gamma(\operatorname{mult}(t))\in H .                 \tag{*}
+\]
+For \(m_i\in M\) consider the additive expression in position \(i\)
+\[
+       \gamma(m_i)\prod_{j\ne i}\overline{m_j}\pmod H .
+\]
+Here the product acts on the \(E\)-space \(J\). For \(a\in C\) the
+error \(\gamma(am)-\bar a\,\gamma(m)\) vanishes on \(m\in J\)
+and is bounded on \(C\times B_0\). All \(\bar m_j\) also range in
+a bounded set, as \(\bar J=0\). Enlarge \(H\) to contain these
+errors multiplied by the other \(p-1\) bounded factors.
+Moving a scalar between two adjacent positions now preserves every
+expression modulo \(H\): when it crosses the designated position
+the error above is in \(H\), and at the other positions balancing
+is exact. We obtain an additive map
+\[
+ M^{\otimes_C p}\longrightarrow(J/H)^p
+\]
+that commutes with cyclic permutation. Its coordinate sum equals
+\(\gamma(\operatorname{mult}(t))\bmod H\) after one further enlargement
+of the same lattice. Indeed on writing \(m_i=b_i+j_i\) the product
+contains at most one \(j_i\) since \(J^2=0\). All the terms with a
+\(j_i\) give exactly the corresponding positional terms. The remaining
+difference
+\[
+ \gamma\Big(\prod b_i\Big)-\sum_i\gamma(b_i)\prod_{j\ne i}\bar b_j
+\]
+is bounded on the compact set \(B_0^p\). For an invariant tensor
+the \(p\) coordinates agree and their sum vanishes in characteristic
+\(p\). This proves \((*)\).
+
+The derivatives themselves have unbounded socle projection. Choose
+\(0\ne j\in J\), scaling by a power of \(d\) so that \(jV\subset C\);
+this is possible because \(V\) is compact and \(C\) is open. Let
+\(\pi\) be a uniformizer of \(V\), \(q=|V/\pi V|\), and
+\(U(T)=(T^q-T)/\pi\). Then \(U(V)\subset V\) and \(U(0)=0\).
+The polynomial \(j U^{\circ n}\in J[T]\) is defined using the
+\(E\)-vector structure on \(J\), with no section \(E\to Q\).
+Its value on \(z\in C\) is \(jU^{\circ n}(\bar z)\in C\).
+Its derivative is \(j(-1/\pi)^n\), unbounded in \(J\).
+Approximating coefficients of each such polynomial by \(K\subset Q\)
+preserves membership of all values on \(C\) in \(C\), by compactness
+and openness. It can simultaneously preserve the derivative's
+projection modulo \(H\). The approximating polynomial \(f\) belongs
+to \(A\) since \(C\cap K=D\), and for suitable \(n\) has
+\(\gamma(f'(0))\notin H\).
+
+Iterating the proposed \(\Delta\) gives a cyclically invariant tensor
+in \(A^{\otimes_D p}\) for each \(f\). Extend to \(C\) and apply
+differentiation at zero in every slot. The product of the resulting
+tensor in \(M^{\otimes_C p}\) is the coefficient of \(X_1\cdots X_p\)
+in the generic polynomial \(f(X_1\cdots X_p)\), namely \(f'(0)\).
+This contradicts \((*)\). The use of multiplication and cyclic
+invariance covers nilpotence indices that are powers of \(p\).
+\end{proof}
+
+
+\subsection{A punctured spectrum in dimension at least two}
+\label{sec:punctured-biring}
+\begin{theorem}\label{theorem-int-punctured-biring}
+Let $(R,\mathfrak m,k)$ be a Noetherian local domain of dimension at least two and depth one, with finite residue field. The affine $R$-scheme $\operatorname{Spec}\Int(R)$ admits no commutative unital ring-scheme structure.
+\end{theorem}
+\paragraph{Proof outline.} The finite punctured hull is excluded by its geometric incidence and derivative structure. If the hull is infinite, Koll\'ar's associated-prime criterion supplies a one-dimensional completed quotient; supported mixed differences then treat both minimal and embedded occurrences. Fixed degree and denominator kernels justify every passage to completion.
+\begin{proof}
+Put $B=\Int(R)$, $K=\Frac R$, $U=\operatorname{Spec}(R)\setminus\{\mathfrak m\}$, $T=\Gamma(U,\mathcal O_U)$ and $C=\widehat R$. Under a putative ring structure choose the integral affine coordinate normalization of Lemma~\ref{lem-generic-ring-law}. The generic operations are then ordinary addition and multiplication. Every coefficient of every $g\in B$ belongs to $T$. For $\mathfrak p\ne\mathfrak m$ the nonfield domain $R/\mathfrak p$ is infinite. Evaluating at $\deg(g)+1$ distinct residues and inverting the Vandermonde matrix puts every coefficient in $R_{\mathfrak p}$. The intersection of these rings in $K$ is $T$.
+
+\smallskip\noindent\emph{Finite punctured sections.}
+First assume $T$ is finite over $R$. The conductor $J=(R:T)$ contains a power of $\mathfrak m$, since $T/R$ is supported at the closed point. Also $(R:\mathfrak m)/R\simeq\operatorname{Ext}^1_R(k,R)\ne0$ by depth one and the exact sequence obtained by applying $\operatorname{Hom}_R(-,R)$ to $\mathfrak m\hookrightarrow R\twoheadrightarrow k$. If $u\mathfrak m\subset R$ contained a unit, then $\mathfrak m$ would be principal, contrary to the principal ideal theorem. Hence $(R:\mathfrak m)=(\mathfrak m:\mathfrak m)\subset T$, properly containing $R$, and $J$ is proper.
+
+The ring $R/J$ is finite. Let $H(X)$ be the monic product of $X-a$ over representatives of all its elements. Then $H(R)\subset J$, $TH\subset B$, and $B[1/H]=T[X,1/H]$. The ring $T[X]$ is integral over $B$ because it is integral over $R[X]$. Let $\Omega$ be an algebraic closure of $k$. Lying over gives a surjection of spectra from $T[X]$ to $B$ which remains surjective after base change to $\Omega$. The reduced source after base change consists of $s$ affine lines, one for each geometric point of $T/\mathfrak mT$. Their images are closed irreducible subsets covering the target. They are distinct irreducible components: off $H=0$ the map is an isomorphism, giving each its own dense open. At any $\alpha\in k$ all $s$ source points with $X=\alpha$ have the same image, since the images of $g\in B$ are computed by evaluating $g(a)\in R$ at a lift $a\in R$ of $\alpha$. At $\alpha\in\Omega\setminus k$ each point belongs to exactly one component. Translation by an $\Omega$-point in a group scheme is a scheme automorphism, and these translations act transitively on $\Omega$-points. The number of components through such a point must be constant. Thus $s=1$. As $k$ is perfect, $T$ is local with residue field $k$. This use of the full special fibre allows torsion corrections to the generic coaddition on $X$.
+
+The $R$-module $I=\{g'(0):g\in B\}$ is a subring of $T$ containing $R$, by composition of polynomials with zero constant term. For $u\in(\mathfrak m:\mathfrak m)$ the polynomial $u(X-X^{|k|})$ is integer-valued with first derivative $u$ at zero. Therefore $I\supsetneq R$. As an $R$-submodule of $T$, $I$ is finite. By integrality of $T$ over $I$, $I/\mathfrak mI$ is local with residue field $k$. Put $p=\operatorname{char} k$. The $p$-fold multiplicative coproduct of $g$ is cyclically invariant and has generic polynomial $g(X_1\cdots X_p)$. Apply $f\mapsto f'(0)$ to each factor and reduce to $(I/\mathfrak m I)^{\otimes_k p}$. Multiplication of the invariant tensor gives $g'(0)\bmod\mathfrak m I$ by extraction of the coefficient of $X_1\cdots X_p$. In a tensor basis the nonconstant cyclic word orbits have size $p$. Their orbit sums multiply to zero. The constant words multiply to $p$th powers, and $k$ is perfect. Thus Frobenius on $I/\mathfrak m I$ is surjective. Iterating Frobenius shows this finite ring is reduced. It is therefore $k$, and Nakayama's lemma on $I/R$ gives the contradiction $I=R$.
+
+\smallskip\noindent\emph{Infinite punctured sections.}
+Now suppose $T$ is not finite over $R$. The local cohomology exact sequence $0\to R\to T\to H^1_{\mathfrak m}(R)\to0$ and \citet[Tags 0BL9 and 0BK3]{Stacks} give $P\in\operatorname{Ass}C$ with $\dim C/P=1$. Associated primes of $C$ contract to zero in $R$ because every nonzero element of $R$ is regular on $C$. Put $S=R\setminus\{0\}$. We shall use
+\begin{equation}\label{eq:int-completed-bounded-denom}
+ C\otimes_R B=\{F\in(S^{-1}C)[X]:F(C)\subset C\}.
+\end{equation}
+Fix a degree bound $d$ and denominator $s\in S$. For polynomial numerators, the condition is annihilation modulo $s$ by the rows $(1,a,\ldots,a^d)$ for $a\in R$. Their span in $(R/s)^{d+1}$ is generated by finitely many of these rows. Flatness transfers the kernel of the resulting finite system to $C$. Testing at $R$ or $C$ gives the same answer by density and closedness of $sC$. Union over denominators and degrees proves the formula. Co-operations base change to this ring and retain their generic formulas in $S^{-1}C$.
+
+Take $0\ne t\in\mathfrak m$, using the residue characteristic in mixed characteristic. Its image in $C/P$ is a nonzero parameter. The complete one-dimensional domain $C/P$ is finite over a complete coefficient discrete valuation ring, by the Cohen structure theorem and expansion modulo $t$. Thus $E=\Frac(C/P)$ is a local field with finite residue field. Write $V$ for its valuation ring.
+
+If $P$ is minimal, inverting $t$ makes $P$ an open and closed component: $P$ is maximal there, minimal, and disjoint from the other irreducible components. Then $C[1/t]=Q_1\times Q_2$, with local Artinian $Q_1=C_P$ and $Q_2\ne0$ since $\dim C\ge2$ and $t$ is regular. The image $C_1$ of $C$ in $Q_1$ is a one-dimensional complete quotient, finite over its coefficient discrete valuation ring. Its kernel is $P$-primary since elements outside $P$ are units in $Q_1$. Thus $C_1$ is a compact open lattice in $Q_1=C_1[1/t]$. For the component idempotent $e_1$ some $t^a e_1$ lies in $C$. The ideal $A=C\cap Q_1$ lies between $t^a C_1$ and $C_1$, hence is a compact open lattice. Its elements are nonunits since there is another component. Their nonzero reductions in $E$ have strictly positive valuation, as the finite local normalization of $C/P$ dominates $C/P$. Choose $b\in A$ with minimum such value $v$. For $x\in A$ and all $g$ in \eqref{eq:int-completed-bounded-denom}, $g(x)-g(0)\in A$: it lies in $C$ and vanishes in the complementary factor after localization at $S$. The localization is injective because $S$ consists of regular elements. Binary tensor increments on $\{0,x\}\times\{0,y\}$ therefore have reduced valuation at least $2v$ for $x,y\in A$. Choose $x,y$ to be distinct parameter multiples of $b$ such that $0,\bar x,\bar y,\bar x+\bar y$ are pairwise distinct. On $Q_1$ take the polynomial indicator from the preceding multibranch argument centered at $\bar x+\bar y$ and excluding the other three reductions. It takes values uniformly arbitrarily close to $0$ or $1$ on $C_1$, even in the presence of nilpotents, by the finite local order and common-power argument. Multiply by $b$ and put zero on the complementary factor. The coefficients lie in $C[1/t]$. For sufficiently close approximation this polynomial maps $C$ into $A$ and its mixed difference has valuation $v$. This contradicts binary coaddition.
+
+Finally suppose $P$ is embedded. Choose a minimal prime $\mathfrak r\subsetneq P$ and set $D_0=C/\mathfrak r$. This complete local domain has dimension at least two. The image of any $g$ from \eqref{eq:int-completed-bounded-denom} in $\Frac(D_0)[X]$ maps $D_0$ into $D_0$. Its coefficients belong to the finite ring of punctured sections of $D_0$ by Vandermonde and Tag~0BL9, applied to $D_0$ with sole associated prime $(0)$. They are integral over $D_0$. Since their denominators are in $S$, they may be reduced at $P/\mathfrak r$. Reducing monic integral equations shows all their images in $E$ lie in $V$, uniformly in $g$ and its degree.
+
+Take $u\in C$ with $\operatorname{Ann}_C u=P$. By Krull intersection in $C_P$, choose $b$ so that $u\notin P^b C_P$. The local Artinian ring $Q=(C/P^b)[1/t]=(C/P^b)_P$ has residue $E$ and retains the nonzero image of $u$. Its subring $A$ given by the image of $C$ is compact open: $C/P^b$ is a complete one-dimensional ring finite over a coefficient discrete valuation ring, and its $t$-torsion disappears on localization. All elements of $S$ become units in $Q$. Multiplication by $u$ embeds $uE$ as a line in $C[1/t]$ since $uP=0$ and $(C/P)[1/t]=E$. Scale $u$ by a power of $t$ to ensure $uV\subset C$, using that $C/P$ is a full lattice in $E$. Its image in $Q$ stays nonzero.
+
+Take $r\ge1$ with $(\operatorname{rad}Q)^r=0$ and an open additive lattice $W\subset Q$ excluding $u$. For large $a$, every product of $r$ elements of $A$ with reductions in $t^a V$ belongs to $W$. Otherwise the decreasing closed sets of violating tuples in the compact space $A^r$ would have a common member in $(\operatorname{rad}Q)^r$ in the sense of an $r$-tuple of radical elements, whose product is zero. Take shifts $x_i=t^{a+i}$ for $1\le i\le r$. All increments $g(x_i)-g(0)$ lie in $A$ with reduction in $t^aV$, by the integral reduced coefficients. The full mixed difference of any $r$-fold tensor image on $\prod_i\{0,x_i\}$ thus belongs to $W$, independently of the number of summands.
+
+The subset sums of the $x_i$ are pairwise distinct in $E$ by their strictly increasing valuations. Choose an integer-valued polynomial $H\in E[X]$ approximating, to arbitrary precision on $V$, the indicator of a ball around their total sum avoiding all proper subsums. The one-variable indicator construction applies. The polynomial $F=uH\in (uE)[X]\subset C[1/t][X]$ maps $C$ into $uV\subset C$. Its mixed difference after substitution $X_1+\cdots+X_r$ is arbitrarily close to $u$ in $Q$, hence lies outside $W$. This contradicts iterated coaddition in \eqref{eq:int-completed-bounded-denom}. Indeed pointwise existence of binary tensor expressions for every addition polynomial would already give such $r$-variable expressions by successive substitution.
+\end{proof}
+
+
+\begin{example}[Minimal and embedded one-dimensional analytic components]
+\label{example-int-punctured-infinite-controls}
+Fix a prime $p$ and a $p$-adic integer $a$ transcendental over $\mathbf Q$ with $v_p(a-1)=1$, which exists by uncountability of that valuation shell. Embed $K=\mathbf Q(z)$ in $\mathbf Q_p$ by $z\mapsto a$. Put $P=\mathbf Z[z]_{(p,z)}$, $V=K\cap\mathbf Z_p$, and $T=P\cap V$. The valuation ring $V$ is discrete, with uniformizer $p$ and residue $\mathbf F_p$. The contractions of the maximal ideals of $P$ and $V$ to $T$ are distinct, as $z$ is a unit of $V$ and $z-1$ is a unit of $P$. Every element outside both is a unit of $T$, so these are the only maximal ideals by prime avoidance. Their residue fields are $\mathbf F_p$. The respective localizations are exactly $P,V$. Multiplying an element of $P$ by a high power of $z-1$ clears its $V$-denominator. Conversely if $g\in P\setminus0$ clears the $P$-denominator of $v\in V$, so does $g(z-1)^{-v_p(g)}$, which lies in $T$ and is a unit of $V$.
+
+The ring $T$ is Noetherian by its finite set of Noetherian maximal localizations and is normal as an intersection. Take $D$ to be the inverse image in $T$ of the diagonal in $\mathbf F_p^2$. Then $T/D$ has finite length over $D$ and $T$ is its finite normalization (any nonzero conductor element clears denominators). Finite descent gives Noetherianity of the local domain $D$. In fact $D$ is Nagata. The ring $P$ is excellent, and $V$ is Nagata: for a finite extension of its characteristic-zero fraction field the trace pairing bounds the normalization by the dual of a finite full integral lattice. The same finiteness holds for each quotient domain of the semilocal ring $T$ by checking at its two maximal localizations. For a prime of $D$ choose a prime of the integral extension $T$ above it. Passing to the compositum with the corresponding finite extension of quotient fields puts any desired normalization of the quotient of $D$ inside a finite module over that quotient. Noetherianity gives finiteness.
+
+Completing the finite conductor diagram gives
+\[
+ \widehat D\simeq\mathbf Z_p[[z]]\times_{\mathbf F_p}\mathbf Z_p .
+\]
+Indeed completion of $T$ at the conductor is the product of the completions of $P,V$, and $\mathbf Z$ is dense in $V$ for its valuation topology. Thus the analytic components have dimensions two and one. The section $1/(z-1)$ is regular on the punctured spectrum of $D$: $D$ and $T$ agree off the conductor, and the only prime strictly below the maximal ideal on the valuation branch is zero. Its negative $V$-valuation makes it nonintegral, so the punctured ring cannot be finite.
+
+For an embedded example take
+$C=\mathbf F_p[[x,y,e]]/(e^2,xe)$. Its unique minimal prime is $(e)$, and $(x,e)$ is the annihilator of $e$ with one-dimensional quotient. The element $y$ is regular. Lech's theorem \citep[Theorem~1]{Lech}, also \citep[Tag~0AL7]{Stacks}, realizes this complete ring as the completion of a Noetherian local domain. The same theorem realizes $\mathbf F_2[[t,e]]/(e^2)$ as a completion. In this one-dimensional example $h+1=2$ in Theorem~\ref{theorem-int-nil-branch-biring}.
+\end{example}
+
+
+\begin{proposition}[Surjectivity in every arity and a nonzero binary kernel]
+\label{proposition-int-surjective-noninjective-tensors}
+Let $k=\mathbf F_q$, $l=\mathbf F_{q^2}$, $T=l[u,v]_{(u,v)}$, $\mathfrak n=(u,v)T$, and $D=k+\mathfrak n$. The extension $D\subset T$ is finite and birational, with conductor $\mathfrak n$, and $D$ is Noetherian by finite descent. Put $P(X)=X^q-X$. For every $d\ge1$,
+\[
+ \Int(D^d)=D[X_1,\ldots,X_d]+(P(X_1),\ldots,P(X_d))\,T[X_1,\ldots,X_d].
+\]
+Every natural tensor map $\Int(D)^{\otimes_D d}\to\Int(D^d)$ is surjective. For $s\in l\setminus k$, its binary instance has the nonzero kernel element $(sP)\otimes P-P\otimes(sP)$.
+\end{proposition}
+\paragraph{Proof outline.} Monic division by the finite-field vanishing polynomial gives all multivariable integer-valued polynomials and proves surjectivity. Reduction modulo the conductor preserves two independent coefficients, detecting a nonzero alternating binary tensor.
+\begin{proof}
+Indeed, off the conductor the two rings agree. At each height-one prime of $T$ the image of $D$ in the residue field is infinite, since its corresponding quotient domain of $D$ is not a field. Interpolating in each variable puts the coefficients in every such height-one localization. Their intersection is $T$ by normality. Thus a polynomial $F$ over $T$ belongs to $\Int(D^d)$ exactly when its reduction sends $k^d$ to $k$. Divide successively by the monic $P(X_i)$. The remainder has degree less than $q$ in each variable, and interpolation on $k^d$ puts all of its reduced coefficients in $k$. This proves the formula. In $sP(X_i)\prod_jX_j^{a_j}$ the coefficient $s\in T$ may be assigned to the factor in variable $i$, proving surjectivity of every tensor map.
+
+For $s\in l\setminus k$ the binary kernel contains the nonzero tensor
+\[
+ (sP)\otimes P-P\otimes (sP).
+\]
+Indeed monic division gives $B=D[X]_{<q}\oplus P T[X]$, hence $B/\mathfrak nB=k[X]_{<q}\oplus P l[X]$. The two elements $P,sP$ there are $k$-linearly independent, so their alternating tensor is nonzero in every characteristic.
+\end{proof}
+Cahen--Fontana--Frisch--Glaz ask separately about injectivity and surjectivity \citep[Problem~20]{CFFG}. Peng--Tao--Wang--Yu had already given failure of both properties on one domain \citep{PengTensor}. The two-branch example of \citet[Theorem~3.4]{Jiang2026} obstructs surjectivity by a multiplicative mixed difference. Proposition~\ref{proposition-int-surjective-noninjective-tensors} has surjectivity in every arity while the binary kernel and the obstruction to a biring both persist.
+
+\section{Relative polynomials and Hua's cooperation theorem}
+\begin{theorem}[Relative co-operations for an epimorphism with a flat overring]
+\label{theorem-relative-flat-overring}
+Let $R\hookrightarrow S$ be an injective epimorphism of commutative rings, that is, multiplication $S\otimes_R S\to S$ is an isomorphism. Suppose $S$ embeds as an $R$-algebra in an $R$-flat algebra $T$. Put
+\[
+ B=\{f\in S[X]:f(r)\in R\text{ for every }r\in R\}.
+\]
+If $B$ is $R$-flat, the coefficient map $S\otimes_R B\to S[X]$ is an isomorphism. Suppose in addition that the natural map
+\[
+ \Bigl(\prod_{r\in R} S/R\Bigr)\otimes_R B
+ \longrightarrow \prod_{r\in R}\bigl((S/R)\otimes_R B\bigr)
+\]
+is injective. Then $B$ has a unique $R$-$R$-biring structure compatible with $R[X]\to B$. This condition holds for a flat Mittag--Leffler module, in particular for a projective or free module. Here Mittag--Leffler means that tensoring with $B$ gives this injection for every family of modules. In particular the two conclusions apply, with the respective module hypotheses, to every injective epimorphism of integral domains. The intermediate ring $S$ itself need not be assumed flat.
+\end{theorem}
+\paragraph{Proof outline.} Flat tensoring of two inclusions proves scalar injectivity through the overring. The stated product injection then preserves the exact evaluation kernel; all identities can be checked after scalar extension.
+\begin{proof}
+The map $S\otimes_R B\to T\otimes_R B$ is injective by flatness of $B$. The inclusion $B\subset S[X]$ remains injective after tensoring with $T$. Also
+\[
+ T\otimes_R S=T\otimes_S(S\otimes_R S)\simeq T
+\]
+by the epimorphism assumption. The resulting injection $S\otimes_R B\hookrightarrow T[X]$ factors through the coefficient map to $S[X]$. This map is already onto because $R[X]\subset B$.
+
+Let $D=\prod_{r\in R}(S/R)$ and let $e:S[X]\to D$ send a polynomial to its values at $r\in R$ modulo $R$. Its kernel is precisely $B$. Since $B$ is flat, $B\otimes_R B$ is the kernel of $e\otimes 1:S[X]\otimes_R B\to D\otimes_R B$. The coefficient isomorphism identifies the source with $S[X,Y]$. For $f\in B$ the polynomials $f(r+Y)$ and $f(rY)$ belong to $B$ for each $r\in R$. Their images in $(S/R)\otimes_R B$ vanish by right exactness of $R\otimes_R B\to S\otimes_R B\to(S/R)\otimes_R B\to0$. The assumed product injection therefore places both $f(X+Y)$ and $f(XY)$ in $B\otimes_R B$. Each tensor power $B^{\otimes_R m}$ is flat, hence injects into its extension of scalars to $S$, which is $S[X_1,\ldots,X_m]$ by the coefficient isomorphism. Evaluation at elements of $R$ takes values in $R$, and substitutions $f(-X)$ and $f(rX)$ preserve $B$. The polynomial identities for the co-operations now hold in every required tensor power. Conversely scalar extension of compatible co-operations to $S[X]$ determines them from their prescribed values on $X$, and injection into the multivariate polynomial ring implies uniqueness over $R$.
+
+For domains, let $F=\Frac(R)$. Localizing the inclusion gives a nonzero $F$-algebra $F\otimes_R S$ that is an epimorphic extension of the field $F$. Such an extension is $F$: otherwise $1$ and some $v$ are linearly independent over $F$, so $v\otimes1-1\otimes v$ is a nonzero kernel element of multiplication. Since $S$ is torsion-free over $R$, $S\hookrightarrow F\otimes_R S=F$. The field $F$ is the required flat overring.
+\end{proof}
+
+The following theorem removes the overring assumption under either of two module hypotheses. Finite generation of bounded-degree evaluation modules holds over every Noetherian base.
+
+\subsection{Tensor powers over an injective ring epimorphism}
+\label{sec-epi-integer-valued}
+Suppose \(R\subset S\) is an inclusion of commutative rings such that
+multiplication \(S\otimes_R S\to S\) is an isomorphism. This is
+equivalent to \(R\to S\) being an epimorphism of rings. Write
+\[
+ B_n=\{f\in S[X_1,\ldots,X_n]: f(R^n)\subset R\},\qquad B=B_1.
+\]
+A polynomial here retains all its coefficients, even when \(R\) is finite.
+
+\begin{theorem}[Relative tensor comparison]\label{thm-epi-integer-valued}
+Suppose \(B\) is flat over \(R\). Assume either that \(B\) is
+Mittag--Leffler over \(R\), or that for every \(m\geq0\) the evaluation module
+\[
+ E_m=\operatorname{span}_R\{(1,r,\ldots,r^m):r\in R\}\subset R^{m+1}
+\]
+is finitely generated. Then the coefficient map and
+all the separation-of-variables maps are isomorphisms:
+\[
+ \beta:S\otimes_R B\longrightarrow S[X],\qquad
+ \theta_n:B^{\otimes_R n}\longrightarrow B_n,\quad
+ \bigotimes_i b_i\longmapsto\prod_i b_i(X_i).
+\]
+The usual polynomial operations and ordinary substitution give the unique
+\(R\)-\(R\)-biring and \(R\)-plethory structures compatible with the
+inclusion of \(R[X]\). In particular flatness of \(B\) suffices when
+\(R\) is Noetherian, and a projective \(R\)-module \(B\) suffices over
+an arbitrary base.
+\end{theorem}
+
+\paragraph{Proof outline.} This completes Hua's missing scalar step. A Vandermonde ideal kills any coefficient-kernel element, while a monic null polynomial makes its annihilator kill the whole kernel. The Mittag--Leffler or finite-evaluation hypothesis identifies these annihilators; the same evaluation-kernel method then proves every tensor comparison.
+\begin{proof}
+The section of \(\beta\) induced by \(R[X]\subset B\) exhibits its kernel
+\(K\) as a direct summand of the flat \(S\)-module \(S\otimes_R B\).
+Recall that a module is Mittag--Leffler if tensoring with it
+preserves injectivity of the natural comparison for products of modules.
+For a family of \(S\)-modules tensoring with \(S\otimes_R B\) over \(S\)
+is the same as tensoring with \(B\) over \(R\). Thus when \(B\) is
+Mittag--Leffler, so is \(K\) over \(S\).
+
+Take \(z=\sum_i s_i\otimes b_i\in K\) and choose \(d\geq1\) greater than
+the degrees of all the \(b_i\). Let \(J\subset S\) be generated by the
+Vandermonde determinants \(v=\prod_{i<j}(r_j-r_i)\) on \(d\)-tuples
+from \(R\). The adjugate of the evaluation matrix gives \(vb_i\in R[X]\).
+Hence \(vz\) lies in the image of the section and maps to zero, so \(Jz=0\).
+For \(u\in\operatorname{Ann}_S(J)\) set
+\[
+ H(T)=\prod_{1\le i<j\le d}(T^j-T^i).
+\]
+This polynomial is monic and its values on \(R\) lie in \(J\), using
+\(r_i=r^i\). Thus \(uaH\in B\) for every \(a\in S\). Taking the
+coefficient of \(T^{\deg H}\) factors multiplication by \(u\) on \(S\)
+through the flat \(R\)-module \(B\). Tensor this factorization with
+the injection \(B\to S[X]\). The middle vertical map
+\(B\otimes_R B\to B\otimes_R S[X]\) is injective, so multiplication by
+\(u\) kills the kernel of \(S\otimes_R B\to S\otimes_R S[X]\).
+This kernel is \(K\), by the epimorphism hypothesis.
+
+Index a generating family for \(J\) by \(\lambda\), with generators
+\(v_\lambda\) among the determinants. If \(E_{d-1}\) is finitely
+generated, finitely many of its evaluation rows span it: express a finite
+generating set using the defining rows and take their finite union.
+Determinant multilinearity expresses every determinant of \(d\)
+evaluation rows as an \(R\)-linear combination of the finitely many
+determinants on this chosen set. Their images generate \(J\), so a finite
+family suffices. In particular this applies when \(R\) is Noetherian,
+since every \(E_m\) is then a submodule of a finite Noetherian module.
+Tensor the exact sequence
+\[
+ 0\to\operatorname{Ann}_S(J)\to S
+ \xrightarrow{\,a\mapsto(v_\lambda a)_\lambda\,}\prod_\lambda S
+\]
+with the flat module \(K\). The resulting product comparison is injective
+by the Mittag--Leffler hypothesis or by finiteness of the family. Therefore
+\(\operatorname{Ann}_K(J)=\operatorname{Ann}_S(J)K=0\).
+This gives \(z=0\) and proves the scalar comparison.
+
+For \(\mathbf X=(X_1,\ldots,X_n)\), \(B_n\) is the kernel of evaluation
+\(S[\mathbf X]\to\prod_{a\in R^n}S/R\). In the Mittag--Leffler case,
+flatness and product injectivity identify \(B_n\otimes_R B\) with the
+joint kernel of the evaluations
+\[
+ S[\mathbf X]\otimes_R B=S[\mathbf X,Y]\longrightarrow
+ (S/R)\otimes_R B=S[Y]/B .
+\]
+Here both identifications use \(\beta\), and the second also uses flatness
+of \(B\). This joint kernel consists precisely of the \(F\) for which
+\(F(a,Y)\in B\) for every \(a\in R^n\); it is \(B_{n+1}\).
+For the other alternative, fix a box of monomials \(\mathbf X^\nu\)
+with \(0\leq\nu_i\leq m_i\). Choose finitely many evaluation rows
+spanning each \(E_{m_i}\). Every multivariable evaluation row is the
+tensor product of its univariate rows, hence an \(R\)-linear combination
+of the finitely many rows on the resulting Cartesian grid. These
+finitely many evaluations therefore suffice for the kernel calculation,
+before and after tensoring by the flat module \(B\).
+Taking the union of boxes proves the assertion in this case too.
+Induction proves all the tensor comparisons.
+
+The polynomials \(f(X+Y)\), \(f(XY)\), \(f(-X)\) and the evaluations at
+elements of \(R\) now define the ring co-operations and co-scalars.
+All their identities hold in the corresponding polynomial rings and
+therefore in the tensor powers. Ordinary substitution remains integer-valued.
+It is multiplicative and additive in its outer entry, observes the
+co-operations in its inner entry, and satisfies the unit and associativity
+identities. Thus it defines the composition product of a plethory.
+For uniqueness, any map from \(B\) to an \(S\)-algebra is determined by its
+value on \(X\), by \(\beta\). Embed the targets of the binary co-operations
+in \(S[X,Y]\) using the comparisons. The prescribed value on \(X\)
+determines both maps. For composition with a fixed inner polynomial
+\(g\in B\), the outer map \(B\to B\subset S[X]\) sends \(X\) to \(g\),
+so it too is uniquely determined. The same scalar comparison determines
+the evaluations, inverses and co-scalars. Projective modules are flat
+Mittag--Leffler by passage from free modules to direct summands.
+\end{proof}
+
+\begin{remark}[Two product tests]\label{rem-epi-flat-kernel}
+For a flat $B$ over an arbitrary $R$, the same proof uses only the two product comparisons obtained by tensoring with $B$ the products of copies of $S$ and of $S/R$, respectively, indexed by the underlying set of $R$. In the scalar step the product test for $K$ follows by taking a summand of $S\otimes_R B$. In the multivariable step it applies directly to the evaluation targets. For infinite $R$ each finite power $R^d$ has the same cardinality as $R$; for finite $R$ all the required products are finite. This explains exactly where the Mittag--Leffler condition enters.
+\end{remark}
+
+\begin{example}[A regular element and a closed component]\label{ex-epi-nonflat}
+Let \(t\) be a regular nonunit of \(R\), let \(k=R/tR\) be a field,
+and give \(S=R[1/t]\times k\) its diagonal \(R\)-algebra structure.
+This is an injective epimorphism: the two cross tensor products
+vanish, and each factor is an epimorphic algebra. If \(k\) is infinite,
+then \(B=R[X]\). Indeed on any finite degree bound lift distinct
+residues; their differences are units modulo \(t^m\) for every \(m\).
+Clearing a power of \(t\) in the horizontal polynomial and using
+Vandermonde interpolation modulo that power shows its coefficients lie
+in \(R\). Its vertical component then equals its reduction on the infinite
+field \(k\).
+
+If \(k\) has cardinality \(q\), put \(P=X^q-X\), \(U=P/t\), and
+\(V=(U^q-U)/t\). Both \(U,V\) take \(R\) into \(R\). The element
+\((0,P)\in B\) is nonzero and killed by \(t\), hence \(B\) is not flat.
+The second component of \(\beta\) maps \(B/tB\) to \(k[X]\).
+The class of \((P^2/t,0)\) in this kernel is nonzero: its division
+by \(t\) would require a vertical polynomial agreeing with \(U^2\)
+modulo \(t\), whereas \(U(0)=0\) and \(U(t)\equiv-1\pmod t\).
+
+In fact \(B\) has no compatible coaddition. Every horizontal projection
+\(g\) of an element of \(B\) satisfies \(g(a)\equiv g(b)\pmod t\) for
+\(a\equiv b\pmod t\), since its vertical component is a polynomial over
+\(k\). The mixed difference of a binary tensor at the corners of
+\(\{0,t\}\times\{0,t^2\}\) lies in \(t^2R\), being a sum of products of
+two such increments. On inverting \(t\) one has \(B[1/t]=R[1/t][X]\).
+Hence compatible coaddition of \((tUV,0)\in B\) must have horizontal
+polynomial \(tU(X+Y)V(X+Y)\). Its mixed difference is \(-t\bmod t^2\).
+Indeed \(U(t)\equiv-1\), \(U(t^2)\equiv0\), \(V(t^2)\equiv1\bmod t\).
+Moreover \(U(t+t^2)-U(t)-U(t^2)\in t^2R\): in the binomial expansion
+all mixed terms have valuation at least \(q\) after division by \(t\).
+It follows that \(V(t+t^2)\equiv V(t)+V(t^2)\bmod t\). To see this,
+in expanding the \(q\)-th power of \(U(t)+U(t^2)\) all terms with at
+least two factors \(U(t^2)\) belong to \(t^2R\), as does the remaining
+mixed term because \(q\in tR\). These congruences give the stated
+difference. Regularity of \(t\) makes it nonzero modulo \(t^2\).
+In particular the obstruction applies to \(R=\mathbb Z,t=p\), and in
+equal characteristic to \(R=\mathbb F_q[t]\).
+\end{example}
+
+\begin{example}[A nonflat coefficient ring with free integer-valued algebra]\label{ex-epi-positive}
+Let \(R=\mathbb Z+x\mathbb Q[x]\), \(F=\mathbb Q(x)\), and \(S=F\times
+\mathbb Q\) with \(r\mapsto(r,r(1))\). Evaluation at 1 is surjective since
+\(cx\mapsto c\) for \(c\in\mathbb Q\). The other map is localization and
+the cross tensor product vanishes because \(x-1\) is invertible on the
+first factor and zero on the second. Thus \(R\hookrightarrow S\) is an
+epimorphism. Its element \((0,1)\) is killed by the regular element
+\(x-1\), so \(S\) cannot embed in any flat \(R\)-module.
+Write a relative integer-valued polynomial as \((f,h)\). Evaluating
+\(f\) at \(0,\ldots,\deg f\) puts all its Newton coefficients in \(R\)
+by successive forward differences. Conversely each
+\(\binom{T}{n}\) takes \(R\) into \(R\): its value at
+\(m+xg(x)\) has constant term \(\binom mn\in\mathbb Z\) and all other
+coefficients in \(\mathbb Q\). The second component must specialize
+the Newton coefficients by \(x=1\), since the resulting two rational
+polynomials agree on all integers, and this specialization suffices.
+Thus \(B\) is free over \(R\) on the paired binomial polynomials.
+It strictly contains \(R[T]\), since \(1/2\notin R\). The tensor
+comparison therefore applies beyond the flat-overring case.
+\end{example}
+
+\section{The global classification of operations}
+\label{proof-global-operations}
+
+\paragraph{Proof outline.} Normalize the generic ring law integrally, then apply the local branch, nilpotent and depth obstructions. The proved module classification gives the converse and Elliott's compatible operations. Tensor torsion is not discarded before flatness is known.
+\begin{proof}[Proof of Theorem~\ref{thm-global-iv-classification}]
+For clarity, the local conditions apply at each maximal ideal of finite
+residue field. In height one the local completion must be a domain, and
+in height at least two depth must be at least two.
+The module equivalences are the flatness classification proved above,
+including its bounded-degree argument for global freeness. For a flat
+\(A\), Theorem~\ref{thm-epi-integer-valued} applied to \(D\subset K\)
+gives (1) and (2). Condition (1) also directly gives (2) by polynomial
+substitution in the tensor comparisons. Conditions (2), (3) and (4)
+successively imply the next one.
+
+Under (4) the underlying ring-scheme operations base change to each
+\(D_{\mathfrak m}\). The identity
+\(A_{\mathfrak m}=\operatorname{Int}(D_{\mathfrak m})\) holds for
+Noetherian \(D\). Indeed if \(s\notin\mathfrak m\) and \(g\in A\)
+has degree \(h>0\), the polynomial \(s^hg(X)-g(sX)\) is integer-valued
+of smaller degree. Evaluating at \(a/s\) proves local integer-valuedness
+by induction. Conversely for a polynomial integer-valued on
+\(D_{\mathfrak m}\), the \(D\)-span of its values on \(D\) is contained
+in the span of its finitely many coefficients and is finite by
+Noetherianity. Clearing one denominator outside \(\mathfrak m\) for
+a finite generating family proves the reverse inclusion.
+By Lemma~\ref{lem-generic-ring-law} transport the localized ring
+operations by an affine automorphism of the integer-valued algebra
+so their generic polynomial images are ordinary. This transport
+preserves the integral coassociativity and cocommutativity identities.
+
+At a one-dimensional finite-residue localization, multiple minimal
+primes of the completion contradict Theorem~\ref{thm-multiple-analytic-branches}.
+With one minimal prime and nonreduced completion, all nonzero nilpotents
+survive inversion of a regular parameter. The characteristic-zero
+case is ruled out by Theorem~\ref{theorem-int-nil-branch-biring}, and positive
+characteristic by Theorem~\ref{thm-ramified-equal-characteristic}.
+In dimension at least two the finite-residue depth-one case contradicts
+Theorem~\ref{theorem-int-punctured-biring}. In the finite punctured-hull case
+its special-fibre argument uses homogeneity of the group scheme over
+an algebraic closure. This is why normalization of the two generic
+operations suffices even when a tensor over the local ring might
+have torsion. These exclusions yield the claimed local conditions.
+\end{proof}
+
+\begin{corollary}\label{cor-biring-twists}
+Under the equivalent conditions of Theorem~\ref{thm-global-iv-classification},
+isomorphism classes of \(D\)-\(D\)-biring structures on \(A\) correspond
+to unital endomorphisms of \(D\). Exactly the identity endomorphism
+in normalized coordinates admits a plethory structure.
+All \(D\)-plethory structures on this algebra are isomorphic.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem-generic-ring-law}. Since all tensor powers inject
+in their generic fibres, every normalized co-operation is the ordinary
+one. Each \(D\)-algebra map \(A\to D\) is evaluation at its value on
+\(X\), as its composite with \(D\to K\) factors over
+\(K\otimes_D A=K[X]\). Their convolution ring is thus ordinary \(D\).
+Giving co-scalars amounts exactly to choosing an endomorphism of \(D\);
+composing the usual co-scalars with it gives the required structure.
+An isomorphism between normalized birings is generically an automorphism
+of the affine line preserving zero and one, hence is the identity.
+
+For a plethory let \(g\in A\) be the image of the variable under its
+unit after normalization. Its generic polynomial satisfies
+\(g(XY)=g(X)g(Y)\), \(g(0)=0\) and \(g(1)=1\). Comparison of
+off-diagonal coefficients forces \(g=X^n\), \(n\ge1\).
+Composition at a fixed inner argument is multiplicative in the outer
+entry, so the left unit axiom says \(X=g\circ X=(X\circ X)^n\);
+degrees in \(K[X]\) give \(n=1\). Preservation of the co-scalars by
+this unit forces the identity endomorphism of \(D\), and uniqueness of
+the compatible plethory then follows from Theorem~\ref{thm-epi-integer-valued}.
+\end{proof}
+
+\section{Scope of the classification}
+A basis with one polynomial of each degree requires separate arithmetic information about leading coefficients. The module and ring-scheme classification covers every Noetherian domain, including nonexcellent local domains; it does not assert a classification for arbitrary rings with zero divisors. The relative tensor comparison is proved for flat Mittag--Leffler polynomial modules and for flat ones whose bounded-degree evaluation modules are finitely generated, in particular over Noetherian bases. The flat-overring condition gives its separate scalar comparison. Under flatness alone over an arbitrary base, that general relative comparison remains open here. The ordinary binary coaddition test in Theorem~\ref{theorem-int-nil-branch-biring} leaves characteristic-power exponents to the multiplicative-symmetry argument; the ring-scheme converse itself is complete. Surjectivity of tensor comparison in every arity does not imply the equivalent conditions, as Proposition~\ref{proposition-int-surjective-noninjective-tensors} shows.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the mathematics and the text, except the argument in the proof of Corollary~\ref{corollary-analytically-irreducible} that the normalization is local, which Gemini~4 Neon (Google) at extra high effort wrote. Gemini also proofread the whole paper. No human has checked this paper. This paper is dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}.
+
+{\raggedright
+\begin{thebibliography}{}
+\bibitem[Elliott, 2011c]{ElliottBiringsLong}
+J. Elliott. Biring and plethory structures on integer-valued polynomial rings, arXiv:1109.3848v1 (2011). Proposition~2.1, p.~6; Theorem~3.1(2), pp.~9--10; Proposition~4.1, p.~12. \url{https://arxiv.org/abs/1109.3848v1}.
+
+\bibitem[Rapinchuk(2011)]{RapinchukRing}
+I.~A. Rapinchuk, On linear representations of Chevalley groups over
+commutative rings, Proc. Lond. Math. Soc. (3) 102 (2011),
+951--983, Proposition~2.19.
+\url{https://doi.org/10.1112/plms/pdq043}. Preprint: \url{https://arxiv.org/abs/1005.0422v2}, Proposition~2.19, p.~10.
+
+\bibitem[Elliott(2016)]{Elliott2016Plethories}
+J.~Elliott, Idempotent plethories, J. Algebra 463 (2016),
+33--79. \url{https://doi.org/10.1016/j.jalgebra.2016.06.008}.
+The arXiv preprint, \url{https://arxiv.org/abs/1505.06493},
+was withdrawn on 10 June 2025.
+
+\bibitem[Cahen et al., 2014]{CFFG} P.-J. Cahen, M. Fontana, S. Frisch and S. Glaz. Open problems in commutative ring theory, in M. Fontana, S. Frisch and S. Glaz (eds.), \emph{Commutative Algebra: Recent Advances in Commutative Rings, Integer-Valued Polynomials, and Polynomial Functions}, Springer, New York (2014), 353--375. Problems~19--21, author preprint pp.~9--10. \url{https://doi.org/10.1007/978-1-4939-0925-4_20}.
+\bibitem[Peng et al., 2026]{PengTensor} B. Peng, R. Tao, S. Wang and H. Yu. Integer-valued polynomials on products are not always tensor products (2026), Theorem~2.1 and its proof. \url{https://github.com/Pengbinghui/pipeline-math/blob/69d7df765a8f377a5e0628c6d36c088bce7642c9/papers/tensor.pdf}.
+\bibitem[Elliott, 2018]{ElliottDual} J. Elliott. Integer-valued polynomials on commutative rings and modules. \emph{Communications in Algebra} 46 (2018), 1121--1137. \url{https://doi.org/10.1080/00927872.2017.1388811}. Preprint: \url{https://arxiv.org/abs/1608.00171v1}, Theorem~1.1, Proposition~2.4 and Theorem~4.7, pp.~2--5, 14--15; Theorem~1.1 credits Elliott, Hoffman, Kreil and McBroom.
+\bibitem[Lech, 1986]{Lech} C. Lech. A method for constructing bad Noetherian local rings. In J.-E. Roos (ed.), \emph{Algebra, algebraic topology and their interactions}, Lecture Notes in Mathematics 1183 (1986), 241--247. \url{https://doi.org/10.1007/BFb0075463}. Theorem~1, p.~241.
+
+
+\bibitem[Hua, 2026]{Hua153}
+M. Hua. \emph{\'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean~4, et questions ouvertes}, hexagon:2611.00125v3 (2026), \S35, pp.~172--178, especially the scalar-injectivity remark on p.~175 and Theorem~35.6, pp.~177--178. \url{https://hexagonmath.org/2611.00125v3}.
+\bibitem[Ferrand, 2003]{Ferrand2003}
+D. Ferrand, Conducteur, descente et pincement, Bull. Soc. Math. France 131 (2003), 553--585. \url{https://doi.org/10.24033/bsmf.2455}.
+\bibitem[Izelgue and Tamoussit, 2016]{TamoussitIzelgue2016}
+L. Izelgue and A. Tamoussit, On the flatness of \(\Int(D)\) as a \(D[X]\)-module, \emph{Gulf Journal of Mathematics} 4(4) (2016), 39--47. Proposition~2.1 and Theorem~2.5, pp.~40--41. \url{https://doi.org/10.56947/gjom.v4i4.262}.
+\bibitem[Cahen and Chabert, 1997]{CC1997}
+P.-J. Cahen and J.-L. Chabert, \emph{Integer-Valued Polynomials}, Mathematical Surveys and Monographs 48, AMS, 1997. \url{https://doi.org/10.1090/surv/048}.
+
+\bibitem[Cahen and Chabert, 2002]{CahenChabert2002}
+P.-J. Cahen and J.-L. Chabert, On the ultrametric Stone--Weierstrass theorem and Mahler's expansion, \emph{Journal de th\'eorie des nombres de Bordeaux} 14(1) (2002), 43--57. Lemmas~1.1--1.2 and Proposition~1.3, pp.~46--48. \url{https://doi.org/10.5802/jtnb.345}.
+\bibitem[Spirito, 2023]{Spirito2023}
+D. Spirito, Localizations of integer-valued polynomials and of their Picard group, \emph{Mathematische Nachrichten} (2023), doi:10.1002/mana.202200208. Preprint: \url{https://arxiv.org/abs/2205.11312v1}, Proposition~3.6(d) and its proof.
+\bibitem[Bass, 1963]{Bass1963} H. Bass, Big projective modules are free, Illinois J. Math. 7 (1963), 24--31.
+\bibitem[Cahen and Rissner, 2015]{CahenSkolem} P.-J. Cahen and R. Rissner, Finiteness and Skolem closure of ideals for non-unibranched domains, Comm. Algebra 43 (2015), 2231--2239; doi:10.1080/00927872.2013.879159.
+\bibitem[Bhargava, 1997]{Bhargava1997}
+Bhargava, M. (1997).
+\newblock {P}-orderings and polynomial functions on arbitrary subsets of
+  {Dedekind} rings.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  490:101--127.
+
+\bibitem[Elliott, 2010]{Elliott2010}
+Elliott, J. (2010).
+\newblock Birings and plethories of integer-valued polynomials.
+\newblock {\em Actes des Rencontres du CIRM}, 2(2):53--58.
+
+\bibitem[Elliott, 2011a]{Elliott2011Closure}
+Elliott, J. (2011a).
+\newblock Integer-valued polynomial rings, {$t$}-closure, and associated
+  primes.
+\newblock {\em Communications in Algebra}, 39:4128--4147.
+\newblock Locators in the text refer to arXiv:1105.0142v1.
+
+\bibitem[Elliott, 2011b]{Elliott2011Bases}
+Elliott, J. (2011b).
+\newblock Presentations and module bases of integer-valued polynomial rings.
+\newblock arXiv:1109.3921v1.
+
+\bibitem[Elliott, 2013]{ElliottMO2013}
+Elliott, J. (2013).
+\newblock Polynomials mapping the twisted cubic power series ring to itself.
+\newblock MathOverflow question 75202, addition of 26 December 2013.
+
+\bibitem[Grothendieck and Dieudonn{\'e}, 1961]{EGAIIIone}
+Grothendieck, A. and Dieudonn{\'e}, J. (1961).
+\newblock {\'E}l{\'e}ments de g{\'e}om{\'e}trie alg{\'e}brique. {III}:
+  {\'E}tude cohomologique des faisceaux coh{\'e}rents, premi{\`e}re partie.
+\newblock {\em Publications Math{\'e}matiques de l'IH{\'E}S}, 11:5--167.
+
+\bibitem[Jiang et~al., 2026]{Jiang2026}
+Jiang, J., Li, Y., Sun, Z., Wang, Y., Xiao, L., and Yu, J. (2026).
+\newblock On some open problems in commutative algebra resolved by {Rethlas}.
+\newblock arXiv:2605.25259v2.
+
+\bibitem[Ma, 2026]{Ma2026}
+Ma, H. (2026).
+\newblock A counterexample to {Problem} 19 on integer-valued polynomial rings.
+\newblock arXiv:2604.05922v2.
+
+\bibitem[{The Stacks Project Authors}, 2026]{Stacks}
+{The Stacks Project Authors} (2026).
+\newblock {The Stacks Project}.
+
+\bibitem[Weibel, 2013]{Weibel2013}
+Weibel, C.~A. (2013).
+\newblock {\em The {K}-book: An introduction to algebraic {$K$}-theory}, volume
+  145 of {\em Graduate Studies in Mathematics}.
+\newblock American Mathematical Society. Chapter~I, pp.~5, 11--14; author text: \url{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf}.
+
+\end{thebibliography}
+}
+\end{document}

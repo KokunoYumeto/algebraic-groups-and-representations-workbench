@@ -1,0 +1,9 @@
+# Branches and depth classify flat integer-valued polynomial rings and their ring laws: Elliott's conjectures via Bhargava, Milnor and Bass
+
+WB-0004, version 3 of its records: [hexagon:2611.00937v4](https://hexagonmath.org/abs/2611.00937v4) (version 4 on Hexagon), deposited 11 December 2026. Earlier versions are in [`../v2`](../v2/README.md).
+
+Over every Noetherian domain, flatness, projectivity and freeness of the integer-valued polynomial ring are equivalent to the existence of any commutative unital ring-scheme structure on its spectrum. At finite-residue maximal ideals, the exact conditions are a domain completion in height one and depth at least two in greater height, with no excellence or coordinate-compatibility hypothesis. The positive argument combines Bhargava's Newton basis, Milnor's patching and Bass's theorem, disproving Elliott's local non-flatness conjectures; the converse uses analytic branches, nilpotent jets and the punctured spectrum. For injective ring epimorphisms, we also prove relative tensor comparison under flatness and either the Mittag–Leffler condition or finite generation of bounded-degree evaluation modules, completing the scalar-injectivity step in Hua's Theorem 35.6 and extending its free-module scope. An example with surjectivity in every arity and a nonzero binary kernel shows why surjectivity alone does not give the classification.
+
+Files: the paper as deposited on Hexagon (`integer_valued_polynomials_branches_depth_ring_schemes.tex`, and `integer_valued_polynomials_branches_depth_ring_schemes.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.
